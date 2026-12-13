@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="Cadence Cycles">
+  <g transform="translate(0,4)">
+    <rect width="40" height="40" rx="10" fill="#0B0F0E"/>
+    <circle cx="20" cy="20" r="12" fill="none" stroke="#D8FF3E" stroke-width="1.8"/>
+    <path d="M9 21h5l2.6-7 4.2 13 2.9-6H33" fill="none" stroke="#D8FF3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="52" y="24" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" letter-spacing="3" fill="#0B0F0E">CADENCE</text>
+  <text x="52.5" y="40" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="600" letter-spacing="4.2" fill="#53635D">CYCLES</text>
+</svg>
