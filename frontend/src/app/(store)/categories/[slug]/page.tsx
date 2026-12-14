@@ -20,7 +20,7 @@ export async function generateMetadata({
   if (!category) return { title: "Category" };
   return {
     title: `${category.name}`,
-    description: category.description || `Shop ${category.name} at Cadence Cycles.`,
+    description: category.description || `Shop ${category.name} at BUMSONTHESADDLE.`,
     alternates: { canonical: `/categories/${category.slug}` },
   };
 }

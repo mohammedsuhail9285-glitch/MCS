@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Policies",
-  description: "Privacy, terms, shipping and returns policies for Cadence Cycles.",
+  description: "Privacy, terms, shipping and returns policies for BUMSONTHESADDLE.",
   alternates: { canonical: "/policies" },
 };
 

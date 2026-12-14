@@ -48,7 +48,7 @@ export function AdminProductForm({ initial }: { initial?: Product }) {
     slug: initial?.slug ?? "",
     description: initial?.description ?? "",
     shortDescription: initial?.shortDescription ?? "",
-    brand: initial?.brand ?? "Cadence",
+    brand: initial?.brand ?? "Bumsonthesaddle",
     categoryId: initial?.category?.id ?? "",
     price: initial ? String(initial.price) : "",
     compareAtPrice: initial?.compareAtPrice ? String(initial.compareAtPrice) : "",

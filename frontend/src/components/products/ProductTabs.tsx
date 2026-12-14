@@ -87,7 +87,7 @@ export function ProductTabs({
               ))}
               <h2>Made for the way you ride</h2>
               <p>
-                Every Cadence bicycle is assembled and checked by our workshop before it ships. If
+                Every Bumsonthesaddle bicycle is assembled and checked by our workshop before it ships. If
                 you are between sizes, or unsure about gearing for your terrain, talk to us — we
                 would rather get it right the first time.
               </p>

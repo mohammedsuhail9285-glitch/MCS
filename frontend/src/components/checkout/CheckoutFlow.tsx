@@ -35,7 +35,7 @@ declare global {
   }
 }
 
-const FREE_SHIPPING = 4999;
+const FREE_SHIPPING = 1499;
 const STANDARD_FEE = 499;
 const EXPRESS_FEE = 999;
 
@@ -490,7 +490,7 @@ export default function CheckoutFlow() {
                     title: "Standard delivery",
                     time: "4–6 working days",
                     price: subtotal >= FREE_SHIPPING ? 0 : STANDARD_FEE,
-                    note: subtotal >= FREE_SHIPPING ? "Free on this order" : "Free over ₹4,999",
+                    note: subtotal >= FREE_SHIPPING ? "Free on this order" : "Free over ₹1,499",
                   },
                   {
                     id: "express" as const,

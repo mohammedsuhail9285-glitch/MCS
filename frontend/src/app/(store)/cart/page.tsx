@@ -10,7 +10,7 @@ import { apiMessage } from "@/lib/api";
 import { formatINR } from "@/lib/utils";
 import { EmptyState, Skeleton } from "@/components/ui/States";
 
-const FREE_SHIPPING = 4999;
+const FREE_SHIPPING = 1499;
 
 export default function CartPage() {
   const { data: user, isLoading: userLoading } = useMe();

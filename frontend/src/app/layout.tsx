@@ -9,11 +9,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Cadence Cycles — Find your rhythm",
-    template: "%s · Cadence Cycles",
+    default: "Bicycles, Spares and Accessories for Indian Cyclists | BUMSONTHESADDLE",
+    template: "%s | BUMSONTHESADDLE",
   },
   description:
-    "Cadence Cycles is an independent bicycle shop for mountain, road, hybrid, city, kids' and electric bikes. Built for every kind of ride.",
+    "Bicycles, spares, apparel and accessories for Indian cyclists. Road, mountain, hybrid, city, kids and electric bikes with free shipping over ₹1,499 and 30-day easy returns.",
   keywords: [
     "bicycles",
     "mountain bikes",
@@ -22,23 +22,24 @@ export const metadata: Metadata = {
     "electric bikes",
     "kids bikes",
     "cycle shop",
-    "Cadence Cycles",
+    "cycling accessories",
+    "BUMSONTHESADDLE",
   ],
-  applicationName: "Cadence Cycles",
-  authors: [{ name: "Cadence Cycles" }],
+  applicationName: "BUMSONTHESADDLE",
+  authors: [{ name: "BUMSONTHESADDLE" }],
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Cadence Cycles",
-    title: "Cadence Cycles — Find your rhythm",
+    siteName: "BUMSONTHESADDLE",
+    title: "Bicycles, Spares and Accessories for Indian Cyclists | BUMSONTHESADDLE",
     description:
-      "Mountain, road, hybrid, city, kids' and electric bicycles, assembled and checked by our workshop.",
+      "Bicycles, spares, apparel and accessories for Indian cyclists — riding with India since 2006.",
     images: [{ url: "/images/banners/og-cover.jpg", width: 1376, height: 768, alt: "Cyclist on a mountain ridge" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cadence Cycles — Find your rhythm",
-    description: "Bicycles for every kind of ride.",
+    title: "Bicycles, Spares and Accessories for Indian Cyclists | BUMSONTHESADDLE",
+    description: "Bicycles, spares and accessories for Indian cyclists.",
     images: ["/images/banners/og-cover.jpg"],
   },
   icons: {

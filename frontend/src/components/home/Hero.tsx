@@ -1,73 +1,127 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const slides = [
+  {
+    image: "/images/home/hero-1.jpg",
+    eyebrow: "New season 2026",
+    title: ["Ride further.", "Every single day."],
+    cta: "Shop Now",
+    href: "/products?newArrival=true",
+    align: "left" as const,
+  },
+  {
+    image: "/images/home/hero-2.jpg",
+    eyebrow: "Trail ready",
+    title: ["Built for the", "rough stuff."],
+    cta: "Shop Now",
+    href: "/products?category=mountain-bikes",
+    align: "right" as const,
+  },
+];
 
 export function Hero() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => setIndex((current) => (current + 1) % slides.length), 6000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const goTo = (next: number) => setIndex((next + slides.length) % slides.length);
+
   return (
-    <section className="relative overflow-hidden bg-ink text-paper">
-      <Image
-        src="/images/banners/hero.jpg"
-        alt="Mountain biker riding a ridge trail at sunset"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[62%_center] opacity-80"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/20" />
-
-      <div className="container-x relative flex min-h-[560px] flex-col justify-end pb-12 pt-24 sm:min-h-[620px] lg:min-h-[680px] lg:justify-center lg:pb-24">
-        <div className="max-w-2xl">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-lime" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-lime">
-              New season · 2026 collection
-            </p>
-          </div>
-          <h1 className="mt-5 font-display text-[clamp(2.9rem,7vw,5.4rem)] font-semibold uppercase leading-[0.93] tracking-[-0.04em]">
-            Find the ride
-            <span className="mt-2 block text-[0.52em] font-normal normal-case italic tracking-tight text-paper/85">
-              that moves the way you do.
-            </span>
-          </h1>
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-paper/70">
-            Mountain, road, city, kids and electric bicycles — chosen by riders, assembled by our
-            workshop, and ready for wherever the day takes you.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/products" className="btn-lime h-12 px-7 text-[15px]">
-              Shop all bicycles <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/products?category=electric-bikes"
-              className="btn h-12 rounded-full border border-white/25 bg-white/5 px-7 text-[15px] text-paper backdrop-blur transition hover:border-white hover:bg-white/10"
+    <section
+      className="relative h-[380px] overflow-hidden bg-black sm:h-[460px] lg:h-[560px]"
+      aria-label="Featured collections"
+    >
+      {slides.map((slide, slideIndex) => {
+        const Heading = slideIndex === 0 ? "h1" : "h2";
+        return (
+          <div
+            key={slide.image}
+            className={cn(
+              "absolute inset-0 transition-opacity duration-700",
+              slideIndex === index ? "opacity-100" : "pointer-events-none opacity-0",
+            )}
+            aria-hidden={slideIndex !== index}
+          >
+            <Image
+              src={slide.image}
+              alt=""
+              fill
+              priority={slideIndex === 0}
+              sizes="100vw"
+              className="object-cover"
+            />
+            <div
+              className={cn(
+                "absolute inset-0",
+                slide.align === "left"
+                  ? "bg-gradient-to-r from-black/80 via-black/45 to-transparent"
+                  : "bg-gradient-to-l from-black/80 via-black/45 to-transparent",
+              )}
+            />
+            <div
+              className={cn(
+                "container-x absolute inset-0 flex flex-col justify-center gap-4",
+                slide.align === "left" ? "items-start text-left" : "items-end text-right",
+              )}
             >
-              Explore electric
-            </Link>
-          </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-paper/60">
-            <span className="flex items-center gap-1.5">
-              <Star className="h-3.5 w-3.5 fill-lime text-lime" />
-              4.8 average sample rating
-            </span>
-            <span className="hidden h-3 w-px bg-paper/20 sm:block" />
-            <span>Free shipping over ₹4,999</span>
-            <span className="hidden h-3 w-px bg-paper/20 sm:block" />
-            <span>30-day returns</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative border-t border-white/10 bg-ink/60 backdrop-blur">
-        <div className="container-x grid grid-cols-2 gap-4 py-4 text-center text-[11px] font-medium uppercase tracking-[0.18em] text-paper/60 sm:grid-cols-4">
-          {["Workshop assembled", "Rider-owned support", "Secure checkout", "Pan-India delivery"].map(
-            (item) => (
-              <span key={item} className="truncate">
-                {item}
+              <span className="inline-block bg-ruby px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+                {slide.eyebrow}
               </span>
-            ),
-          )}
-        </div>
+              <Heading className="max-w-xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                {slide.title.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </Heading>
+              <Link
+                href={slide.href}
+                className="mt-1 inline-flex h-12 items-center gap-2 bg-white px-8 text-sm font-bold uppercase tracking-wider text-black transition hover:bg-ruby hover:text-white"
+              >
+                {slide.cta}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        );
+      })}
+
+      <button
+        onClick={() => goTo(index - 1)}
+        aria-label="Previous slide"
+        className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/40 bg-black/20 text-white backdrop-blur transition hover:bg-white hover:text-black sm:flex"
+      >
+        <ArrowLeft className="h-5 w-5" />
+      </button>
+      <button
+        onClick={() => goTo(index + 1)}
+        aria-label="Next slide"
+        className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/40 bg-black/20 text-white backdrop-blur transition hover:bg-white hover:text-black sm:flex"
+      >
+        <ArrowRight className="h-5 w-5" />
+      </button>
+
+      <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2">
+        {slides.map((slide, slideIndex) => (
+          <button
+            key={slide.image}
+            onClick={() => goTo(slideIndex)}
+            aria-label={`Go to slide ${slideIndex + 1}`}
+            className={cn(
+              "h-2.5 rounded-full transition-all",
+              slideIndex === index ? "w-7 bg-white" : "w-2.5 bg-white/40 hover:bg-white/70",
+            )}
+          />
+        ))}
       </div>
     </section>
   );

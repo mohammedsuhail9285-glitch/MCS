@@ -308,7 +308,7 @@ export function PurchasePanel({ product }: { product: Product }) {
       <div className="mt-6 space-y-3 rounded-2xl border border-ink/10 bg-white/70 p-4 text-xs text-ink-600">
         <p className="flex items-center gap-2">
           <Truck className="h-4 w-4 text-ink-400" />
-          Free standard shipping over ₹4,999 · dispatch in 1–2 working days
+          Free standard shipping over ₹1,499 · dispatch in 1–2 working days
         </p>
         <p className="flex items-center gap-2">
           <RotateCcw className="h-4 w-4 text-ink-400" />

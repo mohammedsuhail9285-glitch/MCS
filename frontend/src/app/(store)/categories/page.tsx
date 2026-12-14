@@ -8,7 +8,7 @@ import type { Category } from "@/types";
 export const metadata: Metadata = {
   title: "Bicycle categories",
   description:
-    "Explore Cadence Cycles by terrain: mountain, road, hybrid, city, kids' and electric bicycles.",
+    "Explore BUMSONTHESADDLE by terrain: mountain, road, hybrid, city, kids' and electric bicycles.",
   alternates: { canonical: "/categories" },
 };
 

@@ -20,7 +20,7 @@ export const policies: Policy[] = [
         heading: "Overview",
         body: [
           disclaimer,
-          "Cadence Cycles collects only the information needed to run an online bicycle shop: account details, delivery addresses, order history and payment status references. We do not store card numbers or payment credentials.",
+          "BUMSONTHESADDLE collects only the information needed to run an online bicycle shop: account details, delivery addresses, order history and payment status references. We do not store card numbers or payment credentials.",
         ],
       },
       {
@@ -118,7 +118,7 @@ export const policies: Policy[] = [
       {
         heading: "Charges",
         body: [
-          "Standard delivery is free on orders above ₹4,999. Below that threshold, standard delivery is ₹499.",
+          "Standard delivery is free on orders above ₹1,499. Below that threshold, standard delivery is ₹499.",
           "Express delivery is available for ₹999. Final charges are always recalculated by the server at checkout and shown before payment.",
         ],
       },

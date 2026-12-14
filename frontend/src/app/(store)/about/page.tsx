@@ -6,7 +6,7 @@ import { ArrowRight, Bike, HeartHandshake, Leaf, Wrench } from "lucide-react";
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "Cadence Cycles is an independent bicycle shop built around real riders, honest advice and properly assembled bicycles.",
+    "BUMSONTHESADDLE is an independent bicycle shop built around real riders, honest advice and properly assembled bicycles.",
   alternates: { canonical: "/about" },
 };
 
@@ -52,7 +52,7 @@ export default function AboutPage() {
             A bicycle shop for people who actually ride.
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-paper/70">
-            Cadence Cycles is an independent, rider-owned shop. We stock a considered range across
+            BUMSONTHESADDLE is an independent, rider-owned shop. We stock a considered range across
             mountain, road, hybrid, city, kids and electric — and we build every bicycle by hand
             before it leaves us.
           </p>
@@ -80,7 +80,7 @@ export default function AboutPage() {
             </h2>
             <div className="prose-cadence mt-4">
               <p>
-                We started Cadence after years of watching people buy the wrong bicycle — too much
+                We started Bumsonthesaddle after years of watching people buy the wrong bicycle — too much
                 bike, too little bike, or a bike that never quite fit. The result is usually the
                 same: it sits in the garage.
               </p>

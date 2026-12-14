@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --paper: #f6f4ee;
+  --paper: #ffffff;
   --ink: #0b0f0e;
   --lime: #d8ff3e;
   --flame: #ff5c35;
+  --ruby: #e01f26;
 }
 
 * {
@@ -41,7 +42,7 @@ h1, h2, h3, h4, h5 {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-tight transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {

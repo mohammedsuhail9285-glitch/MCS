@@ -82,7 +82,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 w-64 bg-ink p-4 text-paper">
             <div className="flex items-center justify-between">
-              <Image src="/logo/logo-light.svg" alt="Cadence" width={130} height={28} className="h-8 w-auto" />
+              <Image src="/logo/logo-light.svg" alt="Bumsonthesaddle" width={130} height={28} className="h-8 w-auto" />
               <button onClick={() => setOpen(false)} aria-label="Close menu" className="p-2">
                 <X className="h-5 w-5" />
               </button>
@@ -94,7 +94,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-ink p-4 text-paper lg:flex">
         <div className="px-2 py-2">
-          <Image src="/logo/logo-light.svg" alt="Cadence Cycles" width={140} height={30} className="h-8 w-auto" />
+          <Image src="/logo/logo-light.svg" alt="BUMSONTHESADDLE" width={140} height={30} className="h-8 w-auto" />
           <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.25em] text-lime/70">
             Admin console
           </p>

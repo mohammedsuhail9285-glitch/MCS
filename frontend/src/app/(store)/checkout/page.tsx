@@ -3,7 +3,7 @@ import CheckoutFlow from "@/components/checkout/CheckoutFlow";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Complete your Cadence Cycles order securely.",
+  description: "Complete your BUMSONTHESADDLE order securely.",
   robots: { index: false, follow: false },
 };
 

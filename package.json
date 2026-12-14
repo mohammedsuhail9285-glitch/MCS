@@ -2,7 +2,7 @@
   "name": "cadence-cycles",
   "version": "1.0.0",
   "private": true,
-  "description": "Cadence Cycles — a full-stack bicycle e-commerce platform (Next.js + Express + Prisma + PostgreSQL)",
+  "description": "BUMSONTHESADDLE storefront — a full-stack bicycle e-commerce platform (Next.js + Express + Prisma + PostgreSQL), styled after bumsonthesaddle.com with no Shopify/Liquid",
   "scripts": {
     "setup": "bash scripts/setup.sh",
     "db:start": "node scripts/dev-db.mjs start",

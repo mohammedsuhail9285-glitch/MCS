@@ -23,7 +23,7 @@ const config: Config = {
           800: "#202824",
           900: "#0B0F0E",
         },
-        paper: "#F6F4EE",
+        paper: "#FFFFFF",
         lime: {
           DEFAULT: "#D8FF3E",
           50: "#F7FFE1",
@@ -39,6 +39,10 @@ const config: Config = {
           100: "#FFE0D6",
           500: "#FF5C35",
           600: "#E8431C",
+        },
+        ruby: {
+          DEFAULT: "#E01F26",
+          600: "#C41A20",
         },
       },
       fontFamily: {

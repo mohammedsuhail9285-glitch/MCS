@@ -47,7 +47,7 @@ const tabs = [
 ] as const;
 
 const emptySettings: StoreSettings = {
-  storeName: "Cadence Cycles",
+  storeName: "BUMSONTHESADDLE",
   supportEmail: "",
   supportPhone: "",
   address: "",

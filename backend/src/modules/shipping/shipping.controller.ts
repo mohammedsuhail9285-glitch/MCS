@@ -17,7 +17,7 @@ export const quote = asyncHandler(async (req: Request, res: Response) => {
   const shipping = computeShipping(subtotal, method);
   return success(res, {
     ...shipping,
-    freeThreshold: 4999,
+    freeThreshold: 1499,
     subtotal,
   }, "Delivery quote");
 });
