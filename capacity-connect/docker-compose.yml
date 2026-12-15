@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: capacity_connect
+      POSTGRES_USER: capacity
+      POSTGRES_PASSWORD: capacity
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/docker/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U capacity -d capacity_connect"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: development
+      DEMO_MODE: "true"
+      DATABASE_URL: postgresql+psycopg://capacity:capacity@db:5432/capacity_connect
+      SECRET_KEY: local-docker-development-secret-change-before-production
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      LOCAL_STORAGE_DIR: /app/storage
+    volumes:
+      - appstorage:/app/storage
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+    command: >-
+      sh -c "alembic -c /app/alembic.ini upgrade head && python -m app.db.seed --demo-if-empty && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_BASE_URL: /api/v1
+      VITE_API_PROXY_TARGET: http://backend:8000
+    ports: ["5173:5173"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:
+  appstorage:
