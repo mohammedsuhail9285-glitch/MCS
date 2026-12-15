@@ -50,7 +50,7 @@ function LoginForm() {
       subtitle="Access your orders, saved bicycles and a faster checkout."
       footer={
         <>
-          New to Cadence?{" "}
+          New to Bumsonthesaddle?{" "}
           <Link href="/account/register" className="font-semibold text-ink underline">
             Create an account
           </Link>

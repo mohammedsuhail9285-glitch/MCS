@@ -5,7 +5,7 @@ import { ChevronDown, LifeBuoy } from "lucide-react";
 export const metadata: Metadata = {
   title: "FAQs",
   description:
-    "Answers to common questions about buying, sizing, delivery, returns and payments at Cadence Cycles.",
+    "Answers to common questions about buying, sizing, delivery, returns and payments at BUMSONTHESADDLE.",
   alternates: { canonical: "/faq" },
 };
 
@@ -27,7 +27,7 @@ const groups = [
       },
       {
         q: "Do you sell accessories?",
-        a: "Cadence is a bicycle-only store. We intentionally do not list unrelated categories. Some bicycles include practical fittings such as mudguards, racks or lights, described on the product page.",
+        a: "Bumsonthesaddle is a bicycle-only store. We intentionally do not list unrelated categories. Some bicycles include practical fittings such as mudguards, racks or lights, described on the product page.",
       },
     ],
   },
@@ -36,7 +36,7 @@ const groups = [
     items: [
       {
         q: "How much does delivery cost?",
-        a: "Standard delivery is free on orders above ₹4,999; below that it is ₹499. Express delivery is ₹999. These are configurable sample rules and are recalculated on the server at checkout.",
+        a: "Standard delivery is free on orders above ₹1,499; below that it is ₹499. Express delivery is ₹999. These are configurable sample rules and are recalculated on the server at checkout.",
       },
       {
         q: "How long will my order take?",

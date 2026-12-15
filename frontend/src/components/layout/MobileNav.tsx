@@ -61,7 +61,7 @@ export function MobileNav({
         aria-label="Site menu"
       >
         <div className="flex items-center justify-between border-b border-ink/10 p-5">
-          <Image src="/logo/logo.svg" alt="Cadence Cycles" width={130} height={28} className="h-8 w-auto" />
+          <span className="text-sm font-black uppercase tracking-tight">Bumsonthesaddle</span>
           <button
             onClick={() => setMobileNav(false)}
             className="rounded-full p-2 hover:bg-ink/[0.06]"
@@ -89,7 +89,7 @@ export function MobileNav({
             ) : (
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm font-medium text-ink-600">
-                  <User className="h-4 w-4" /> Welcome to Cadence
+                  <User className="h-4 w-4" /> Welcome to Bumsonthesaddle
                 </div>
                 <Link href="/account/login" className="rounded-full bg-ink px-3 py-2 text-xs font-semibold text-paper">
                   Sign in

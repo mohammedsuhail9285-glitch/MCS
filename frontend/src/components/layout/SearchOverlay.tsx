@@ -87,7 +87,7 @@ export function SearchOverlay() {
         )}
       >
         <div className="flex items-center justify-between">
-          <p className="eyebrow">Search Cadence</p>
+          <p className="eyebrow">Search Bumsonthesaddle</p>
           <button
             className="rounded-full p-2 hover:bg-ink/[0.06]"
             onClick={() => setSearch(false)}

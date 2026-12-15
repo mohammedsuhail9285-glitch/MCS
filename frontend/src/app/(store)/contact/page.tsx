@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 export const metadata: Metadata = {
   title: "Contact us",
   description:
-    "Talk to Cadence Cycles about bicycle fit, orders, servicing or anything else. We reply within one working day.",
+    "Talk to BUMSONTHESADDLE about bicycle fit, orders, servicing or anything else. We reply within one working day.",
   alternates: { canonical: "/contact" },
 };
 

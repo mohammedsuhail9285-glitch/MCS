@@ -6,7 +6,7 @@ import { ProductCardSkeleton } from "@/components/ui/States";
 export const metadata: Metadata = {
   title: "Shop bicycles",
   description:
-    "Browse every bicycle at Cadence Cycles — mountain, road, hybrid, city, kids' and electric. Filter by brand, price, frame material, wheel size and more.",
+    "Browse every bicycle at BUMSONTHESADDLE — mountain, road, hybrid, city, kids' and electric. Filter by brand, price, frame material, wheel size and more.",
   alternates: { canonical: "/products" },
 };
 

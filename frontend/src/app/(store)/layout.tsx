@@ -9,7 +9,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   const settings = await serverFetch<Record<string, string>>("/store/public", 120);
   const store = settings as unknown as Partial<StoreSettings> | null;
   const announcement =
-    store?.announcement || "Free shipping on orders above ₹4,999 · 30-day returns";
+    store?.announcement || "Riding With India Since 2006 · Free shipping over ₹1,499 · 30-day easy returns";
 
   return (
     <div className="flex min-h-screen flex-col">

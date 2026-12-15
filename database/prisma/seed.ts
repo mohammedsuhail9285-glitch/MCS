@@ -714,10 +714,10 @@ async function main() {
       },
       {
         code: "FREESHIP",
-        description: "Free standard shipping on orders above ₹4,999 (sample coupon).",
+        description: "Free standard shipping on orders above ₹1,499 (sample coupon).",
         discountType: "FIXED",
         discountValue: new Prisma.Decimal(499),
-        minimumOrderValue: new Prisma.Decimal(4999),
+        minimumOrderValue: new Prisma.Decimal(1499),
         usageLimit: null,
         perUserLimit: 1,
         isActive: true,
@@ -920,7 +920,7 @@ async function main() {
       { key: "postalCode", value: "411001" },
       { key: "country", value: "India" },
       { key: "currency", value: "INR" },
-      { key: "announcement", value: "Free shipping on orders above ₹4,999 · 30-day returns" },
+      { key: "announcement", value: "Riding With India Since 2006 · Free shipping over ₹1,499 · 30-day easy returns" },
     ],
   });
 

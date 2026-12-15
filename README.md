@@ -1,8 +1,10 @@
-# Cadence Cycles
+# BUMSONTHESADDLE — bicycle e-commerce platform
 
 A complete, custom bicycle e-commerce platform: **Next.js storefront + Express/TypeScript API + PostgreSQL via Prisma**.
 
-Cadence Cycles is an original demo brand created for this project. It is not affiliated with, and does not use the assets, logo or copy of, any existing bicycle company. All product photography is original AI-generated catalog imagery; all products, customers, reviews and orders are clearly labelled sample data.
+The storefront is styled after [bumsonthesaddle.com](https://bumsonthesaddle.com/) — announcement/USP bar, mega-menu header with search, full-width hero slider, Best Sellers & New Arrivals product carousels with Add-To-Cart, category showcase sections, proudly-Indian and top-brand grids, and a black footer with newsletter and payment badges. Everything is implemented in **plain Next.js + Tailwind CSS — there is no Shopify and no Liquid anywhere in this repository**; all pages are normal React/TypeScript code running on the Express API.
+
+No assets, logo files or long text passages were copied from the reference site: imagery is AI-generated catalog photography and openly sourced product photos, and all section copy is original. All products, customers, reviews and orders are clearly labelled sample data. (Workspace/package names still use the original `cadence` naming.)
 
 ![Storefront](docs/assets/hero.jpg)
 

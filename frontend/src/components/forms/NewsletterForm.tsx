@@ -25,7 +25,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
       await api("/newsletter", { method: "POST", body: JSON.stringify(values) });
       setDone(true);
       reset();
-      toast.success("You're on the list. Welcome to Cadence.");
+      toast.success("You're on the list. Welcome to the ride.");
     } catch (error) {
       toast.error(apiMessage(error));
     }

@@ -12,7 +12,7 @@ export const cookieBase = {
 };
 
 export const SHIPPING = {
-  freeThreshold: 4999,
+  freeThreshold: 1499,
   standardFee: 499,
   expressFee: 999,
   expressDays: 2,
@@ -43,7 +43,7 @@ export const DEFAULT_STORE_SETTINGS = {
   postalCode: "411001",
   country: "India",
   currency: "INR",
-  announcement: "Free shipping on orders above ₹4,999 · 30-day returns",
+  announcement: "Riding With India Since 2006 · Free shipping over ₹1,499 · 30-day easy returns",
   instagram: "https://instagram.com",
   facebook: "https://facebook.com",
   youtube: "https://youtube.com",

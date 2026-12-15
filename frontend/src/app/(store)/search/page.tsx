@@ -6,7 +6,7 @@ import { ProductCardSkeleton } from "@/components/ui/States";
 
 export const metadata: Metadata = {
   title: "Search bicycles",
-  description: "Search Cadence Cycles by name, brand, category or specification.",
+  description: "Search BUMSONTHESADDLE by name, brand, category or specification.",
   robots: { index: false, follow: true },
 };
 

@@ -32,7 +32,7 @@ export async function generateMetadata({
     title: `${product.name} — ${product.brand}`,
     description:
       product.shortDescription ||
-      `Buy the ${product.name} at Cadence Cycles. ${product.category?.name ?? ""} bicycle, workshop assembled with free shipping over ₹4,999.`,
+      `Buy the ${product.name} at BUMSONTHESADDLE. ${product.category?.name ?? ""} bicycle, workshop assembled with free shipping over ₹1,499.`,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       title: product.name,
@@ -125,7 +125,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
             <ProductGallery images={product.images} name={product.name} />
             <div className="mt-4 hidden items-center justify-between rounded-2xl border border-ink/10 bg-white/60 px-4 py-3 text-[11px] text-ink-500 lg:flex">
               <span className="flex items-center gap-1.5">
-                <Truck className="h-4 w-4 text-ink-600" /> Free shipping over ₹4,999
+                <Truck className="h-4 w-4 text-ink-600" /> Free shipping over ₹1,499
               </span>
               <span>30-day returns</span>
               <span>Secure Razorpay checkout</span>

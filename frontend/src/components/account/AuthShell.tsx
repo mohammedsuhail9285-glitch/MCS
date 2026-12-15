@@ -22,7 +22,7 @@ export function AuthShell({
         <div className="relative hidden min-h-[560px] lg:block">
           <Image
             src="/images/banners/workshop.jpg"
-            alt="Cadence Cycles workshop"
+            alt="BUMSONTHESADDLE workshop"
             fill
             sizes="45vw"
             className="object-cover"
@@ -30,7 +30,7 @@ export function AuthShell({
           <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-8 text-paper">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-lime">
-              The Cadence workshop
+              The Bumsonthesaddle workshop
             </p>
             <p className="mt-3 font-display text-2xl font-semibold leading-tight">
               Bicycles built by people who actually ride them.
