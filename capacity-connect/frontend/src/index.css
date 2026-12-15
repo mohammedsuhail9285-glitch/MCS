@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: Inter, "Noto Sans Tamil", "Noto Sans Devanagari", system-ui, sans-serif;
+  --cc-bg: #f6f8fb;
+  --cc-ink: #0f172a;
+}
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: var(--cc-bg); color: var(--cc-ink); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; }
+.cc-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.cc-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+@keyframes cc-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.cc-fade { animation: cc-fade .28s ease-out both; }
+.sr-only-focusable:focus { position: static; width: auto; height: auto; }
