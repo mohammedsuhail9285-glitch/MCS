@@ -67,29 +67,31 @@ export function Hero() {
                   : "bg-gradient-to-l from-black/80 via-black/45 to-transparent",
               )}
             />
-            <div
-              className={cn(
-                "container-x absolute inset-0 flex flex-col justify-center gap-4",
-                slide.align === "left" ? "items-start text-left" : "items-end text-right",
-              )}
-            >
-              <span className="inline-block bg-ruby px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-white">
-                {slide.eyebrow}
-              </span>
-              <Heading className="max-w-xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {slide.title.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </Heading>
-              <Link
-                href={slide.href}
-                className="mt-1 inline-flex h-12 items-center gap-2 bg-white px-8 text-sm font-bold uppercase tracking-wider text-black transition hover:bg-ruby hover:text-white"
+            <div className="absolute inset-0">
+              <div
+                className={cn(
+                  "container-x mx-auto flex h-full flex-col justify-center gap-4",
+                  slide.align === "left" ? "items-start text-left" : "items-end text-right",
+                )}
               >
-                {slide.cta}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+                <span className="inline-block bg-ruby px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+                  {slide.eyebrow}
+                </span>
+                <Heading className="max-w-xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                  {slide.title.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </Heading>
+                <Link
+                  href={slide.href}
+                  className="mt-1 inline-flex h-12 items-center gap-2 bg-white px-8 text-sm font-bold uppercase tracking-wider text-black transition hover:bg-ruby hover:text-white"
+                >
+                  {slide.cta}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </div>
         );
