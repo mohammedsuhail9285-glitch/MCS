@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# builds
+.next/
+out/
+dist/
+build/
+
+# env files (examples are committed)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# database
+.pgdata/
+*.sqlite
+*.db
+
+# uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# logs
+*.log
+npm-debug.log*
+logs/
+.pglog/
+
+# testing
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+.vscode/
+.idea/
+.turbo/
+*.tsbuildinfo

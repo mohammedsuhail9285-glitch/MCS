@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cadence Cycles mark">
+  <rect width="64" height="64" rx="16" fill="#0B0F0E"/>
+  <circle cx="32" cy="32" r="18.5" fill="none" stroke="#D8FF3E" stroke-width="2.5"/>
+  <path d="M15 33h7.5l4-11 6.5 20 4.5-11H49" fill="none" stroke="#D8FF3E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="2.2" fill="#D8FF3E"/>
+</svg>
