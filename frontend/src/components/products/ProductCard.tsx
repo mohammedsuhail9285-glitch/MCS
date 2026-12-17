@@ -37,7 +37,6 @@ export function ProductCard({
   const saved = wishlist?.items.some((item) => item.product.id === product.id) ?? false;
   const inCompare = compare.items.some((item) => item.id === product.id);
   const primary = product.images[0]?.url;
-  const secondary = product.images[1]?.url ?? primary;
   const onSale = Boolean(product.compareAtPrice && product.compareAtPrice > product.priceFrom);
 
   const toggleWishlist = (event: React.MouseEvent) => {
@@ -108,23 +107,14 @@ export function ProductCard({
       >
         <div className="relative aspect-square overflow-hidden border border-black/10 bg-white">
           {primary ? (
-            <>
-              <Image
-                src={primary}
-                alt={product.images[0]?.altText || product.name}
-                fill
-                priority={priority}
-                sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 24vw"
-                className="object-cover transition duration-500 group-hover:scale-[1.03] group-hover:opacity-0"
-              />
-              <Image
-                src={secondary}
-                alt=""
-                fill
-                sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 24vw"
-                className="object-cover opacity-0 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
-              />
-            </>
+            <Image
+              src={primary}
+              alt={product.images[0]?.altText || product.name}
+              fill
+              priority={priority}
+              sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 24vw"
+              className="object-cover transition duration-500 group-hover:scale-[1.04]"
+            />
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-gray-400">
               No image

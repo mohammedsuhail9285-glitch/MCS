@@ -11,16 +11,25 @@ import { cn } from "@/lib/utils";
 import type { User as UserType } from "@/types";
 
 const shopLinks = [
-  { name: "All Bicycles", slug: "" },
-  { name: "Mountain Bikes", slug: "mountain-bikes" },
-  { name: "Road Bikes", slug: "road-bikes" },
-  { name: "Hybrid Bikes", slug: "hybrid-bikes" },
-  { name: "City Bikes", slug: "city-bikes" },
-  { name: "Kids' Bikes", slug: "kids-bikes" },
-  { name: "Electric Bikes", slug: "electric-bikes" },
+  { name: "All Products", href: "/products" },
+  { name: "Mountain Bikes", href: "/products?category=mountain-bikes" },
+  { name: "Road Bikes", href: "/products?category=road-bikes" },
+  { name: "Hybrid Bikes", href: "/products?category=hybrid-bikes" },
+  { name: "City Bikes", href: "/products?category=city-bikes" },
+  { name: "Kids' Bikes", href: "/products?category=kids-bikes" },
+  { name: "Electric Bikes", href: "/products?category=electric-bikes" },
+  { name: "Components", href: "/products?category=components" },
+  { name: "Accessories", href: "/products?category=accessories" },
+  { name: "Apparel", href: "/products?category=apparel" },
+  { name: "Nutrition", href: "/products?category=nutrition" },
+  { name: "Sale", href: "/products?onSale=true" },
 ];
 
 const infoLinks = [
+  { href: "/services", label: "Bike Service" },
+  { href: "/bike-fit", label: "Bike Fit & Sizing" },
+  { href: "/rewards", label: "Insider Rewards" },
+  { href: "/gift-cards", label: "Gift Cards" },
   { href: "/about", label: "About us" },
   { href: "/contact", label: "Contact" },
   { href: "/faq", label: "FAQs" },
@@ -103,7 +112,7 @@ export function MobileNav({
             {shopLinks.map((link) => (
               <li key={link.name}>
                 <Link
-                  href={link.slug ? `/products?category=${link.slug}` : "/products"}
+                  href={link.href}
                   className="flex items-center justify-between rounded-xl px-2 py-2.5 text-[15px] font-medium text-ink transition hover:bg-ink/[0.05]"
                 >
                   {link.name}

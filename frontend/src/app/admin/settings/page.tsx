@@ -177,7 +177,7 @@ export default function AdminSettingsPage() {
                   <ShieldCheck className="h-4 w-4" /> Security notes
                 </h2>
                 <ul className="mt-3 space-y-2 text-[11px] leading-relaxed text-ink-500">
-                  <li>• Store details here are placeholders for the demo and should be replaced.</li>
+                  <li>• Store details configured here are displayed live in the storefront header, footer, and contact page.</li>
                   <li>• Payment keys, JWT secrets and database credentials live only in backend environment variables — never here.</li>
                   <li>• Every administrative mutation is written to the audit log with the acting user.</li>
                   <li>• Create real administrators with <code className="rounded bg-paper px-1">npm run admin:create</code>.</li>

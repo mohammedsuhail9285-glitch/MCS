@@ -98,6 +98,7 @@ export type ProductFilters = {
   featured?: boolean;
   newArrival?: boolean;
   bestseller?: boolean;
+  onSale?: boolean;
   includeInactive?: boolean;
 };
 
@@ -137,6 +138,7 @@ export function buildProductWhere(filters: ProductFilters): Prisma.ProductWhereI
   if (filters.featured) where.isFeatured = true;
   if (filters.newArrival) where.isNewArrival = true;
   if (filters.bestseller) where.isBestseller = true;
+  if (filters.onSale) where.compareAtPrice = { not: null };
 
   if (filters.search) {
     const q = filters.search.trim();

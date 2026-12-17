@@ -45,6 +45,7 @@ export function parseProductFilters(query: Record<string, unknown>): ProductFilt
     featured: query.featured === "true" ? true : undefined,
     newArrival: query.newArrival === "true" ? true : undefined,
     bestseller: query.bestseller === "true" ? true : undefined,
+    onSale: query.onSale === "true" ? true : undefined,
   };
 }
 

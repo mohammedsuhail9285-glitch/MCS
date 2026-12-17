@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   Check,
+  ChevronDown,
+  CreditCard,
   GitCompareArrows,
   Heart,
   Minus,
@@ -36,6 +38,7 @@ export function PurchasePanel({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [postcode, setPostcode] = useState("");
   const [delivery, setDelivery] = useState<string | null>(null);
+  const [showEmi, setShowEmi] = useState(false);
 
   const { data: user } = useMe();
   const { data: wishlist } = useWishlist();
@@ -158,6 +161,32 @@ export function PurchasePanel({ product }: { product: Product }) {
         ) : null}
       </div>
       <p className="mt-1 text-[11px] text-ink-400">Inclusive of all taxes. Shipping calculated at checkout.</p>
+
+      {price >= 3000 ? (
+        <div className="mt-3 rounded-2xl border border-ink/10 bg-paper p-3">
+          <button
+            type="button"
+            onClick={() => setShowEmi((prev) => !prev)}
+            className="flex w-full items-center justify-between text-left text-xs font-semibold text-ink"
+          >
+            <span className="flex items-center gap-2">
+              <CreditCard className="h-4 w-4 text-ruby" />
+              No-Cost EMI from {formatINR(Math.round(price / 12))}/mo
+            </span>
+            <ChevronDown className={cn("h-4 w-4 transition-transform", showEmi && "rotate-180")} />
+          </button>
+          {showEmi ? (
+            <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-ink/10 pt-2.5 text-[11px] text-ink-600 sm:grid-cols-4">
+              {[3, 6, 9, 12].map((months) => (
+                <div key={months} className="rounded-xl bg-white p-2 text-center">
+                  <p className="font-bold text-ink">{months} mo</p>
+                  <p>{formatINR(Math.round(price / months))}/mo</p>
+                </div>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="mt-6">
         <div className="mb-2 flex items-center justify-between">

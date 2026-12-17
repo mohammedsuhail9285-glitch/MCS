@@ -45,3 +45,6 @@ Thumbs.db
 .idea/
 .turbo/
 *.tsbuildinfo
+
+# Local PostgreSQL database files
+.pgdata-utf8/
