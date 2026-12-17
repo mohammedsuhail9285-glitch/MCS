@@ -89,9 +89,8 @@ export default function AboutPage() {
                 bicycle to do. Then we help you choose something you will genuinely use.
               </p>
               <p>
-                This website is a demonstration store built for a fictional version of that shop.
-                Product data, reviews and business details are sample placeholders — but the
-                storefront, backend and purchase flows are real and fully functional.
+                Every bicycle we stock is selected for real Indian roads, trails, and commutes, and
+                safety-checked by our workshop team before dispatch.
               </p>
             </div>
           </div>
@@ -128,8 +127,8 @@ export default function AboutPage() {
               Come in for a fit, a service, or just a chat.
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-paper/65">
-              Shop details on this site are placeholders, but the spirit is real: good coffee,
-              honest advice, and a stand to put your bike on.
+              Good coffee, honest advice, and a proper stand to put your bike on — drop by our
+              Bengaluru studio or reach out online.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-lime">

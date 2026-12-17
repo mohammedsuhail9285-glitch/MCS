@@ -1,1 +1,0 @@
-D:/Downloads/MCS-main/MCS-main/node_modules/@embedded-postgres/windows-x64/native/bin/postgres.exe "-D" ".pgdata-utf8" "-p" "5433"

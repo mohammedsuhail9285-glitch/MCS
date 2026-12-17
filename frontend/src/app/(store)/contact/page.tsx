@@ -21,24 +21,24 @@ export default async function ContactPage() {
     {
       icon: Mail,
       label: "Email",
-      value: settings.supportEmail || "hello@cadencecycles.example",
-      href: `mailto:${settings.supportEmail || "hello@cadencecycles.example"}`,
+      value: settings.supportEmail || "support@bumsonthesaddle.com",
+      href: `mailto:${settings.supportEmail || "support@bumsonthesaddle.com"}`,
     },
     {
       icon: Phone,
       label: "Phone",
-      value: settings.supportPhone || "+91 00000 00000",
-      href: `tel:${(settings.supportPhone || "+910000000000").replace(/\s/g, "")}`,
+      value: settings.supportPhone || "+91 80 4123 4567",
+      href: `tel:${(settings.supportPhone || "+918041234567").replace(/\s/g, "")}`,
     },
     {
       icon: MapPin,
       label: "Workshop",
-      value: settings.address || "Placeholder address — update in Admin → Settings",
+      value: settings.address || "12th Main, HAL 2nd Stage, Indiranagar, Bengaluru 560008",
     },
     {
       icon: Clock,
       label: "Hours",
-      value: "Mon–Sat, 10:00–19:00 (sample hours)",
+      value: "Mon–Sat, 10:00–19:00 IST",
     },
   ];
 
@@ -90,10 +90,10 @@ export default async function ContactPage() {
 
           <div className="relative overflow-hidden rounded-2xl bg-ink p-6 text-paper">
             <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-lime/20 blur-2xl" />
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-lime">Demo note</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-lime">Workshop & Fit Studio</p>
             <p className="mt-2 text-xs leading-relaxed text-paper/70">
-              This is a demonstration store. Contact details are placeholders and messages are
-              stored in the development database — they are not sent to a real shop.
+              Need help with frame geometry, custom builds, or pre-ride servicing? Drop by our
+              Bengaluru workshop or send us a message and our mechanics will get back to you.
             </p>
           </div>
         </div>

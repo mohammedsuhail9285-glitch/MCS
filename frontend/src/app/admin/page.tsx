@@ -70,7 +70,7 @@ export default function AdminDashboardPage() {
       <PageHeader
         eyebrow="Dashboard"
         title="Store overview"
-        description="Live metrics calculated from the PostgreSQL database. Sample orders and reviews are included in development data."
+        description="Live store metrics, order activity, and inventory status."
         actions={
           <>
             <Link href="/admin/products/create" className="btn-primary h-9 px-4 text-xs">

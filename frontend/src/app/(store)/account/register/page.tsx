@@ -6,7 +6,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { api, apiMessage } from "@/lib/api";
 import { registerSchema, type RegisterValues } from "@/lib/validators";
 import type { User } from "@/types";
@@ -17,6 +18,7 @@ import { AuthShell } from "@/components/account/AuthShell";
 export default function RegisterPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -71,21 +73,32 @@ export default function RegisterPage() {
           label="Phone (optional)"
           type="tel"
           autoComplete="tel"
-          placeholder="+91 00000 00000"
+          placeholder="+91 98765 43210"
           {...register("phone")}
           error={errors.phone?.message}
         />
-        <Input
-          label="Password"
-          type="password"
-          autoComplete="new-password"
-          placeholder="At least 8 characters"
-          {...register("password")}
-          error={errors.password?.message}
-        />
+        <div className="relative">
+          <Input
+            label="Password"
+            type={showPassword ? "text" : "password"}
+            autoComplete="new-password"
+            placeholder="At least 8 characters"
+            className="pr-10"
+            {...register("password")}
+            error={errors.password?.message}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute right-3 top-[34px] rounded-md p-1 text-ink-400 transition hover:text-ink"
+          >
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
         <Input
           label="Confirm password"
-          type="password"
+          type={showPassword ? "text" : "password"}
           autoComplete="new-password"
           placeholder="Repeat your password"
           {...register("confirmPassword")}

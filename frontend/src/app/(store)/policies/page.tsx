@@ -17,8 +17,8 @@ export default function PoliciesPage() {
         <p className="eyebrow">The fine print</p>
         <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight">Store policies</h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-500">
-          Clear, readable policies for a bicycle shop. These are placeholder documents for a
-          demonstration store and must be reviewed by the owner before going live.
+          Clear, transparent policies covering privacy, terms of service, shipping, and returns at
+          BUMSONTHESADDLE.
         </p>
       </div>
 

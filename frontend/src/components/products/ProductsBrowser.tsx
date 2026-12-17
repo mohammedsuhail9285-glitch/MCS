@@ -104,7 +104,7 @@ export function ProductsBrowser({
     if (filters.maxPrice) params.set("maxPrice", filters.maxPrice);
     if (filters.availability) params.set("availability", filters.availability);
     if (query) params.set("search", query);
-    ["featured", "newArrival", "bestseller"].forEach((flag) => {
+    ["featured", "newArrival", "bestseller", "onSale"].forEach((flag) => {
       const value = searchParams.get(flag);
       if (value === "true") params.set(flag, "true");
     });

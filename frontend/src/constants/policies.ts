@@ -6,9 +6,6 @@ export interface Policy {
   sections: { heading: string; body: string[] }[];
 }
 
-const disclaimer =
-  "This is placeholder policy text for a demonstration store. It is not legal advice and must be reviewed and adapted by the shop owner before any real transactions.";
-
 export const policies: Policy[] = [
   {
     slug: "privacy",
@@ -19,7 +16,6 @@ export const policies: Policy[] = [
       {
         heading: "Overview",
         body: [
-          disclaimer,
           "BUMSONTHESADDLE collects only the information needed to run an online bicycle shop: account details, delivery addresses, order history and payment status references. We do not store card numbers or payment credentials.",
         ],
       },
@@ -73,7 +69,6 @@ export const policies: Policy[] = [
       {
         heading: "Using this store",
         body: [
-          disclaimer,
           "By creating an account or placing an order you agree to these terms. You must provide accurate information and keep your account credentials secure.",
           "You may not use the store for unlawful purposes, attempt to interfere with its operation, or scrape data at a scale that affects availability.",
         ],
@@ -81,7 +76,7 @@ export const policies: Policy[] = [
       {
         heading: "Products and pricing",
         body: [
-          "Product descriptions, specifications and images are provided in good faith. Sample data on this demo is clearly identified as development data.",
+          "Product descriptions, specifications and images are provided in good faith.",
           "Prices are shown in Indian Rupees and are inclusive of applicable taxes unless stated otherwise. Shipping is calculated at checkout.",
           "We may correct pricing or availability errors before dispatch. If a correction affects your order, we will contact you and offer a cancellation or alternative.",
         ],
@@ -104,7 +99,7 @@ export const policies: Policy[] = [
       {
         heading: "Governing law",
         body: [
-          "These placeholder terms are intended to be governed by the laws of India, with jurisdiction in the shop's registered city once real business details are supplied.",
+          "These terms are governed by the laws of India, with jurisdiction in Bengaluru, Karnataka.",
         ],
       },
     ],
@@ -125,7 +120,7 @@ export const policies: Policy[] = [
       {
         heading: "Timelines",
         body: [
-          "Sample estimates: 4–6 working days for standard delivery and 1–2 working days for express, after dispatch. Dispatch usually occurs within 1–2 working days.",
+          "Estimated delivery timelines are 4–6 working days for standard delivery and 1–2 working days for express, after dispatch. Dispatch usually occurs within 1–2 working days.",
           "Estimates are not guarantees. Weather, courier capacity and remote locations can affect delivery.",
         ],
       },
