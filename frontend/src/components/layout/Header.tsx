@@ -191,17 +191,17 @@ const navItems: NavItem[] = [
     },
   },
   { label: "Nutrition", href: "/products?q=nutrition" },
-  { label: "Brands", href: "/products" },
-  { label: "Sale", href: "/products?sort=price-asc", accent: true },
+  { label: "Services", href: "/services" },
+  { label: "Sale", href: "/products?onSale=true", accent: true },
 ];
 
 const usps: { icon: typeof Star; label: string; href: string }[] = [
   { icon: Bike, label: "Riding With India Since 2006", href: "/about" },
   { icon: Star, label: "4.7 · 13K+ Reviews", href: "/products?bestseller=true" },
-  { icon: Gift, label: "Insider Rewards", href: "/account/register" },
+  { icon: Gift, label: "Insider Rewards", href: "/rewards" },
   { icon: RotateCcw, label: "30-Day Easy Returns", href: "/policies/returns" },
   { icon: Truck, label: "Free Shipping Over ₹1,499", href: "/policies/shipping" },
-  { icon: CreditCard, label: "No-Cost EMI", href: "/policies/shipping" },
+  { icon: CreditCard, label: "No-Cost EMI", href: "/products?minPrice=3000" },
 ];
 
 export function Header({ announcement }: { announcement: string }) {
@@ -309,13 +309,13 @@ export function Header({ announcement }: { announcement: string }) {
             </span>
           </Link>
 
-          <nav className="ml-4 hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
+          <nav className="ml-2 hidden min-w-0 items-center gap-0.5 lg:flex xl:ml-4" aria-label="Main navigation">
             {navItems.map((item, index) => (
               <Link
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-1 px-3 py-2 text-[13px] font-bold uppercase tracking-wide transition hover:text-ruby",
+                  "flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-2 text-[12px] font-bold uppercase tracking-wide transition hover:text-ruby xl:px-3 xl:text-[13px]",
                   item.accent ? "text-ruby" : "text-ink",
                   item.columns && openIndex === index && "text-ruby",
                 )}
@@ -337,10 +337,10 @@ export function Header({ announcement }: { announcement: string }) {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-0.5 sm:gap-1.5">
+          <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
             <form
               onSubmit={submitSearch}
-              className="hidden h-9 w-40 items-center gap-2 rounded-md border border-black/15 bg-gray-50 px-3 transition focus-within:border-black md:flex lg:w-56"
+              className="hidden h-9 w-36 items-center gap-2 rounded-md border border-black/15 bg-gray-50 px-3 transition focus-within:border-black md:flex lg:w-40 xl:w-52"
               role="search"
             >
               <Search className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />

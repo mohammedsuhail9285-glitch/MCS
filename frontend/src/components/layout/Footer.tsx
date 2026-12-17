@@ -18,10 +18,12 @@ const gear = [
   { label: "Apparel", href: "/products?q=apparel" },
   { label: "Nutrition", href: "/products?q=nutrition" },
   { label: "New Arrivals", href: "/products?newArrival=true" },
-  { label: "Sale", href: "/products?sort=price-asc" },
+  { label: "Sale", href: "/products?onSale=true" },
 ];
 
 const support = [
+  { label: "Bike Service", href: "/services" },
+  { label: "Bike Fit", href: "/bike-fit" },
   { label: "Contact Us", href: "/contact" },
   { label: "FAQs", href: "/faq" },
   { label: "Shipping Policy", href: "/policies/shipping" },
@@ -32,6 +34,8 @@ const support = [
 
 const company = [
   { label: "About Us", href: "/about" },
+  { label: "Insider Rewards", href: "/rewards" },
+  { label: "Gift Cards", href: "/gift-cards" },
   { label: "Privacy Policy", href: "/policies/privacy" },
   { label: "Terms & Conditions", href: "/policies/terms" },
   { label: "Wishlist", href: "/wishlist" },
@@ -77,7 +81,7 @@ export function Footer({ settings }: { settings: Partial<StoreSettings> | null }
       <div className="border-b border-white/10">
         <div className="container-x flex flex-col items-center gap-6 py-12 text-center">
           <p className="text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl lg:text-6xl">
-            Cycling makes you sexier
+            Ride further. Ride better.
           </p>
           <div className="flex items-center gap-3">
             {socials.map(({ href, Icon, label }) => (
@@ -118,15 +122,15 @@ export function Footer({ settings }: { settings: Partial<StoreSettings> | null }
           <div className="mt-4 space-y-2 text-sm text-white/70">
             <p className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ruby" />
-              {settings?.address || "Placeholder address — update in Admin → Settings"}
+              {settings?.address || "12th Main, HAL 2nd Stage, Indiranagar, Bengaluru 560008"}
             </p>
             <p className="flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0 text-ruby" />
-              {settings?.supportPhone || "+91 00000 00000"}
+              {settings?.supportPhone || "+91 80 4123 4567"}
             </p>
             <p className="flex items-center gap-2">
               <Mail className="h-4 w-4 shrink-0 text-ruby" />
-              {settings?.supportEmail || "support@bumsonthesaddle.example"}
+              {settings?.supportEmail || "support@bumsonthesaddle.com"}
             </p>
           </div>
         </div>

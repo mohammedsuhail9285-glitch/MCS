@@ -19,11 +19,11 @@ const groups = [
       },
       {
         q: "Can I test ride a bicycle before buying?",
-        a: "This demo store does not have a physical location. A real shop should offer test rides by appointment — the site is structured so the owner can add workshop details in Admin → Settings.",
+        a: "Yes — visit our Indiranagar, Bengaluru workshop for a fit consultation and test ride, or message us beforehand so we can have your preferred frame size ready.",
       },
       {
         q: "Are the bicycles assembled before delivery?",
-        a: "Every order is described as workshop-assembled and safety-checked in this demo. In a real deployment, the shop would confirm the final assembly and handover process.",
+        a: "Every bicycle is assembled, tuned, and safety-checked by our workshop mechanics before dispatch, and arrives ready for quick final setup.",
       },
       {
         q: "Do you sell accessories?",
@@ -36,11 +36,11 @@ const groups = [
     items: [
       {
         q: "How much does delivery cost?",
-        a: "Standard delivery is free on orders above ₹1,499; below that it is ₹499. Express delivery is ₹999. These are configurable sample rules and are recalculated on the server at checkout.",
+        a: "Standard delivery is free on orders above ₹1,499; below that it is ₹499. Express delivery is ₹999, calculated automatically at checkout.",
       },
       {
         q: "How long will my order take?",
-        a: "Sample estimates are 4–6 working days for standard delivery and 1–2 working days for express. The estimate shown at checkout is not a guarantee until the shop confirms dispatch.",
+        a: "Standard delivery typically arrives within 4–6 working days, and Express delivery within 1–2 working days across major Indian cities.",
       },
       {
         q: "Can I track my order?",
@@ -53,7 +53,7 @@ const groups = [
     items: [
       {
         q: "What is your return policy?",
-        a: "Unused bicycles in original packaging can be returned within 30 days of delivery. Assembled or ridden bicycles are not eligible unless faulty. See the Returns & Refunds policy for the full placeholder terms.",
+        a: "Unused bicycles in original packaging can be returned within 30 days of delivery. Assembled or ridden bicycles are not eligible unless faulty. See our Returns & Refunds policy for full details.",
       },
       {
         q: "How do refunds work?",
@@ -78,7 +78,7 @@ const groups = [
       },
       {
         q: "Can I use a coupon?",
-        a: "Yes. Enter a valid coupon at checkout. Discounts are validated again on the server when the order is created. Sample codes WELCOME10 and RIDE1500 are included in development data.",
+        a: "Yes. Enter a valid coupon code at checkout and the discount will be applied automatically to your order total.",
       },
     ],
   },
