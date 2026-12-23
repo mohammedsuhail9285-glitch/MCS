@@ -191,6 +191,7 @@ const navItems: NavItem[] = [
     },
   },
   { label: "Nutrition", href: "/products?q=nutrition" },
+  { label: "AI Ride DNA", href: "/ride-dna" },
   { label: "Services", href: "/services" },
   { label: "Sale", href: "/products?onSale=true", accent: true },
 ];

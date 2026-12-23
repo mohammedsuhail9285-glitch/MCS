@@ -8,6 +8,7 @@ import { useUIStore } from "@/store/ui";
 import { useCart, useRemoveCartItem, useUpdateCartItem } from "@/hooks/useCart";
 import { useMe } from "@/hooks/useAuth";
 import { formatINR } from "@/lib/utils";
+import { CartGearAdvisor } from "@/components/ai/CartGearAdvisor";
 
 export function CartDrawer() {
   const { cartOpen, closeCart } = useUIStore();
@@ -169,6 +170,10 @@ export function CartDrawer() {
                   </li>
                 ))}
               </ul>
+              <CartGearAdvisor
+                productIds={cart.items.map((item) => item.product.id)}
+                onNavigate={closeCart}
+              />
             </div>
 
             <div className="border-t border-ink/10 bg-white/70 px-5 py-4">
