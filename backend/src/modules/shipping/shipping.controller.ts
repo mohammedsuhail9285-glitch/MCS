@@ -3,11 +3,15 @@ import { asyncHandler } from "../../utils/asyncHandler";
 import { created, success } from "../../utils/apiResponse";
 import { ApiError } from "../../middleware/errorHandler";
 import { prisma } from "../../config/prisma";
-import { computeShipping } from "../shipping/shipping.service";
+import { STORE_CONFIG } from "../../config/store";
+import { computeShipping, deliveryMethods, type DeliveryMethod } from "../shipping/shipping.service";
 import { getCart } from "../cart/cart.service";
 
 export const quote = asyncHandler(async (req: Request, res: Response) => {
-  const method = req.query.deliveryMethod === "express" ? "express" : "standard";
+  const rawMethod = String(req.query.deliveryMethod || "standard");
+  const method: DeliveryMethod = (deliveryMethods as readonly string[]).includes(rawMethod)
+    ? (rawMethod as DeliveryMethod)
+    : "standard";
   let subtotal = Number(req.query.subtotal) || 0;
   if (req.user) {
     const cart = await getCart(req.user.sub);
@@ -15,11 +19,16 @@ export const quote = asyncHandler(async (req: Request, res: Response) => {
   }
   if (!subtotal) throw ApiError.badRequest("Add an item to your cart to see delivery charges");
   const shipping = computeShipping(subtotal, method);
-  return success(res, {
-    ...shipping,
-    freeThreshold: 1499,
-    subtotal,
-  }, "Delivery quote");
+  return success(
+    res,
+    {
+      ...shipping,
+      freeThreshold: STORE_CONFIG.commerce.freeAccessoryShippingThreshold,
+      codMaxOrderValue: STORE_CONFIG.commerce.codMaxOrderValue,
+      subtotal,
+    },
+    "Delivery quote",
+  );
 });
 
 export const subscribeNewsletter = asyncHandler(async (req: Request, res: Response) => {
@@ -29,7 +38,7 @@ export const subscribeNewsletter = asyncHandler(async (req: Request, res: Respon
     create: { email },
     update: { isActive: true },
   });
-  return created(res, null, "You are subscribed to Cadence news");
+  return created(res, null, `You are subscribed to ${STORE_CONFIG.storeName} news`);
 });
 
 export const contact = asyncHandler(async (req: Request, res: Response) => {
@@ -43,4 +52,24 @@ export const contact = asyncHandler(async (req: Request, res: Response) => {
     },
   });
   return created(res, { id: message.id }, "Message received. Our team will reply soon.");
+});
+
+export const bookService = asyncHandler(async (req: Request, res: Response) => {
+  const booking = await prisma.serviceBooking.create({
+    data: {
+      name: req.body.name,
+      phone: req.body.phone,
+      email: req.body.email ? String(req.body.email).trim().toLowerCase() : null,
+      bikeBrand: req.body.bikeBrand || null,
+      bikeModel: req.body.bikeModel || null,
+      serviceType: req.body.serviceType,
+      preferredDate: new Date(req.body.preferredDate),
+      notes: req.body.notes || null,
+    },
+  });
+  return created(
+    res,
+    { id: booking.id },
+    `Workshop appointment booked at ${STORE_CONFIG.storeName}, ${STORE_CONFIG.city}.`,
+  );
 });

@@ -14,11 +14,13 @@ import { PageHeader, AdminBadge } from "@/components/admin/ui";
 import { Button } from "@/components/ui/Button";
 import { Input, Select } from "@/components/ui/Input";
 import { Skeleton } from "@/components/ui/States";
+import { GstTaxInvoiceButton } from "@/components/orders/GstTaxInvoice";
 
 const transitions: Record<string, OrderStatus[]> = {
-  PENDING: ["CONFIRMED", "CANCELLED"],
-  CONFIRMED: ["PROCESSING", "CANCELLED"],
-  PROCESSING: ["SHIPPED", "CANCELLED"],
+  PENDING: ["CONFIRMED", "READY_FOR_PICKUP", "CANCELLED"],
+  CONFIRMED: ["PROCESSING", "READY_FOR_PICKUP", "CANCELLED"],
+  PROCESSING: ["SHIPPED", "READY_FOR_PICKUP", "CANCELLED"],
+  READY_FOR_PICKUP: ["DELIVERED", "CANCELLED"],
   SHIPPED: ["DELIVERED"],
   DELIVERED: ["REFUNDED"],
   CANCELLED: [],
@@ -115,9 +117,12 @@ export default function AdminOrderDetailPage() {
         title={order.orderNumber}
         description={`Placed ${formatDate(order.createdAt, true)} · ${order.items.length} line items`}
         actions={
-          <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${orderStatusTone(order.status)}`}>
-            {order.status}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <GstTaxInvoiceButton order={order} />
+            <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${orderStatusTone(order.status)}`}>
+              {order.status}
+            </span>
+          </div>
         }
       />
 

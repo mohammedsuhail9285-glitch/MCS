@@ -52,19 +52,19 @@ export async function sendMail(options: MailOptions): Promise<boolean> {
 function layout(title: string, body: string): string {
   return `<!doctype html><html><body style="margin:0;background:#f6f4ee;font-family:Arial,sans-serif;color:#0b0f0e">
   <div style="max-width:560px;margin:0 auto;padding:32px 20px">
-    <div style="font-weight:800;font-size:20px;letter-spacing:2px;margin-bottom:24px">CADENCE<span style="color:#ff5c35">.</span></div>
+    <div style="font-weight:800;font-size:20px;letter-spacing:2px;margin-bottom:24px">MAHARAJA CYCLE STORES<span style="color:#d61f33">.</span></div>
     <div style="background:#ffffff;border-radius:16px;padding:28px">
       <h1 style="font-size:22px;margin:0 0 16px">${title}</h1>
       ${body}
     </div>
-    <p style="font-size:12px;color:#6e7f79;margin-top:20px">Cadence Cycles · This is a transactional email. Please do not reply.</p>
+    <p style="font-size:12px;color:#6e7f79;margin-top:20px">Maharaja Cycle Stores · Pollachi · This is a transactional email. Please do not reply.</p>
   </div></body></html>`;
 }
 
 export const emailTemplates = {
   welcome: (name: string) =>
     layout(
-      `Welcome to Cadence, ${name}!`,
+      `Welcome to Maharaja Cycle Stores, ${name}!`,
       `<p>Your account is ready. Explore mountain, road, hybrid, city, kids' and electric bicycles built for every kind of ride.</p>
        <p style="margin-top:20px"><a href="${env.FRONTEND_URL}/products" style="background:#0b0f0e;color:#ffffff;padding:12px 20px;border-radius:999px;text-decoration:none">Shop bicycles</a></p>`,
     ),

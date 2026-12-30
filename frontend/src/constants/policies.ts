@@ -1,3 +1,5 @@
+import { STORE_CONFIG } from "@/config/store";
+
 export interface Policy {
   slug: string;
   title: string;
@@ -11,51 +13,33 @@ export const policies: Policy[] = [
     slug: "privacy",
     title: "Privacy Policy",
     summary: "What we collect, why we collect it, and the choices you have.",
-    updated: "1 December 2026",
+    updated: "December 2026",
     sections: [
       {
         heading: "Overview",
         body: [
-          "BUMSONTHESADDLE collects only the information needed to run an online bicycle shop: account details, delivery addresses, order history and payment status references. We do not store card numbers or payment credentials.",
+          `${STORE_CONFIG.storeName} (${STORE_CONFIG.city}, ${STORE_CONFIG.state}) collects only the information needed to run our store: account details, delivery addresses, order history, GST billing details, and payment status references. We never store card numbers or UPI PINs.`,
         ],
       },
       {
         heading: "Information we collect",
         body: [
-          "Account information: name, email address, phone number and a hashed password.",
-          "Order information: products purchased, delivery addresses, order status, and payment provider references.",
-          "Usage information: basic server logs (IP address, browser, requested pages) used for security, fraud prevention and debugging.",
-          "Marketing preferences: newsletter subscription status, which you can change at any time.",
+          "Account information: name, email address, phone number, and a bcrypt-hashed password.",
+          "Order & GST information: products purchased, delivery addresses, optional B2B GSTIN/company name, order status, and payment provider references.",
+          "Usage information: basic server logs used for security, rate limiting, fraud prevention, and debugging.",
         ],
       },
       {
-        heading: "How we use information",
+        heading: "Sharing & Security",
         body: [
-          "To create and secure your account, process orders, arrange delivery, handle returns and provide customer support.",
-          "To send transactional emails such as order confirmations and password reset links.",
-          "To detect abuse and protect the store, including rate limiting and audit logging of administrative actions.",
-          "To send marketing emails only where you have opted in.",
+          "We share data strictly as needed with Razorpay (payments), Cloudinary (if configured for media), and courier partners for order fulfillment. We never sell personal information.",
+          "Authentication uses short-lived HTTP-only cookies with rotating refresh tokens. Payment signatures and webhooks are verified exclusively on the server.",
         ],
       },
       {
-        heading: "Sharing",
+        heading: "Grievance & Contact",
         body: [
-          "We share data with service providers strictly as needed: Razorpay for payments, Cloudinary for image storage, an email provider for transactional email, and a shipping provider if configured.",
-          "We do not sell personal information. We may disclose information where required by law.",
-        ],
-      },
-      {
-        heading: "Your rights",
-        body: [
-          "You can access and update your profile and addresses from your account, and request deletion by contacting support.",
-          "Password reset and account deletion requests are subject to identity verification.",
-          "You can unsubscribe from marketing at any time while continuing to receive transactional emails.",
-        ],
-      },
-      {
-        heading: "Security",
-        body: [
-          "Passwords are hashed with bcrypt. Authentication uses short-lived access tokens in HTTP-only cookies with rotating refresh tokens. Payment signatures and webhooks are verified on the server.",
+          `For privacy or data requests, contact ${STORE_CONFIG.storeName}, ${STORE_CONFIG.addressLine}, ${STORE_CONFIG.city} ${STORE_CONFIG.pincode}, or call ${STORE_CONFIG.phone}.`,
         ],
       },
     ],
@@ -64,84 +48,64 @@ export const policies: Policy[] = [
     slug: "terms",
     title: "Terms & Conditions",
     summary: "The rules that apply when you use this store and place an order.",
-    updated: "1 December 2026",
+    updated: "December 2026",
     sections: [
       {
         heading: "Using this store",
         body: [
-          "By creating an account or placing an order you agree to these terms. You must provide accurate information and keep your account credentials secure.",
-          "You may not use the store for unlawful purposes, attempt to interfere with its operation, or scrape data at a scale that affects availability.",
+          `By creating an account or placing an order with ${STORE_CONFIG.storeName}, you agree to provide accurate delivery and contact information and keep your account credentials secure.`,
         ],
       },
       {
-        heading: "Products and pricing",
+        heading: "Products, MRP & GST",
         body: [
-          "Product descriptions, specifications and images are provided in good faith.",
-          "Prices are shown in Indian Rupees and are inclusive of applicable taxes unless stated otherwise. Shipping is calculated at checkout.",
-          "We may correct pricing or availability errors before dispatch. If a correction affects your order, we will contact you and offer a cancellation or alternative.",
+          "All storefront prices are shown in Indian Rupees (₹ INR) as MRP inclusive of applicable GST (5% GST on bicycles HSN 87120010, electric cycles HSN 871160, and bicycle spare parts HSN 8714).",
+          "A sequential GST Tax Invoice is generated for every order. Businesses may enter their 15-digit GSTIN at checkout for Input Tax Credit.",
         ],
       },
       {
-        heading: "Orders and payment",
+        heading: "Orders, COD & Payment",
         body: [
-          "An order is an offer to purchase. It is accepted when we confirm it, which may follow payment authorisation and stock verification.",
-          "Online payments are processed by Razorpay. Orders are marked paid only after server-side verification of the provider signature or webhook.",
-          "Cash on Delivery orders are payable in full at delivery. Failure to pay may result in cancellation.",
-        ],
-      },
-      {
-        heading: "Liability",
-        body: [
-          "Bicycles must be used, assembled and maintained in accordance with the manufacturer's instructions. Improper assembly, modification or use may void warranties and create safety risks.",
-          "To the extent permitted by law, our liability is limited to the value of the affected order.",
+          "Cash on Delivery is available on shipped orders up to ₹10,000. Orders above ₹10,000 require online payment, a 20% Booking Advance, or Free Ready-to-Ride Pickup (Pay at Store) in Pollachi.",
+          "Online payments are processed by Razorpay and marked paid only after server-side signature or webhook verification.",
         ],
       },
       {
         heading: "Governing law",
         body: [
-          "These terms are governed by the laws of India, with jurisdiction in Bengaluru, Karnataka.",
+          `These terms are governed by the laws of India, with jurisdiction in Pollachi / Coimbatore, ${STORE_CONFIG.state}.`,
         ],
       },
     ],
   },
   {
     slug: "shipping",
-    title: "Shipping Policy",
-    summary: "Charges, timelines and what to expect when your bicycle arrives.",
-    updated: "1 December 2026",
+    title: "Shipping & Semi-Assembled Delivery",
+    summary: "Ready-to-ride pickup in Pollachi, local delivery, and pan-India boxed shipping.",
+    updated: "December 2026",
     sections: [
       {
-        heading: "Charges",
+        heading: "1. Free Ready-to-Ride Pickup (Pollachi)",
         body: [
-          "Standard delivery is free on orders above ₹1,499. Below that threshold, standard delivery is ₹499.",
-          "Express delivery is available for ₹999. Final charges are always recalculated by the server at checkout and shown before payment.",
+          `Select Free Ready-to-Ride Pickup at checkout to collect your bicycle fully assembled, tuned, and safety-checked from ${STORE_CONFIG.storeName}, ${STORE_CONFIG.addressLine}, ${STORE_CONFIG.city}.`,
         ],
       },
       {
-        heading: "Timelines",
+        heading: "2. Local Pollachi & Pan-India Shipping Charges",
         body: [
-          "Estimated delivery timelines are 4–6 working days for standard delivery and 1–2 working days for express, after dispatch. Dispatch usually occurs within 1–2 working days.",
-          "Estimates are not guarantees. Weather, courier capacity and remote locations can affect delivery.",
+          "Accessory orders above ₹1,499 ship free across India. Below ₹1,499, standard shipping is ₹499 (₹149 for local Pollachi delivery) and Express courier is ₹999.",
         ],
       },
       {
-        heading: "Dispatch and tracking",
+        heading: "3. Semi-Assembled Boxed Bicycles",
         body: [
-          "When an order ships, its status changes to Shipped and tracking details (carrier and tracking number) appear in your account.",
-          "If tracking does not update for several working days, contact support with your order number.",
+          "Full bicycles shipped outside Pollachi are dispatched 85% semi-assembled in a reinforced protective bike box. Final assembly requires fitting the front wheel, handlebar, seatpost, and pedals (assembly checklist included; we recommend a quick torque check by a mechanic).",
         ],
       },
       {
-        heading: "Receiving your bicycle",
+        heading: "4. Inspection on Arrival",
         body: [
-          "Please inspect the packaging on arrival. Report visible damage to the delivery partner and to us within 48 hours, with photographs where possible.",
-          "Most bicycles arrive largely assembled; final handlebar, pedal and wheel checks should be completed according to the supplied instructions or by a qualified mechanic.",
-        ],
-      },
-      {
-        heading: "Undeliverable orders",
-        body: [
-          "If an order is returned as undeliverable after reasonable attempts, we will contact you to arrange redelivery or cancellation. Repeated failed deliveries may incur return shipping charges.",
+          `Please inspect the carton upon delivery and report any transit damage within 48 hours with photos by calling ${STORE_CONFIG.phone} or via our Contact page.`,
         ],
       },
     ],
@@ -149,41 +113,47 @@ export const policies: Policy[] = [
   {
     slug: "returns",
     title: "Returns & Refunds",
-    summary: "How to return a bicycle and how refunds are processed.",
-    updated: "1 December 2026",
+    summary: "How to return an item and how refunds are processed.",
+    updated: "December 2026",
     sections: [
       {
         heading: "Return window",
         body: [
-          "Unused bicycles in their original packaging may be returned within 30 days of delivery.",
-          "Bicycles that have been assembled, ridden, modified or damaged are not eligible for change-of-mind returns, unless they are faulty.",
+          "Unused products in original, undamaged packaging may be returned within 30 days of delivery. Assembled, ridden, or modified bicycles are not eligible for change-of-mind returns unless faulty.",
         ],
       },
       {
-        heading: "Faulty products",
+        heading: "Faulty or damaged products",
         body: [
-          "If a bicycle arrives damaged or develops a manufacturing fault, contact us with photographs and your order number. We will arrange inspection, repair, replacement or refund as appropriate.",
-          "Wear-and-tear items such as brake pads, tyres and cables are not covered unless faulty from new.",
-        ],
-      },
-      {
-        heading: "Starting a return",
-        body: [
-          "Contact support from the Contact page with your order number and reason for return. We will confirm eligibility and provide return instructions.",
-          "Return shipping may be arranged by us or by you depending on the reason for return. Refunds are issued after the bicycle is received and inspected.",
+          `If a product arrives damaged or has a manufacturing defect, contact ${STORE_CONFIG.storeName} (${STORE_CONFIG.phone}) with your order number and photos for inspection, repair, replacement, or refund.`,
         ],
       },
       {
         heading: "Refund method and timing",
         body: [
-          "Online payments are refunded to the original payment method through Razorpay where configured. Cash on Delivery orders are refunded manually.",
-          "Bank processing times vary. An order is marked refunded only after the refund has actually been processed by the provider or shop.",
+          "Online Razorpay payments are refunded to the original payment method. Cash on Delivery / Pay-at-Store orders are refunded via bank transfer or store credit after inspection.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "warranty",
+    title: "Warranty & Grievance Policy",
+    summary: "Manufacturer warranty coverage and customer grievance redressal.",
+    updated: "December 2026",
+    sections: [
+      {
+        heading: "Manufacturer Warranty",
+        body: [
+          "All bicycles sold by Maharaja Cycle Stores carry the official manufacturer warranty on frames and forks against manufacturing defects (subject to proper assembly and periodic workshop maintenance). Consumables such as tyres, tubes, brake pads, cables, and chains are excluded from warranty unless faulty out of the box.",
         ],
       },
       {
-        heading: "Cancellations",
+        heading: "Grievance Officer & Support",
         body: [
-          "Orders can be cancelled from your account before dispatch. If an online payment has already been captured, cancellation triggers a refund through the payment provider where available.",
+          `Store: ${STORE_CONFIG.storeName}`,
+          `Address: ${STORE_CONFIG.addressLine}, ${STORE_CONFIG.city}, ${STORE_CONFIG.state} ${STORE_CONFIG.pincode}`,
+          `Phone: ${STORE_CONFIG.phone} (${STORE_CONFIG.openingHours.monSat} Mon–Sat · ${STORE_CONFIG.openingHours.sun} Sun)`,
         ],
       },
     ],

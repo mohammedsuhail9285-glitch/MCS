@@ -21,6 +21,7 @@ import {
   shippingRouter,
   newsletterRouter,
   contactRouter,
+  serviceBookingRouter,
   settingsRouter,
 } from "../modules/shipping/shipping.routes";
 import adminRoutes from "../modules/admin/admin.routes";
@@ -45,6 +46,7 @@ apiRouter.use("/payments", userPaymentRoutes);
 apiRouter.use("/shipping", shippingRouter);
 apiRouter.use("/newsletter", newsletterRouter);
 apiRouter.use("/contact", contactRouter);
+apiRouter.use("/services", serviceBookingRouter);
 apiRouter.use("/store", settingsRouter);
 apiRouter.use("/ai", aiRoutes);
 

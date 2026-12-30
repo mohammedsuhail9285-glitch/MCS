@@ -3,6 +3,7 @@ import { inter, spaceGrotesk } from "@/lib/fonts";
 import { Providers } from "@/components/providers";
 import { CartDrawer } from "@/components/layout/CartDrawer";
 import { AIConciergeDrawer } from "@/components/ai/AIConciergeDrawer";
+import { STORE_CONFIG } from "@/config/store";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -10,37 +11,40 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Bicycles, Spares and Accessories for Indian Cyclists | BUMSONTHESADDLE",
-    template: "%s | BUMSONTHESADDLE",
+    default: `${STORE_CONFIG.storeName} — Bicycles, Spares & Workshop in ${STORE_CONFIG.city}`,
+    template: `%s | ${STORE_CONFIG.storeName}`,
   },
-  description:
-    "Bicycles, spares, apparel and accessories for Indian cyclists. Road, mountain, hybrid, city, kids and electric bikes with free shipping over ₹1,499 and 30-day easy returns.",
+  description: `Bicycles, spares, apparel and accessories at ${STORE_CONFIG.storeName}, ${STORE_CONFIG.city} (since ${STORE_CONFIG.establishedYear}). Free ready-to-ride pickup in Pollachi and pan-India shipping.`,
   keywords: [
     "bicycles",
+    "cycle shop Pollachi",
+    "Maharaja Cycle Stores",
+    "Hero Cycles",
+    "Hercules",
+    "Montra",
+    "Firefox",
+    "Phoenix",
     "mountain bikes",
     "road bikes",
     "hybrid bikes",
     "electric bikes",
     "kids bikes",
-    "cycle shop",
     "cycling accessories",
-    "BUMSONTHESADDLE",
   ],
-  applicationName: "BUMSONTHESADDLE",
-  authors: [{ name: "BUMSONTHESADDLE" }],
+  applicationName: STORE_CONFIG.storeName,
+  authors: [{ name: STORE_CONFIG.storeName }],
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "BUMSONTHESADDLE",
-    title: "Bicycles, Spares and Accessories for Indian Cyclists | BUMSONTHESADDLE",
-    description:
-      "Bicycles, spares, apparel and accessories for Indian cyclists — riding with India since 2006.",
+    siteName: STORE_CONFIG.storeName,
+    title: `${STORE_CONFIG.storeName} — Bicycles, Spares & Workshop in ${STORE_CONFIG.city}`,
+    description: `${STORE_CONFIG.tagline} Serving riders in ${STORE_CONFIG.city} and across India since ${STORE_CONFIG.establishedYear}.`,
     images: [{ url: "/images/banners/og-cover.jpg", width: 1376, height: 768, alt: "Cyclist on a mountain ridge" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bicycles, Spares and Accessories for Indian Cyclists | BUMSONTHESADDLE",
-    description: "Bicycles, spares and accessories for Indian cyclists.",
+    title: `${STORE_CONFIG.storeName} — Bicycles, Spares & Workshop in ${STORE_CONFIG.city}`,
+    description: `${STORE_CONFIG.tagline} Serving riders since ${STORE_CONFIG.establishedYear}.`,
     images: ["/images/banners/og-cover.jpg"],
   },
   icons: {

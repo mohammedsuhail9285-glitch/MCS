@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Mail, Save, ShieldCheck, Users } from "lucide-react";
 import { api, apiMessage, apiWithMeta } from "@/lib/api";
-import type { StoreSettings } from "@/types";
+import type { ServiceBooking, StoreSettings } from "@/types";
 import { formatDate } from "@/lib/utils";
 import { PageHeader, AdminTable, thClass, tdClass, AdminBadge } from "@/components/admin/ui";
 import { Button } from "@/components/ui/Button";
@@ -42,12 +42,13 @@ interface AuditRow {
 const tabs = [
   { id: "store", label: "Store details" },
   { id: "messages", label: "Messages" },
+  { id: "services", label: "Workshop Services" },
   { id: "newsletter", label: "Newsletter" },
   { id: "audit", label: "Audit log" },
 ] as const;
 
 const emptySettings: StoreSettings = {
-  storeName: "BUMSONTHESADDLE",
+  storeName: "Maharaja Cycle Stores",
   supportEmail: "",
   supportPhone: "",
   address: "",
@@ -55,6 +56,10 @@ const emptySettings: StoreSettings = {
   state: "",
   postalCode: "",
   country: "India",
+  gstin: "33AADPH1991A1ZA",
+  codMaxOrderValue: "10000",
+  freeShippingThreshold: "1499",
+  bookingAdvancePercent: "20",
   currency: "INR",
   announcement: "",
   instagram: "",
@@ -76,6 +81,12 @@ export default function AdminSettingsPage() {
     queryKey: ["admin-messages"],
     queryFn: () => apiWithMeta<ContactMessage[]>("/admin/contact-messages?limit=50"),
     enabled: tab === "messages",
+  });
+
+  const { data: serviceBookings } = useQuery({
+    queryKey: ["admin-service-bookings"],
+    queryFn: () => apiWithMeta<ServiceBooking[]>("/admin/service-bookings?limit=50"),
+    enabled: tab === "services",
   });
 
   const { data: newsletter } = useQuery({
@@ -113,6 +124,19 @@ export default function AdminSettingsPage() {
     onSuccess: () => {
       toast.success("Message updated");
       queryClient.invalidateQueries({ queryKey: ["admin-messages"] });
+    },
+    onError: (error) => toast.error(apiMessage(error)),
+  });
+
+  const updateBooking = useMutation({
+    mutationFn: (input: { id: string; status: string }) =>
+      api(`/admin/service-bookings/${input.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: input.status }),
+      }),
+    onSuccess: () => {
+      toast.success("Service booking updated");
+      queryClient.invalidateQueries({ queryKey: ["admin-service-bookings"] });
     },
     onError: (error) => toast.error(apiMessage(error)),
   });
@@ -160,6 +184,10 @@ export default function AdminSettingsPage() {
                 <Input label="State" value={form.state} onChange={(event) => setForm({ ...form, state: event.target.value })} />
                 <Input label="Postal code" value={form.postalCode} onChange={(event) => setForm({ ...form, postalCode: event.target.value })} />
                 <Input label="Country" value={form.country} onChange={(event) => setForm({ ...form, country: event.target.value })} />
+                <Input label="Store GSTIN" value={form.gstin ?? ""} onChange={(event) => setForm({ ...form, gstin: event.target.value.toUpperCase() })} />
+                <Input label="COD max order value (₹)" type="number" value={form.codMaxOrderValue ?? "10000"} onChange={(event) => setForm({ ...form, codMaxOrderValue: event.target.value })} />
+                <Input label="Free shipping threshold (₹)" type="number" value={form.freeShippingThreshold ?? "1499"} onChange={(event) => setForm({ ...form, freeShippingThreshold: event.target.value })} />
+                <Input label="Booking advance (%)" type="number" value={form.bookingAdvancePercent ?? "20"} onChange={(event) => setForm({ ...form, bookingAdvancePercent: event.target.value })} />
                 <div className="sm:col-span-2">
                   <Textarea label="Announcement bar text" rows={2} value={form.announcement} onChange={(event) => setForm({ ...form, announcement: event.target.value })} />
                 </div>
@@ -249,6 +277,63 @@ export default function AdminSettingsPage() {
                   </td>
                 </tr>
               ) : null}
+            </tbody>
+          </AdminTable>
+        </div>
+      ) : null}
+
+      {tab === "services" ? (
+        <div>
+          <div className="mb-3 flex items-center gap-2 text-xs text-ink-500">
+            {serviceBookings?.meta?.total ?? 0} workshop service bookings
+          </div>
+          <AdminTable>
+            <thead>
+              <tr>
+                <th className={thClass}>Customer</th>
+                <th className={thClass}>Bicycle &amp; Service</th>
+                <th className={thClass}>Preferred Date</th>
+                <th className={thClass}>Status</th>
+                <th className={thClass}>Update</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(serviceBookings?.data ?? []).map((booking) => (
+                <tr key={booking.id} className="hover:bg-paper/50">
+                  <td className={tdClass}>
+                    <p className="text-xs font-semibold text-ink">{booking.name}</p>
+                    <p className="text-[10px] text-ink-400">{booking.phone}</p>
+                    {booking.email ? <p className="text-[10px] text-ink-400">{booking.email}</p> : null}
+                  </td>
+                  <td className={tdClass}>
+                    <p className="text-xs font-semibold">{booking.serviceType}</p>
+                    <p className="text-[11px] text-ink-500">
+                      {[booking.bikeBrand, booking.bikeModel].filter(Boolean).join(" ") || "Bicycle"}
+                    </p>
+                    {booking.notes ? <p className="mt-0.5 text-[10px] text-ink-400">{booking.notes}</p> : null}
+                  </td>
+                  <td className={tdClass}>{formatDate(booking.preferredDate)}</td>
+                  <td className={tdClass}>
+                    <AdminBadge tone={booking.status === "COMPLETED" ? "lime" : "neutral"}>
+                      {booking.status}
+                    </AdminBadge>
+                  </td>
+                  <td className={tdClass}>
+                    <select
+                      aria-label="Update service booking status"
+                      value={booking.status}
+                      onChange={(e) => updateBooking.mutate({ id: booking.id, status: e.target.value })}
+                      className="rounded-lg border border-ink/15 bg-white px-2 py-1 text-xs"
+                    >
+                      <option value="NEW">NEW</option>
+                      <option value="CONFIRMED">CONFIRMED</option>
+                      <option value="IN_PROGRESS">IN_PROGRESS</option>
+                      <option value="COMPLETED">COMPLETED</option>
+                      <option value="CANCELLED">CANCELLED</option>
+                    </select>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </AdminTable>
         </div>

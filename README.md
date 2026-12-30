@@ -1,6 +1,6 @@
-# BUMSONTHESADDLE — bicycle e-commerce platform
+# Maharaja Cycle Stores — Bicycle E-Commerce Platform
 
-A complete, custom bicycle e-commerce platform: **Next.js storefront + Express/TypeScript API + PostgreSQL via Prisma**.
+A complete, custom bicycle e-commerce platform for **Maharaja Cycle Stores** (Pollachi, Tamil Nadu — Est. 1995): **Next.js 14 storefront + Express/TypeScript API + PostgreSQL via Prisma**.
 
 The storefront is styled after [bumsonthesaddle.com](https://bumsonthesaddle.com/) — announcement/USP bar, mega-menu header with search, full-width hero slider, Best Sellers & New Arrivals product carousels with Add-To-Cart, category showcase sections, proudly-Indian and top-brand grids, and a black footer with newsletter and payment badges. Everything is implemented in **plain Next.js + Tailwind CSS — there is no Shopify and no Liquid anywhere in this repository**; all pages are normal React/TypeScript code running on the Express API.
 
@@ -19,20 +19,27 @@ No assets, logo files or long text passages were copied from the reference site:
 | Database | Normalized PostgreSQL schema, 26 tables, indexes, constraints, versioned migration, deterministic seed |
 | Quality | 24 backend integration/unit tests, 16 frontend unit tests, production build, responsive visual QA |
 
-## Quick start (local development)
+## Quick start (local development — exact startup order)
 
 Requirements: **Node.js ≥ 20** and **PostgreSQL ≥ 15**.
 
+Start services in this exact order (**1. Database → 2. Backend → 3. Frontend**):
+
 ```bash
-# Terminal 1 — install, then start the local database and leave it running
-npm run setup
+# 1. Database — install & start PostgreSQL (or point backend/.env DATABASE_URL to your local Postgres)
 npm run db:start
 
-# Terminal 2 — create schema, seed sample data, start the app
+# 2. Backend — generate Prisma client, apply migrations, seed catalog, and start API (:4000)
+npm --prefix backend run db:generate
 npm --prefix backend run db:deploy
 npm --prefix backend run db:seed
-npm run dev
+npm run dev:backend
+
+# 3. Frontend — start Next.js storefront (:3000)
+npm run dev:frontend
 ```
+
+(Or run `npm run dev` to start Backend + Frontend together once PostgreSQL is running.)
 
 Then open:
 

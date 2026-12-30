@@ -47,7 +47,7 @@ export function AIProductInsights({ slug, productName }: { slug: string; product
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-ink">
-            <Sparkles className="h-3 w-3" /> Cadence AI Telemetry
+            <Sparkles className="h-3 w-3" /> Maharaja AI Telemetry
           </span>
           <h2 className="mt-2.5 font-display text-2xl font-semibold tracking-tight">
             Indian Road &amp; Rider Intelligence

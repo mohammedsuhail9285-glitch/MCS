@@ -24,7 +24,7 @@ export function AuthShell({
         <div className="relative hidden min-h-[600px] bg-ink lg:block">
           <Image
             src="/images/banners/auth-cycling.jpg"
-            alt="BUMSONTHESADDLE studio road bicycle"
+            alt="Maharaja Cycle Stores studio road bicycle"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 45vw"
@@ -33,7 +33,7 @@ export function AuthShell({
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/20" />
           <div className="absolute inset-x-0 top-0 flex items-center justify-between p-8">
             <Link href="/" className="text-xs font-black uppercase tracking-[0.18em] text-white">
-              Bumsonthesaddle
+              Maharaja Cycle Stores
             </Link>
             <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm">
               Since 2006

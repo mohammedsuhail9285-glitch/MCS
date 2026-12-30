@@ -41,3 +41,16 @@ export const writeLimiter = rateLimit({
     errors: [],
   },
 });
+
+export const formLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  skip,
+  message: {
+    success: false,
+    message: "Too many submissions. Please wait a few minutes and try again.",
+    errors: [],
+  },
+});

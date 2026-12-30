@@ -69,7 +69,7 @@ app.use(
 app.get("/health", async (_req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
-    res.json({ success: true, message: "Cadence API healthy", data: { database: "up" } });
+    res.json({ success: true, message: "Maharaja Cycle Stores API healthy", data: { database: "up" } });
   } catch {
     res.status(503).json({ success: false, message: "Database unavailable", errors: [] });
   }

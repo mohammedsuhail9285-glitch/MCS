@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bike, HeartHandshake, Leaf, Wrench } from "lucide-react";
+import { STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "About us",
-  description:
-    "BUMSONTHESADDLE is an independent bicycle shop built around real riders, honest advice and properly assembled bicycles.",
+  description: `${STORE_CONFIG.storeName} has been serving riders in ${STORE_CONFIG.city}, ${STORE_CONFIG.state} since ${STORE_CONFIG.establishedYear} with honest advice, hand-assembled bicycles, and expert workshop care.`,
   alternates: { canonical: "/about" },
 };
 
@@ -47,14 +47,17 @@ export default function AboutPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/20" />
         <div className="container-x relative py-20 lg:py-28">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-lime">Our story</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-lime">
+            Pollachi Heritage · Since {STORE_CONFIG.establishedYear}
+          </p>
           <h1 className="mt-4 max-w-2xl font-display text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
-            A bicycle shop for people who actually ride.
+            {STORE_CONFIG.storeName}: Built for riders who actually ride.
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-paper/70">
-            BUMSONTHESADDLE is an independent, rider-owned shop. We stock a considered range across
-            mountain, road, hybrid, city, kids and electric — and we build every bicycle by hand
-            before it leaves us.
+            Serving {STORE_CONFIG.city} and riders across {STORE_CONFIG.state} since{" "}
+            {STORE_CONFIG.establishedYear}. We stock Hero Cycles, Hercules, Montra, Firefox,
+            Phoenix, Giant, Trek, and genuine spares — with every local bicycle hand-assembled and
+            safety-checked in our workshop.
           </p>
           <Link href="/products" className="btn-lime mt-8">
             Explore the collection <ArrowRight className="h-4 w-4" />
@@ -80,17 +83,20 @@ export default function AboutPage() {
             </h2>
             <div className="prose-cadence mt-4">
               <p>
-                We started Bumsonthesaddle after years of watching people buy the wrong bicycle — too much
-                bike, too little bike, or a bike that never quite fit. The result is usually the
-                same: it sits in the garage.
+                Founded in {STORE_CONFIG.city} in {STORE_CONFIG.establishedYear},{" "}
+                {STORE_CONFIG.storeName} has helped thousands of families, students, commuters, and
+                endurance riders find the right bicycle — never too much bike, never too little, and
+                always properly sized.
               </p>
               <p>
-                Our approach is simpler. We ask where you ride, how often, and what you want the
-                bicycle to do. Then we help you choose something you will genuinely use.
+                Our approach is simple: we ask where you ride, how often, and what you want the
+                bicycle to do. Then we match you to the right frame and set it up in our{" "}
+                {STORE_CONFIG.city} workshop.
               </p>
               <p>
-                Every bicycle we stock is selected for real Indian roads, trails, and commutes, and
-                safety-checked by our workshop team before dispatch.
+                Whether you choose Free Ready-to-Ride Pickup at Maharaja Complex on Bioscope Road or
+                pan-India boxed delivery, every bicycle is backed by transparent GST invoicing and
+                genuine manufacturer warranty support.
               </p>
             </div>
           </div>

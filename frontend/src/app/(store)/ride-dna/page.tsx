@@ -326,7 +326,7 @@ export default function RideDnaPage() {
                     {result.profile.archetype}
                   </span>
                   <span className="text-[11px] uppercase tracking-[0.16em] text-ink-300">
-                    Engine: {result.engine === "local" ? "Cadence Telemetry AI" : result.engine.toUpperCase()}
+                    Engine: {result.engine === "local" ? "Maharaja Telemetry AI" : result.engine.toUpperCase()}
                   </span>
                 </div>
 

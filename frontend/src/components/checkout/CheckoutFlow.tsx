@@ -36,6 +36,7 @@ declare global {
 }
 
 const FREE_SHIPPING = 1499;
+const LOCAL_POLLACHI_FEE = 149;
 const STANDARD_FEE = 499;
 const EXPRESS_FEE = 999;
 
@@ -52,6 +53,9 @@ interface CouponPreview {
 }
 
 interface RazorpayOrderInfo {
+  demoMode?: boolean;
+  demoPaymentId?: string;
+  demoSignature?: string;
   keyId: string;
   razorpayOrderId: string;
   amount: number;
@@ -70,8 +74,14 @@ export default function CheckoutFlow() {
   const [addressId, setAddressId] = useState("");
   const [useNewAddress, setUseNewAddress] = useState(false);
   const [saveAddress, setSaveAddress] = useState(true);
-  const [deliveryMethod, setDeliveryMethod] = useState<"standard" | "express">("standard");
+  const [deliveryMethod, setDeliveryMethod] = useState<
+    "pickup" | "local_pollachi" | "standard" | "express"
+  >("pickup");
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "razorpay">("cod");
+  const [isBookingAdvance, setIsBookingAdvance] = useState(false);
+  const [isB2B, setIsB2B] = useState(false);
+  const [buyerCompanyName, setBuyerCompanyName] = useState("");
+  const [buyerGstin, setBuyerGstin] = useState("");
   const [couponCode, setCouponCode] = useState("");
   const [coupon, setCoupon] = useState<CouponPreview | null>(null);
   const [couponLoading, setCouponLoading] = useState(false);
@@ -122,19 +132,46 @@ export default function CheckoutFlow() {
     }
   }, [addresses, addressId, profile]);
 
-  useEffect(() => {
-    if (paymentConfig && !paymentConfig.onlineEnabled) setPaymentMethod("cod");
-  }, [paymentConfig]);
+  const codMax = paymentConfig?.codMaxOrderValue ?? 10000;
+  const advancePercent = paymentConfig?.bookingAdvancePercent ?? 20;
+  const onlineAvailable = Boolean(paymentConfig?.onlineEnabled || paymentConfig?.demoMode);
 
   const subtotal = cart?.subtotal ?? 0;
   const shipping =
-    deliveryMethod === "express" ? EXPRESS_FEE : subtotal >= FREE_SHIPPING ? 0 : STANDARD_FEE;
+    deliveryMethod === "pickup"
+      ? 0
+      : deliveryMethod === "local_pollachi"
+        ? subtotal >= FREE_SHIPPING
+          ? 0
+          : LOCAL_POLLACHI_FEE
+        : deliveryMethod === "express"
+          ? EXPRESS_FEE
+          : subtotal >= FREE_SHIPPING
+            ? 0
+            : STANDARD_FEE;
   const discount = coupon?.discount ?? 0;
   const total = Math.max(0, subtotal - discount + shipping);
+  const codAllowed = deliveryMethod === "pickup" || total <= codMax;
+  const payableNow =
+    paymentMethod === "razorpay" && isBookingAdvance && total > codMax
+      ? Math.round((total * advancePercent) / 100)
+      : total;
+
+  useEffect(() => {
+    if (!codAllowed && paymentMethod === "cod" && onlineAvailable) {
+      setPaymentMethod("razorpay");
+    }
+  }, [codAllowed, paymentMethod, onlineAvailable]);
 
   const deliveryDate = useMemo(() => {
     const date = new Date();
-    date.setDate(date.getDate() + (deliveryMethod === "express" ? 2 : 5));
+    const days =
+      deliveryMethod === "pickup" || deliveryMethod === "local_pollachi"
+        ? 1
+        : deliveryMethod === "express"
+          ? 2
+          : 5;
+    date.setDate(date.getDate() + days);
     return date.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "long" });
   }, [deliveryMethod]);
 
@@ -177,26 +214,38 @@ export default function CheckoutFlow() {
     }
     setPlacing(true);
     try {
+      if (isB2B) {
+        if (!buyerCompanyName.trim() || !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(buyerGstin.trim().toUpperCase())) {
+          toast.error("Enter a valid company name and 15-character GSTIN for B2B GST billing");
+          return;
+        }
+      }
       const values = getValues();
       const payload = {
-        ...(useNewAddress || !addressId
-          ? {
-              shippingAddress: {
-                label: values.label || "Home",
-                fullName: values.fullName,
-                phone: values.phone,
-                addressLine1: values.addressLine1,
-                addressLine2: values.addressLine2 || "",
-                city: values.city,
-                state: values.state,
-                postalCode: values.postalCode,
-                country: values.country || "India",
-              },
-              saveAddress,
-            }
-          : { addressId }),
+        ...(deliveryMethod === "pickup" && !useNewAddress && !addressId
+          ? {}
+          : useNewAddress || !addressId
+            ? {
+                shippingAddress: {
+                  label: values.label || "Home",
+                  fullName: values.fullName,
+                  phone: values.phone,
+                  addressLine1: values.addressLine1,
+                  addressLine2: values.addressLine2 || "",
+                  city: values.city,
+                  state: values.state,
+                  postalCode: values.postalCode,
+                  country: values.country || "India",
+                },
+                saveAddress,
+              }
+            : { addressId }),
         deliveryMethod,
         paymentMethod,
+        isBookingAdvance: paymentMethod === "razorpay" && isBookingAdvance && total > codMax,
+        isB2B,
+        buyerCompanyName: isB2B ? buyerCompanyName.trim() : "",
+        buyerGstin: isB2B ? buyerGstin.trim().toUpperCase() : "",
         couponCode: coupon?.code || "",
         customerNote: customerNote.trim() || undefined,
       };
@@ -231,6 +280,21 @@ export default function CheckoutFlow() {
         method: "POST",
         body: JSON.stringify({ orderId: order.id }),
       });
+
+      if (rzpOrder.demoMode && rzpOrder.demoPaymentId && rzpOrder.demoSignature) {
+        await api(`/payments/razorpay/verify`, {
+          method: "POST",
+          body: JSON.stringify({
+            orderId: order.id,
+            razorpay_order_id: rzpOrder.razorpayOrderId,
+            razorpay_payment_id: rzpOrder.demoPaymentId,
+            razorpay_signature: rzpOrder.demoSignature,
+          }),
+        });
+        toast.success("Test/Demo payment verified on server — order confirmed");
+        router.push(`/account/orders/${order.id}?placed=1`);
+        return;
+      }
 
       await loadRazorpayScript();
 
@@ -479,25 +543,42 @@ export default function CheckoutFlow() {
 
           {step === 2 ? (
             <div>
-              <h2 className="font-display text-xl font-semibold">Delivery method</h2>
+              <h2 className="font-display text-xl font-semibold">Fulfillment &amp; delivery</h2>
               <p className="mt-1 text-xs text-ink-400">
-                Delivery estimates are sample timelines and confirmed after dispatch.
+                Choose ready-to-ride pickup in Pollachi or pan-India courier delivery.
               </p>
               <div className="mt-4 space-y-3">
                 {[
                   {
+                    id: "pickup" as const,
+                    title: "Free Ready-to-Ride Pickup — Maharaja Cycle Stores, Pollachi",
+                    time: "Ready within 24 hours",
+                    price: 0,
+                    note: "Fully assembled & tuned by our workshop mechanics · Pay at Store available",
+                  },
+                  {
+                    id: "local_pollachi" as const,
+                    title: "Local Pollachi Ready-to-Ride Delivery",
+                    time: "1–2 days",
+                    price: subtotal >= FREE_SHIPPING ? 0 : LOCAL_POLLACHI_FEE,
+                    note: subtotal >= FREE_SHIPPING ? "Free above ₹1,499" : "Same/next-day local van",
+                  },
+                  {
                     id: "standard" as const,
-                    title: "Standard delivery",
+                    title: "Standard Pan-India Shipping",
                     time: "4–6 working days",
                     price: subtotal >= FREE_SHIPPING ? 0 : STANDARD_FEE,
-                    note: subtotal >= FREE_SHIPPING ? "Free on this order" : "Free over ₹1,499",
+                    note:
+                      subtotal >= FREE_SHIPPING
+                        ? "Free accessory shipping above ₹1,499"
+                        : "85% semi-assembled in protective bike box",
                   },
                   {
                     id: "express" as const,
-                    title: "Express delivery",
+                    title: "Express Pan-India Courier",
                     time: "1–2 working days",
                     price: EXPRESS_FEE,
-                    note: "Priority dispatch",
+                    note: "Priority dispatch · 85% semi-assembled bike box",
                   },
                 ].map((option) => (
                   <label
@@ -513,7 +594,7 @@ export default function CheckoutFlow() {
                       onChange={() => setDeliveryMethod(option.id)}
                       className="h-4 w-4 accent-ink"
                     />
-                    <Truck className="h-5 w-5 text-ink-400" />
+                    <Truck className="h-5 w-5 shrink-0 text-ink-400" />
                     <div className="flex-1">
                       <p className="text-sm font-semibold">{option.title}</p>
                       <p className="text-xs text-ink-400">
@@ -526,8 +607,15 @@ export default function CheckoutFlow() {
                   </label>
                 ))}
               </div>
+              {(deliveryMethod === "standard" || deliveryMethod === "express") && (
+                <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
+                  <strong>Semi-Assembled Boxed Shipping:</strong> Full bicycles ship 85% assembled
+                  for transit safety. You only need to fit the front wheel, handlebar, seatpost, and
+                  pedals (assembly checklist included).
+                </div>
+              )}
               <div className="mt-4 rounded-2xl bg-paper p-4 text-xs text-ink-500">
-                Estimated arrival: <strong className="text-ink">{deliveryDate}</strong>
+                Estimated ready/arrival date: <strong className="text-ink">{deliveryDate}</strong>
               </div>
               <div className="mt-6 flex justify-between">
                 <Button variant="ghost" onClick={() => setStep(1)}>
@@ -542,28 +630,43 @@ export default function CheckoutFlow() {
 
           {step === 3 ? (
             <div>
-              <h2 className="font-display text-xl font-semibold">Payment</h2>
+              <h2 className="font-display text-xl font-semibold">Payment &amp; GST Billing</h2>
               <p className="mt-1 text-xs text-ink-400">
-                Online payments are verified on our server before an order is marked paid.
+                All prices are MRP inclusive of GST. Online payments are verified exclusively via
+                server-side signature verification.
               </p>
 
               <div className="mt-4 space-y-3">
                 <label
                   className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition ${
                     paymentMethod === "cod" ? "border-ink bg-paper/70" : "border-ink/10 hover:border-ink/30"
-                  }`}
+                  } ${!codAllowed ? "opacity-55" : ""}`}
                 >
                   <input
                     type="radio"
                     name="payment"
                     checked={paymentMethod === "cod"}
-                    onChange={() => setPaymentMethod("cod")}
+                    disabled={!codAllowed}
+                    onChange={() => {
+                      setPaymentMethod("cod");
+                      setIsBookingAdvance(false);
+                    }}
                     className="h-4 w-4 accent-ink"
                   />
-                  <Wallet className="h-5 w-5 text-ink-400" />
+                  <Wallet className="h-5 w-5 shrink-0 text-ink-400" />
                   <div className="flex-1">
-                    <p className="text-sm font-semibold">Cash on Delivery</p>
-                    <p className="text-xs text-ink-400">Pay the delivery partner when your bicycle arrives.</p>
+                    <p className="text-sm font-semibold">
+                      {deliveryMethod === "pickup"
+                        ? "Pay at Store / Reserve (Pollachi Pickup)"
+                        : "Cash on Delivery"}
+                    </p>
+                    <p className="text-xs text-ink-400">
+                      {codAllowed
+                        ? deliveryMethod === "pickup"
+                          ? "Reserve your bicycle now and pay by cash, UPI, or card when you pick it up."
+                          : `Available for orders up to ${formatINR(codMax)}.`
+                        : `COD is capped at ${formatINR(codMax)} for shipped orders. Pay online, choose a ${advancePercent}% Booking Advance, or select Free Store Pickup.`}
+                    </p>
                   </div>
                 </label>
 
@@ -572,26 +675,80 @@ export default function CheckoutFlow() {
                     paymentMethod === "razorpay"
                       ? "border-ink bg-paper/70"
                       : "border-ink/10 hover:border-ink/30"
-                  } ${!paymentConfig?.onlineEnabled ? "opacity-60" : ""}`}
+                  } ${!onlineAvailable ? "opacity-60" : ""}`}
                 >
                   <input
                     type="radio"
                     name="payment"
                     checked={paymentMethod === "razorpay"}
                     onChange={() => setPaymentMethod("razorpay")}
-                    disabled={!paymentConfig?.onlineEnabled}
+                    disabled={!onlineAvailable}
                     className="h-4 w-4 accent-ink"
                   />
-                  <CreditCard className="h-5 w-5 text-ink-400" />
+                  <CreditCard className="h-5 w-5 shrink-0 text-ink-400" />
                   <div className="flex-1">
-                    <p className="text-sm font-semibold">Pay online — UPI / card / netbanking</p>
+                    <p className="text-sm font-semibold">
+                      Pay Online — UPI / Cards / Net Banking / EMI
+                    </p>
                     <p className="text-xs text-ink-400">
                       {paymentConfig?.onlineEnabled
-                        ? "Secured by Razorpay. Test mode until live keys are configured."
-                        : "Online payment is not configured. Add Razorpay keys to the backend .env."}
+                        ? "Secured by Razorpay. Supports UPI, Visa, Mastercard, RuPay, Net Banking & EMI."
+                        : paymentConfig?.demoMode
+                          ? "Local Test/Demo Payment Fallback active (server-signed verification). Add Razorpay keys for live checkout."
+                          : "Online payment is not configured."}
                     </p>
                   </div>
                 </label>
+
+                {paymentMethod === "razorpay" && total > codMax && (
+                  <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-ink/15 bg-paper/60 p-4">
+                    <input
+                      type="checkbox"
+                      checked={isBookingAdvance}
+                      onChange={(e) => setIsBookingAdvance(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 accent-ink"
+                    />
+                    <div className="text-xs">
+                      <p className="font-semibold text-ink">
+                        Pay {advancePercent}% Booking Advance ({formatINR(Math.round((total * advancePercent) / 100))})
+                      </p>
+                      <p className="mt-0.5 text-ink-500">
+                        Reserve your bicycle online today and pay the remaining{" "}
+                        {formatINR(total - Math.round((total * advancePercent) / 100))} at delivery
+                        or store pickup.
+                      </p>
+                    </div>
+                  </label>
+                )}
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-ink/10 p-4">
+                <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold">
+                  <input
+                    type="checkbox"
+                    checked={isB2B}
+                    onChange={(e) => setIsB2B(e.target.checked)}
+                    className="h-4 w-4 accent-ink"
+                  />
+                  Request B2B GST Tax Invoice (Input Tax Credit)
+                </label>
+                {isB2B && (
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <Input
+                      label="Company / Business Name"
+                      placeholder="e.g. Pollachi Cycling Club Pvt Ltd"
+                      value={buyerCompanyName}
+                      onChange={(e) => setBuyerCompanyName(e.target.value)}
+                    />
+                    <Input
+                      label="15-Digit GSTIN"
+                      placeholder="e.g. 33AABCU9603R1ZM"
+                      value={buyerGstin}
+                      onChange={(e) => setBuyerGstin(e.target.value.toUpperCase())}
+                      maxLength={15}
+                    />
+                  </div>
+                )}
               </div>
 
               <div className="mt-5 rounded-2xl border border-ink/10 p-4">
@@ -658,7 +815,14 @@ export default function CheckoutFlow() {
                     </>
                   ) : (
                     <>
-                      {paymentMethod === "cod" ? "Place order" : "Pay securely"} · {formatINR(total)}
+                      {paymentMethod === "cod"
+                        ? deliveryMethod === "pickup"
+                          ? "Reserve for Pickup"
+                          : "Place order"
+                        : isBookingAdvance
+                          ? "Pay Advance"
+                          : "Pay securely"}{" "}
+                      · {formatINR(payableNow)}
                     </>
                   )}
                 </Button>

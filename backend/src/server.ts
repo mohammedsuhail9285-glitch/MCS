@@ -5,7 +5,7 @@ import { logger } from "./logger";
 
 const server = app.listen(env.PORT, "0.0.0.0", () => {
   logger.info(
-    `Cadence Cycles API listening on http://localhost:${env.PORT}/api (${env.NODE_ENV})`,
+    `Maharaja Cycle Stores API listening on http://localhost:${env.PORT}/api (${env.NODE_ENV})`,
   );
 });
 

@@ -84,7 +84,7 @@ export async function registerUser(input: {
   const session = await createSession(user, input.meta ?? {});
   void sendMail({
     to: user.email,
-    subject: "Welcome to Cadence Cycles",
+    subject: "Welcome to Maharaja Cycle Stores",
     html: emailTemplates.welcome(user.name),
   });
   return { user: sanitizeUser(user), ...session };
@@ -156,7 +156,7 @@ export async function requestPasswordReset(email: string) {
   const resetUrl = `${env.FRONTEND_URL}/account/reset-password?token=${rawToken}`;
   await sendMail({
     to: user.email,
-    subject: "Reset your Cadence Cycles password",
+    subject: "Reset your Maharaja Cycle Stores password",
     html: emailTemplates.resetPassword(user.name, resetUrl),
   });
 

@@ -41,7 +41,7 @@ export function AIConciergeDrawer() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hey rider! I'm the Cadence AI Mechanic. Ask me to find bikes by budget, Indian road terrain, frame sizing, or compare components from our live workshop catalog.",
+      text: "Hey rider! I'm the Maharaja AI Mechanic. Ask me to find bikes by budget, Indian road terrain, frame sizing, or compare components from our Pollachi showroom catalog.",
     },
   ]);
 
@@ -114,7 +114,7 @@ export function AIConciergeDrawer() {
           type="button"
           onClick={() => openConcierge()}
           className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-lime shadow-lift transition hover:scale-[1.03] hover:bg-ink-800"
-          aria-label="Open Cadence AI Mechanic"
+          aria-label="Open Maharaja AI Mechanic"
         >
           <Sparkles className="h-4 w-4" />
           <span className="hidden sm:inline">AI Mechanic</span>
@@ -137,7 +137,7 @@ export function AIConciergeDrawer() {
           }`}
           role="dialog"
           aria-modal="true"
-          aria-label="Cadence AI Mechanic"
+          aria-label="Maharaja AI Mechanic"
         >
           <div className="flex items-center justify-between border-b border-ink/10 bg-ink px-5 py-4 text-paper">
             <div className="flex items-center gap-2.5">
@@ -146,7 +146,7 @@ export function AIConciergeDrawer() {
               </span>
               <div>
                 <p className="font-display text-base font-semibold leading-tight">
-                  Cadence AI Mechanic
+                  Maharaja AI Mechanic
                 </p>
                 <p className="text-[11px] text-ink-300">
                   {conciergeProductSlug

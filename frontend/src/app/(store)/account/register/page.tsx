@@ -37,7 +37,7 @@ export default function RegisterPage() {
         }),
       });
       queryClient.setQueryData(["me"], data.user);
-      toast.success("Account created — welcome to Bumsonthesaddle");
+      toast.success("Account created — welcome to Maharaja Cycle Stores");
       router.push("/account/profile");
       router.refresh();
     } catch (error) {
@@ -47,7 +47,7 @@ export default function RegisterPage() {
 
   return (
     <AuthShell
-      eyebrow="Join Bumsonthesaddle"
+      eyebrow="Join Maharaja Cycle Stores"
       title="Create an account"
       subtitle="Faster checkout, order tracking and a wishlist that follows you."
       footer={

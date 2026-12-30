@@ -11,11 +11,13 @@ import {
 import { prisma } from "../../config/prisma";
 import { ApiError } from "../../middleware/errorHandler";
 import { ORDER_STATUS_FLOW, SHIPPING } from "../../config/constants";
+import { STORE_CONFIG } from "../../config/store";
 import { toNumber, roundMoney } from "../../utils/money";
+import { computeLineGst, isIntraStateOrder } from "../../utils/gst";
 import { generateOrderNumber, pagination } from "../../utils/orderNumber";
 import { evaluateCoupon } from "../coupons/coupon.service";
 import { computeShipping, deliveryDate } from "../shipping/shipping.service";
-import { razorpayEnabled } from "../../config/env";
+import { isProd, razorpayEnabled } from "../../config/env";
 import { refundPayment } from "../../integrations/razorpay/razorpay.service";
 import { emailTemplates, sendMail } from "../../integrations/email/email.service";
 import { z } from "zod";
@@ -49,8 +51,19 @@ export function serializeOrder(order: OrderFull, options: { admin?: boolean } = 
     discount: toNumber(order.discount),
     shippingCharge: toNumber(order.shippingCharge),
     taxAmount: toNumber(order.taxAmount),
+    cgstAmount: toNumber(order.cgstAmount),
+    sgstAmount: toNumber(order.sgstAmount),
+    igstAmount: toNumber(order.igstAmount),
     total: toNumber(order.total),
     currency: order.currency,
+    invoiceNumber: order.invoiceNumber,
+    invoiceDate: order.invoiceDate,
+    isB2B: order.isB2B,
+    buyerCompanyName: order.buyerCompanyName,
+    buyerGstin: order.buyerGstin,
+    isBookingAdvance: order.isBookingAdvance,
+    advancePaid: toNumber(order.advancePaid),
+    balanceDue: toNumber(order.balanceDue),
     couponCode: order.couponCode,
     deliveryMethod: order.deliveryMethod,
     shippingAddress: order.shippingAddressSnapshot,
@@ -78,6 +91,12 @@ export function serializeOrder(order: OrderFull, options: { admin?: boolean } = 
       quantity: item.quantity,
       unitPrice: toNumber(item.unitPrice),
       totalPrice: toNumber(item.totalPrice),
+      hsnCode: item.hsnCodeSnapshot,
+      gstRate: toNumber(item.gstRateSnapshot),
+      taxableValue: toNumber(item.taxableValue),
+      cgstAmount: toNumber(item.cgstAmount),
+      sgstAmount: toNumber(item.sgstAmount),
+      igstAmount: toNumber(item.igstAmount),
     })),
     events: order.events.map((event) => ({
       id: event.id,
@@ -105,14 +124,24 @@ interface Line {
 }
 
 export async function createOrder(userId: string, input: CreateOrderInput) {
-  if (input.paymentMethod === "razorpay" && !razorpayEnabled) {
+  if (input.paymentMethod === "razorpay" && !razorpayEnabled && isProd) {
     throw new ApiError(
       503,
       "Online payment is not configured on this store yet. Please choose Cash on Delivery or contact the shop.",
     );
   }
 
-  let addressSnapshot: Prisma.InputJsonValue;
+  let addressSnapshot: {
+    label?: string | null;
+    fullName: string;
+    phone: string;
+    addressLine1: string;
+    addressLine2?: string | null;
+    city: string;
+    state: string;
+    postalCode: string;
+    country: string;
+  };
   let billingSnapshot: Prisma.InputJsonValue | undefined;
   let savedAddressId: string | undefined;
 
@@ -144,6 +173,24 @@ export async function createOrder(userId: string, input: CreateOrderInput) {
       state: input.shippingAddress.state,
       postalCode: input.shippingAddress.postalCode,
       country: input.shippingAddress.country,
+    };
+    addressSnapshot = snapshot;
+    billingSnapshot = snapshot;
+  } else if (input.deliveryMethod === "pickup") {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { name: true, phone: true },
+    });
+    const snapshot = {
+      label: "Store Pickup",
+      fullName: user?.name || "Customer",
+      phone: user?.phone || STORE_CONFIG.phone,
+      addressLine1: STORE_CONFIG.addressLine,
+      addressLine2: STORE_CONFIG.plusCode,
+      city: STORE_CONFIG.city,
+      state: STORE_CONFIG.state,
+      postalCode: STORE_CONFIG.pincode,
+      country: STORE_CONFIG.country,
     };
     addressSnapshot = snapshot;
     billingSnapshot = snapshot;
@@ -216,34 +263,99 @@ export async function createOrder(userId: string, input: CreateOrderInput) {
         couponCode = evaluation.code;
       }
 
-      const shipping = computeShipping(subtotal, input.deliveryMethod);
+      const settingsRows = await tx.storeSetting.findMany({
+        where: {
+          key: {
+            in: ["codMaxOrderValue", "freeShippingThreshold", "bookingAdvancePercent"],
+          },
+        },
+      });
+      const settingsMap = Object.fromEntries(settingsRows.map((r) => [r.key, r.value]));
+      const codMax = Number(settingsMap.codMaxOrderValue) || STORE_CONFIG.commerce.codMaxOrderValue;
+      const freeThreshold =
+        Number(settingsMap.freeShippingThreshold) ||
+        STORE_CONFIG.commerce.freeAccessoryShippingThreshold;
+      const advancePercent =
+        Number(settingsMap.bookingAdvancePercent) || STORE_CONFIG.commerce.bookingAdvancePercent;
+
+      const shipping = computeShipping(subtotal, input.deliveryMethod, freeThreshold);
       const total = roundMoney(subtotal - discount + shipping.charge);
       if (total < 0) throw ApiError.badRequest("Invalid order total");
 
-      const orderNumber = await generateUniqueOrderNumber();
       const isCod = input.paymentMethod === "cod";
+      const isPickup = input.deliveryMethod === "pickup";
+
+      if (isCod && total > codMax && !isPickup) {
+        throw ApiError.badRequest(
+          `Cash on Delivery is available up to ₹${codMax.toLocaleString("en-IN")}. For bicycles above ₹${codMax.toLocaleString("en-IN")}, please pay online, choose a ${advancePercent}% Booking Advance, or select Free Ready-to-Ride Pickup in Pollachi.`,
+        );
+      }
+
+      // Compute GST breakdown (MRP inclusive of GST)
+      const intraState = isIntraStateOrder(addressSnapshot.state, input.deliveryMethod);
+      const discountRatio = subtotal > 0 ? Math.max(0, subtotal - discount) / subtotal : 1;
+      let orderCgst = 0;
+      let orderSgst = 0;
+      let orderIgst = 0;
+
+      const gstItems = lineDetails.map((line) => {
+        const hsnCode = line.variant.product.hsnCode || STORE_CONFIG.commerce.defaultHsnBicycle;
+        const gstRate = toNumber(line.variant.product.gstRate) || STORE_CONFIG.commerce.defaultGstRate;
+        const discountedLineTotal = roundMoney(line.totalPrice * discountRatio);
+        const gst = computeLineGst(discountedLineTotal, gstRate, intraState);
+        orderCgst = roundMoney(orderCgst + gst.cgstAmount);
+        orderSgst = roundMoney(orderSgst + gst.sgstAmount);
+        orderIgst = roundMoney(orderIgst + gst.igstAmount);
+        return { ...line, hsnCode, gstRate, gst };
+      });
+      const orderTaxAmount = roundMoney(orderCgst + orderSgst + orderIgst);
+
+      const isBookingAdvance = Boolean(input.isBookingAdvance) && total > codMax;
+      const payableNow = isBookingAdvance
+        ? roundMoney((total * advancePercent) / 100)
+        : isCod
+          ? 0
+          : total;
+      const advancePaid = !isCod && isBookingAdvance ? payableNow : 0;
+      const balanceDue = isBookingAdvance ? roundMoney(total - payableNow) : isCod ? total : 0;
+
+      const orderNumber = await generateUniqueOrderNumber();
+      const orderCount = await tx.order.count();
+      const invoiceNumber = `MCS-INV-${new Date().getFullYear()}-${String(orderCount + 1).padStart(4, "0")}`;
       const estimated = deliveryDate(shipping.estimatedDays);
 
       const created = await tx.order.create({
         data: {
           userId,
           orderNumber,
+          invoiceNumber,
+          invoiceDate: new Date(),
           status: isCod ? "CONFIRMED" : "PENDING",
           paymentStatus: "PENDING",
           paymentMethod: isCod ? "COD" : "RAZORPAY",
           subtotal: new Prisma.Decimal(subtotal),
           discount: new Prisma.Decimal(discount),
           shippingCharge: new Prisma.Decimal(shipping.charge),
+          taxAmount: new Prisma.Decimal(orderTaxAmount),
+          cgstAmount: new Prisma.Decimal(orderCgst),
+          sgstAmount: new Prisma.Decimal(orderSgst),
+          igstAmount: new Prisma.Decimal(orderIgst),
           total: new Prisma.Decimal(total),
+          isB2B: Boolean(input.isB2B),
+          buyerCompanyName: input.isB2B ? input.buyerCompanyName || null : null,
+          buyerGstin: input.isB2B ? input.buyerGstin || null : null,
+          isBookingAdvance,
+          advancePaid: new Prisma.Decimal(advancePaid),
+          balanceDue: new Prisma.Decimal(balanceDue),
           couponCode,
-          shippingAddressSnapshot: addressSnapshot,
+          shippingAddressSnapshot: addressSnapshot as Prisma.InputJsonValue,
           billingAddressSnapshot: billingSnapshot,
           deliveryMethod: shipping.method,
           customerNote: input.customerNote || null,
           estimatedDeliveryAt: estimated,
           ...(isCod ? { confirmedAt: new Date() } : {}),
           items: {
-            create: lineDetails.map((line) => ({
+            create: gstItems.map((line) => ({
               productId: line.variant.productId,
               variantId: line.variantId,
               productNameSnapshot: line.variant.product.name,
@@ -254,6 +366,12 @@ export async function createOrder(userId: string, input: CreateOrderInput) {
               quantity: line.quantity,
               unitPrice: new Prisma.Decimal(line.unitPrice),
               totalPrice: new Prisma.Decimal(line.totalPrice),
+              hsnCodeSnapshot: line.hsnCode,
+              gstRateSnapshot: new Prisma.Decimal(line.gstRate),
+              taxableValue: new Prisma.Decimal(line.gst.taxableValue),
+              cgstAmount: new Prisma.Decimal(line.gst.cgstAmount),
+              sgstAmount: new Prisma.Decimal(line.gst.sgstAmount),
+              igstAmount: new Prisma.Decimal(line.gst.igstAmount),
             })),
           },
           events: {
@@ -261,8 +379,12 @@ export async function createOrder(userId: string, input: CreateOrderInput) {
               {
                 status: isCod ? "CONFIRMED" : "PENDING",
                 message: isCod
-                  ? "Order placed with Cash on Delivery."
-                  : "Order placed. Awaiting online payment.",
+                  ? isPickup
+                    ? "Order reserved for Free Ready-to-Ride Pickup (Pay at Store)."
+                    : "Order placed with Cash on Delivery."
+                  : isBookingAdvance
+                    ? `Order placed. Awaiting ${advancePercent}% booking advance payment online.`
+                    : "Order placed. Awaiting online payment.",
                 createdBy: "SYSTEM",
               },
             ],
@@ -270,7 +392,7 @@ export async function createOrder(userId: string, input: CreateOrderInput) {
           payments: {
             create: {
               provider: isCod ? "COD" : "RAZORPAY",
-              amount: new Prisma.Decimal(total),
+              amount: new Prisma.Decimal(isCod ? total : payableNow),
               currency: "INR",
               status: "PENDING",
             },
@@ -340,7 +462,7 @@ export async function createOrder(userId: string, input: CreateOrderInput) {
     if (user) {
       void sendMail({
         to: user.email,
-        subject: `Order ${full.orderNumber} confirmed — Cadence Cycles`,
+        subject: `Order ${full.orderNumber} confirmed — ${STORE_CONFIG.storeName}`,
         html: emailTemplates.orderConfirmation(
           user.name,
           full.orderNumber,

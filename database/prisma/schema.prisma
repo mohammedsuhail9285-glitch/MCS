@@ -1,4 +1,4 @@
-// Cadence Cycles — Prisma schema
+// Maharaja Cycle Stores — Prisma schema
 // Database: PostgreSQL 15+
 // Generate the client with: npm --prefix backend run db:generate
 // Apply migrations with:  npm --prefix backend run db:migrate
@@ -26,6 +26,7 @@ enum OrderStatus {
   PENDING
   CONFIRMED
   PROCESSING
+  READY_FOR_PICKUP
   SHIPPED
   DELIVERED
   CANCELLED
@@ -64,6 +65,14 @@ enum ContactStatus {
   NEW
   READ
   RESOLVED
+}
+
+enum ServiceBookingStatus {
+  NEW
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
 }
 
 // ---------------------------------------------------------------------------
@@ -188,6 +197,8 @@ model Product {
   brakeType        String?
   suspensionType   String?
   weight           Decimal? @db.Decimal(6, 2)
+  hsnCode          String   @default("87120010")
+  gstRate          Decimal  @default(5) @db.Decimal(5, 2)
   isActive         Boolean  @default(true)
   isFeatured       Boolean  @default(false)
   isNewArrival     Boolean  @default(false)
@@ -348,8 +359,19 @@ model Order {
   discount                Decimal         @default(0) @db.Decimal(12, 2)
   shippingCharge          Decimal         @default(0) @db.Decimal(12, 2)
   taxAmount               Decimal         @default(0) @db.Decimal(12, 2)
+  cgstAmount              Decimal         @default(0) @db.Decimal(12, 2)
+  sgstAmount              Decimal         @default(0) @db.Decimal(12, 2)
+  igstAmount              Decimal         @default(0) @db.Decimal(12, 2)
   total                   Decimal         @db.Decimal(12, 2)
   currency                String          @default("INR")
+  invoiceNumber           String?         @unique
+  invoiceDate             DateTime?
+  buyerGstin              String?
+  buyerCompanyName        String?
+  isB2B                   Boolean         @default(false)
+  isBookingAdvance        Boolean         @default(false)
+  advancePaid             Decimal         @default(0) @db.Decimal(12, 2)
+  balanceDue              Decimal         @default(0) @db.Decimal(12, 2)
   couponCode              String?
   shippingAddressSnapshot Json
   billingAddressSnapshot  Json?
@@ -392,6 +414,12 @@ model OrderItem {
   quantity            Int
   unitPrice           Decimal @db.Decimal(12, 2)
   totalPrice          Decimal @db.Decimal(12, 2)
+  hsnCodeSnapshot     String  @default("87120010")
+  gstRateSnapshot     Decimal @default(5) @db.Decimal(5, 2)
+  taxableValue        Decimal @default(0) @db.Decimal(12, 2)
+  cgstAmount          Decimal @default(0) @db.Decimal(12, 2)
+  sgstAmount          Decimal @default(0) @db.Decimal(12, 2)
+  igstAmount          Decimal @default(0) @db.Decimal(12, 2)
 
   order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
@@ -507,6 +535,24 @@ model ContactMessage {
 
   @@index([status, createdAt])
   @@map("contact_messages")
+}
+
+model ServiceBooking {
+  id            String               @id @default(cuid())
+  name          String
+  phone         String
+  email         String?
+  bikeBrand     String?
+  bikeModel     String?
+  serviceType   String
+  preferredDate DateTime
+  notes         String?
+  status        ServiceBookingStatus @default(NEW)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([status, preferredDate])
+  @@map("service_bookings")
 }
 
 model StoreSetting {

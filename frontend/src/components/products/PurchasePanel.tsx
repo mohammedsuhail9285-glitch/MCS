@@ -113,17 +113,25 @@ export function PurchasePanel({ product }: { product: Product }) {
 
   const checkDelivery = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!/^[0-9]{4,10}$/.test(postcode.trim())) {
-      setDelivery("Enter a valid postal code to check delivery.");
+    const pin = postcode.trim();
+    if (!/^[0-9]{6}$/.test(pin)) {
+      setDelivery("Enter a valid 6-digit Indian PIN code to check delivery.");
       return;
     }
+    if (pin.startsWith("642")) {
+      setDelivery(
+        `Pollachi local PIN ${pin}: Free Ready-to-Ride Store Pickup today, or Local Ready-to-Ride Delivery in 1–2 days.`,
+      );
+      return;
+    }
+    const days = pin.startsWith("6") ? 3 : 5;
     const estimated = new Date();
-    estimated.setDate(estimated.getDate() + 5);
+    estimated.setDate(estimated.getDate() + days);
     setDelivery(
-      `Estimated delivery to ${postcode.trim()} by ${estimated.toLocaleDateString("en-IN", {
+      `PIN ${pin}: Estimated ${days === 3 ? "Tamil Nadu" : "pan-India"} courier arrival by ${estimated.toLocaleDateString("en-IN", {
         day: "numeric",
         month: "long",
-      })} (sample estimate).`,
+      })} (85% semi-assembled bike box).`,
     );
   };
 
@@ -160,7 +168,10 @@ export function PurchasePanel({ product }: { product: Product }) {
           </>
         ) : null}
       </div>
-      <p className="mt-1 text-[11px] text-ink-400">Inclusive of all taxes. Shipping calculated at checkout.</p>
+      <p className="mt-1 text-[11px] text-ink-400">
+        MRP inclusive of {product.gstRate ?? 5}% GST (HSN {product.hsnCode || "87120010"}). Free
+        ready-to-ride pickup in Pollachi.
+      </p>
 
       {price >= 3000 ? (
         <div className="mt-3 rounded-2xl border border-ink/10 bg-paper p-3">

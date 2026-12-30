@@ -1,30 +1,27 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { STORE_CONFIG } from "@/config/store";
 
 const indianBrands = [
+  ...STORE_CONFIG.proudlyIndianBrands,
   "Apace",
-  "Gambitt",
-  "Kittoo",
   "Unived",
-  "Trekk",
   "Fast&Up",
-  "Stroom",
-  "Sport Canvas",
+  "Kittoo",
 ];
 
 const topBrands = [
+  "Hero Cycles",
+  "Hercules",
+  "Montra",
+  "Firefox",
+  "Phoenix",
   "Shimano",
-  "SRAM",
-  "Trek",
-  "Specialized",
   "Giant",
-  "Merida",
+  "Trek",
   "Giro",
-  "Kask",
-  "Oakley",
-  "Castelli",
-  "Wahoo",
-  "COROS",
+  "Kryptonite",
+  "SRAM",
   "Maxxis",
   "Schwalbe",
   "Continental",
@@ -32,7 +29,6 @@ const topBrands = [
   "Muc-Off",
   "Lezyne",
   "Cateye",
-  "100%",
 ];
 
 export function ProudlyIndian() {
@@ -44,31 +40,19 @@ export function ProudlyIndian() {
             Proudly Indian
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-gray-500">
-            Homegrown brands building world-class cycling gear —{" "}
-            <Link href="/products?brand=Apace" className="font-semibold text-ink underline-offset-2 hover:underline">
-              Apace
-            </Link>{" "}
-            apparel,{" "}
-            <Link href="/products?brand=Gambitt" className="font-semibold text-ink underline-offset-2 hover:underline">
-              Gambitt
-            </Link>{" "}
-            kits and{" "}
-            <Link href="/products?brand=Kittoo" className="font-semibold text-ink underline-offset-2 hover:underline">
-              Kittoo
-            </Link>{" "}
-            balance bikes for future riders, plus Indian-made sports nutrition from{" "}
-            <Link href="/products?brand=Unived" className="font-semibold text-ink underline-offset-2 hover:underline">
-              Unived
-            </Link>
-            ,{" "}
-            <Link href="/products?brand=Fast%26Up" className="font-semibold text-ink underline-offset-2 hover:underline">
-              Fast&amp;Up
-            </Link>{" "}
-            and{" "}
-            <Link href="/products?brand=Trekk" className="font-semibold text-ink underline-offset-2 hover:underline">
-              Trekk
-            </Link>
-            . Made in India, ridden everywhere.
+            Trusted Indian bicycle &amp; cycling brands stocked at {STORE_CONFIG.storeName} —{" "}
+            {STORE_CONFIG.proudlyIndianBrands.map((brand, idx) => (
+              <span key={brand}>
+                <Link
+                  href={`/products?brand=${encodeURIComponent(brand)}`}
+                  className="font-semibold text-ink underline-offset-2 hover:underline"
+                >
+                  {brand}
+                </Link>
+                {idx < STORE_CONFIG.proudlyIndianBrands.length - 1 ? ", " : ""}
+              </span>
+            ))}
+            , plus Indian cycling apparel and nutrition built for local roads and ghat climbs.
           </p>
         </div>
 
@@ -98,19 +82,20 @@ export function TopBrands() {
               Our Top Brands
             </h2>
             <p className="mt-2 text-sm text-gray-500">
-              The names Indian cyclists trust — components, apparel, nutrition and more.
+              Authorized bicycles, spares and accessories — including Hero Cycles, Hercules, Montra,
+              Firefox, Phoenix, Shimano and more.
             </p>
           </div>
           <Link
             href="/products"
             className="group flex items-center gap-1 text-sm font-bold uppercase tracking-wide transition hover:text-ruby"
           >
-            View All 300+ Brands
+            View All Brands
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {topBrands.map((brand) => (
             <Link
               key={brand}

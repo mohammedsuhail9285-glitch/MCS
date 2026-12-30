@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Policies",
-  description: "Privacy, terms, shipping and returns policies for BUMSONTHESADDLE.",
+  description: "Privacy, terms, shipping, returns and warranty policies for Maharaja Cycle Stores.",
   alternates: { canonical: "/policies" },
 };
 
@@ -18,7 +18,7 @@ export default function PoliciesPage() {
         <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight">Store policies</h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-500">
           Clear, transparent policies covering privacy, terms of service, shipping, and returns at
-          BUMSONTHESADDLE.
+          Maharaja Cycle Stores.
         </p>
       </div>
 

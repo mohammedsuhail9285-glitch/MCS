@@ -364,6 +364,31 @@ export async function updateContactMessage(id: string, status: "NEW" | "READ" | 
   return prisma.contactMessage.update({ where: { id }, data: { status } });
 }
 
+export async function listServiceBookings(query: { page?: number; limit?: number; status?: string }) {
+  const page = Math.max(1, Number(query.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(query.limit) || 20));
+  const where = query.status
+    ? { status: query.status as "NEW" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED" }
+    : {};
+  const [items, total] = await prisma.$transaction([
+    prisma.serviceBooking.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * limit,
+      take: limit,
+    }),
+    prisma.serviceBooking.count({ where }),
+  ]);
+  return { items, meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) } };
+}
+
+export async function updateServiceBooking(
+  id: string,
+  status: "NEW" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED",
+) {
+  return prisma.serviceBooking.update({ where: { id }, data: { status } });
+}
+
 export async function listNewsletter(query: { page?: number; limit?: number }) {
   const page = Math.max(1, Number(query.page) || 1);
   const limit = Math.min(200, Math.max(1, Number(query.limit) || 50));

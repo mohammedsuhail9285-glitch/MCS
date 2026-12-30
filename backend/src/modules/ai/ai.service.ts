@@ -100,7 +100,7 @@ export async function buildRideDna(input: RideDnaInput) {
 
   const topNames = recommendations.map((r) => `${r.product.name} (₹${r.product.priceFrom.toLocaleString("en-IN")}, ${r.fitScore}% fit)`).join("; ");
   const llmSummary = await generateGroundedNarrative(
-    "You are Cadence AI, an expert Indian bicycle fitter and mechanic at BUMSONTHESADDLE. Write a concise 2-sentence personalized fit summary grounded strictly in the provided bike names and rider telemetry. Do not invent any products.",
+    "You are the Ride DNA & Bike Fit specialist at Maharaja Cycle Stores (Pollachi, Tamil Nadu). Write a concise 2-sentence personalized fit summary grounded strictly in the provided bike names and rider telemetry. Do not invent any products.",
     `Rider: ${input.heightCm}cm, terrain=${input.terrain}, posture=${input.posture}, weeklyKm=${input.weeklyKm}, budget=₹${input.budgetMax}. Archetype: ${profile.archetype}. Frame: ${profile.frameSizeLabel}. Top matches: ${topNames}.`,
   );
 
@@ -184,7 +184,7 @@ export async function askConcierge(input: { message: string; productSlug?: strin
     : "";
 
   const llmReply = await generateGroundedNarrative(
-    "You are Cadence AI Mechanic at BUMSONTHESADDLE (Indian bicycle store). Answer the rider concisely in 2-4 sentences using ONLY the provided catalog products and specs. Mention prices in ₹ INR. Never invent bikes or specs.",
+    "You are the AI Mechanic & Concierge at Maharaja Cycle Stores (Pollachi, Tamil Nadu). Answer the rider concisely in 2-4 sentences using ONLY the provided catalog products and specs. Mention prices in ₹ INR. Never invent bikes or specs.",
     `Question: "${input.message}". ${focusedContext} ${sizingProfile ? `Estimated frame size for ${intent.heightCm}cm: ${sizingProfile.frameSizeLabel}, saddle height ~${sizingProfile.saddleHeightCm}cm.` : ""} Matching catalog: ${catalogContext}`,
   );
 

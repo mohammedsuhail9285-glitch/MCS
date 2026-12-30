@@ -1,7 +1,8 @@
 import { env, isProd } from "./env";
+import { STORE_CONFIG } from "./store";
 
-export const ACCESS_COOKIE = "cadence_access";
-export const REFRESH_COOKIE = "cadence_refresh";
+export const ACCESS_COOKIE = "maharaja_access";
+export const REFRESH_COOKIE = "maharaja_refresh";
 
 export const cookieBase = {
   httpOnly: true,
@@ -12,21 +13,23 @@ export const cookieBase = {
 };
 
 export const SHIPPING = {
-  freeThreshold: 1499,
-  standardFee: 499,
-  expressFee: 999,
+  freeThreshold: STORE_CONFIG.commerce.freeAccessoryShippingThreshold,
+  standardFee: STORE_CONFIG.commerce.standardShippingFee,
+  expressFee: STORE_CONFIG.commerce.expressShippingFee,
   expressDays: 2,
   standardDays: 5,
 };
 
-export const TAX_RATE = 0;
+export const COD_MAX_ORDER_VALUE = STORE_CONFIG.commerce.codMaxOrderValue;
+export const BOOKING_ADVANCE_PERCENT = STORE_CONFIG.commerce.bookingAdvancePercent;
 
 export const LOW_STOCK_DEFAULT = 3;
 
 export const ORDER_STATUS_FLOW: Record<string, string[]> = {
-  PENDING: ["CONFIRMED", "CANCELLED"],
-  CONFIRMED: ["PROCESSING", "CANCELLED"],
-  PROCESSING: ["SHIPPED", "CANCELLED"],
+  PENDING: ["CONFIRMED", "READY_FOR_PICKUP", "CANCELLED"],
+  CONFIRMED: ["PROCESSING", "READY_FOR_PICKUP", "CANCELLED"],
+  PROCESSING: ["SHIPPED", "READY_FOR_PICKUP", "CANCELLED"],
+  READY_FOR_PICKUP: ["DELIVERED", "CANCELLED"],
   SHIPPED: ["DELIVERED"],
   DELIVERED: ["REFUNDED"],
   CANCELLED: [],
@@ -34,19 +37,26 @@ export const ORDER_STATUS_FLOW: Record<string, string[]> = {
 };
 
 export const DEFAULT_STORE_SETTINGS = {
-  storeName: "Cadence Cycles",
-  supportEmail: "hello@cadencecycles.example",
-  supportPhone: "+91 00000 00000",
-  address: "Placeholder address — update in Admin → Settings",
-  city: "Pune",
-  state: "Maharashtra",
-  postalCode: "411001",
-  country: "India",
-  currency: "INR",
-  announcement: "Riding With India Since 2006 · Free shipping over ₹1,499 · 30-day easy returns",
-  instagram: "https://instagram.com",
-  facebook: "https://facebook.com",
-  youtube: "https://youtube.com",
+  storeName: STORE_CONFIG.storeName,
+  tagline: STORE_CONFIG.tagline,
+  supportEmail: STORE_CONFIG.email,
+  supportPhone: STORE_CONFIG.phone,
+  whatsappNumber: STORE_CONFIG.whatsappNumber,
+  address: STORE_CONFIG.addressLine,
+  city: STORE_CONFIG.city,
+  state: STORE_CONFIG.state,
+  stateCode: STORE_CONFIG.stateCode,
+  postalCode: STORE_CONFIG.pincode,
+  country: STORE_CONFIG.country,
+  gstin: STORE_CONFIG.gstin,
+  currency: STORE_CONFIG.commerce.currency,
+  codMaxOrderValue: String(STORE_CONFIG.commerce.codMaxOrderValue),
+  freeShippingThreshold: String(STORE_CONFIG.commerce.freeAccessoryShippingThreshold),
+  bookingAdvancePercent: String(STORE_CONFIG.commerce.bookingAdvancePercent),
+  announcement: STORE_CONFIG.topBarPromises.join(" · "),
+  instagram: STORE_CONFIG.social.instagram,
+  facebook: STORE_CONFIG.social.facebook,
+  youtube: STORE_CONFIG.social.youtube,
 };
 
 export const MAX_PAGE_SIZE = 60;

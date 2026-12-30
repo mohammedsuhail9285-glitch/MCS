@@ -59,6 +59,8 @@ export interface Product {
   brakeType: string | null;
   suspensionType: string | null;
   weight: number | null;
+  hsnCode?: string;
+  gstRate?: number;
   isActive: boolean;
   isFeatured: boolean;
   isNewArrival: boolean;
@@ -151,6 +153,7 @@ export type OrderStatus =
   | "PENDING"
   | "CONFIRMED"
   | "PROCESSING"
+  | "READY_FOR_PICKUP"
   | "SHIPPED"
   | "DELIVERED"
   | "CANCELLED"
@@ -176,6 +179,12 @@ export interface OrderItem {
   quantity: number;
   unitPrice: number;
   totalPrice: number;
+  hsnCode?: string;
+  gstRate?: number;
+  taxableValue?: number;
+  cgstAmount?: number;
+  sgstAmount?: number;
+  igstAmount?: number;
 }
 
 export interface OrderEvent {
@@ -221,8 +230,19 @@ export interface Order {
   discount: number;
   shippingCharge: number;
   taxAmount: number;
+  cgstAmount?: number;
+  sgstAmount?: number;
+  igstAmount?: number;
   total: number;
   currency: string;
+  invoiceNumber?: string | null;
+  invoiceDate?: string | null;
+  isB2B?: boolean;
+  buyerCompanyName?: string | null;
+  buyerGstin?: string | null;
+  isBookingAdvance?: boolean;
+  advancePaid?: number;
+  balanceDue?: number;
   couponCode: string | null;
   deliveryMethod: string;
   shippingAddress: AddressSnapshot;
@@ -261,28 +281,50 @@ export interface Coupon {
 }
 
 export interface ShippingQuote {
-  method: "standard" | "express";
+  method: "pickup" | "local_pollachi" | "standard" | "express";
   label: string;
   charge: number;
   estimatedDays: number;
   subtotal: number;
   freeThreshold?: number;
+  codMaxOrderValue?: number;
 }
 
 export interface StoreSettings {
   storeName: string;
+  tagline?: string;
   supportEmail: string;
   supportPhone: string;
+  whatsappNumber?: string;
   address: string;
   city: string;
   state: string;
+  stateCode?: string;
   postalCode: string;
   country: string;
+  gstin?: string;
   currency: string;
+  codMaxOrderValue?: string;
+  freeShippingThreshold?: string;
+  bookingAdvancePercent?: string;
   announcement: string;
   instagram?: string;
   facebook?: string;
   youtube?: string;
+}
+
+export interface ServiceBooking {
+  id: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  bikeBrand: string | null;
+  bikeModel: string | null;
+  serviceType: string;
+  preferredDate: string;
+  notes: string | null;
+  status: "NEW" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+  createdAt: string;
 }
 
 export interface PaginationMeta {
@@ -302,7 +344,10 @@ export interface ApiResponse<T> {
 
 export interface PaymentConfig {
   onlineEnabled: boolean;
+  demoMode?: boolean;
   codEnabled: boolean;
+  codMaxOrderValue?: number;
+  bookingAdvancePercent?: number;
   keyId: string | null;
   currency: string;
   provider: "razorpay";
