@@ -382,3 +382,71 @@ export interface AdminReview {
   user: { name: string; email: string };
   product: { id: string; name: string; slug: string };
 }
+
+export type RideTerrain =
+  | "city-monsoon"
+  | "tarmac-endurance"
+  | "mountain-trail"
+  | "weekend-fitness"
+  | "electric-commute";
+
+export type RidePosture = "aero" | "balanced" | "upright";
+
+export interface RideDnaResponse {
+  engine: "local" | "gemini" | "openai";
+  profile: {
+    archetype: string;
+    archetypeTagline: string;
+    frameSizeLabel: string;
+    recommendedSizeTokens: string[];
+    saddleHeightCm: number;
+    cockpitReachNote: string;
+    recommendedTyreProfile: string;
+    recommendedBrakes: string;
+    targetCategorySlugs: string[];
+  };
+  aiSummary: string;
+  recommendations: {
+    product: Product;
+    fitScore: number;
+    recommendedVariantId: string | null;
+    recommendedSize: string | null;
+    reasons: string[];
+  }[];
+  kitAddOns: {
+    product: Product;
+    recommendedVariantId: string;
+    recommendedSize: string;
+    reason: string;
+  }[];
+}
+
+export interface AIConciergeResponse {
+  engine: "local" | "gemini" | "openai";
+  reply: string;
+  suggestedProducts: Product[];
+  sizingTip: { frameSize: string; saddleHeightCm: number } | null;
+}
+
+export interface AIProductInsightsResponse {
+  engine: "local" | "gemini" | "openai";
+  productSlug: string;
+  indianRoadScore: number;
+  indianRoadVerdict: string;
+  riderArchetype: string;
+  pros: string[];
+  watchOuts: string[];
+  bestFor: string[];
+  reviewSentiment: string;
+}
+
+export interface AICartAdvisorResponse {
+  engine: "local" | "gemini" | "openai";
+  headline: string;
+  suggestions: {
+    product: Product;
+    recommendedVariantId: string;
+    recommendedSize: string;
+    reason: string;
+  }[];
+}

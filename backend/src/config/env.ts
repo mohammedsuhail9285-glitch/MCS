@@ -37,6 +37,10 @@ const envSchema = z.object({
   EMAIL_PASSWORD: z.string().optional().default(""),
   EMAIL_FROM: z.string().default("Cadence Cycles <no-reply@example.com>"),
   API_PUBLIC_URL: z.string().default("http://localhost:4000"),
+  GEMINI_API_KEY: z.string().optional().default(""),
+  GEMINI_MODEL: z.string().default("gemini-2.5-flash"),
+  OPENAI_API_KEY: z.string().optional().default(""),
+  OPENAI_MODEL: z.string().default("gpt-4o-mini"),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -59,3 +63,8 @@ export const cloudinaryEnabled = Boolean(
   env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET,
 );
 export const emailEnabled = Boolean(env.EMAIL_HOST && env.EMAIL_USER && env.EMAIL_PASSWORD);
+export const aiProvider = env.GEMINI_API_KEY
+  ? "gemini"
+  : env.OPENAI_API_KEY
+    ? "openai"
+    : "local";

@@ -10,6 +10,7 @@ import { PurchasePanel } from "@/components/products/PurchasePanel";
 import { ProductTabs } from "@/components/products/ProductTabs";
 import { ProductRail } from "@/components/home/ProductRail";
 import { MobileBuyBar } from "@/components/products/MobileBuyBar";
+import { AIProductInsights } from "@/components/ai/AIProductInsights";
 
 interface DetailResponse {
   product: Product;
@@ -133,6 +134,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
           </div>
           <PurchasePanel product={product} />
         </div>
+
+        <AIProductInsights slug={product.slug} productName={product.name} />
 
         <ProductTabs
           product={product}

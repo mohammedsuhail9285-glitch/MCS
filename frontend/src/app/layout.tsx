@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { inter, spaceGrotesk } from "@/lib/fonts";
 import { Providers } from "@/components/providers";
 import { CartDrawer } from "@/components/layout/CartDrawer";
+import { AIConciergeDrawer } from "@/components/ai/AIConciergeDrawer";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Providers>
           <CartDrawer />
+          <AIConciergeDrawer />
           {children}
         </Providers>
       </body>
