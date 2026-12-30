@@ -193,11 +193,23 @@ describe("storefront purchase flow", () => {
       })
       .expect(201);
 
-    const order = await agent
+    const blocked = await agent
       .post("/api/orders")
       .send({
         addressId: address.body.data.id,
         deliveryMethod: "standard",
+        paymentMethod: "cod",
+        couponCode: "WELCOME10",
+        total: 1,
+      })
+      .expect(400);
+    expect(blocked.body.success).toBe(false);
+
+    const order = await agent
+      .post("/api/orders")
+      .send({
+        addressId: address.body.data.id,
+        deliveryMethod: "pickup",
         paymentMethod: "cod",
         couponCode: "WELCOME10",
         total: 1,

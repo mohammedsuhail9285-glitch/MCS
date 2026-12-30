@@ -310,7 +310,7 @@ export async function createOrder(userId: string, input: CreateOrderInput) {
       });
       const orderTaxAmount = roundMoney(orderCgst + orderSgst + orderIgst);
 
-      const isBookingAdvance = Boolean(input.isBookingAdvance) && total > codMax;
+      const isBookingAdvance = !isCod && Boolean(input.isBookingAdvance) && total > codMax;
       const payableNow = isBookingAdvance
         ? roundMoney((total * advancePercent) / 100)
         : isCod
