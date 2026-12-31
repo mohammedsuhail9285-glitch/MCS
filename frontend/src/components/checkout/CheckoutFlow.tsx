@@ -25,6 +25,7 @@ import { api, apiMessage } from "@/lib/api";
 import { formatINR } from "@/lib/utils";
 import { addressSchema, type AddressValues } from "@/lib/validators";
 import { useMe } from "@/hooks/useAuth";
+import { useMounted } from "@/hooks/useMounted";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { EmptyState, Skeleton } from "@/components/ui/States";
@@ -67,6 +68,7 @@ interface RazorpayOrderInfo {
 }
 
 export default function CheckoutFlow() {
+  const mounted = useMounted();
   const { data: user, isLoading: userLoading } = useMe();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -354,7 +356,7 @@ export default function CheckoutFlow() {
     }
   };
 
-  if (userLoading || cartLoading) {
+  if (!mounted || userLoading || cartLoading) {
     return (
       <div className="container-x grid gap-6 py-12 lg:grid-cols-[1.5fr_1fr]">
         <Skeleton className="h-96 w-full rounded-3xl" />

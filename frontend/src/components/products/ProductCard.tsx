@@ -103,7 +103,7 @@ export function ProductCard({
     <article className={cn("group relative flex h-full flex-col", className)}>
       <Link
         href={`/products/${product.slug}`}
-        className="block flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+        className="flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
       >
         <div className="relative aspect-square overflow-hidden border border-black/10 bg-white">
           {primary ? (
@@ -113,7 +113,7 @@ export function ProductCard({
               fill
               priority={priority}
               sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 24vw"
-              className="object-cover transition duration-500 group-hover:scale-[1.04]"
+              className="object-contain p-3 transition duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-gray-400">
@@ -164,14 +164,14 @@ export function ProductCard({
           ) : null}
         </div>
 
-        <div className="mt-2.5 flex flex-col">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400">
+        <div className="mt-2.5 flex flex-1 flex-col">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500">
             {product.brand}
           </p>
-          <h3 className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-ink">
+          <h3 className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-medium leading-snug text-ink">
             {product.name}
           </h3>
-          <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <div className="mt-auto pt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span
               className={cn("text-[15px] font-bold", onSale ? "text-ruby" : "text-ink")}
             >

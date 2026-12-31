@@ -61,7 +61,7 @@ function FooterColumn({
       <ul className="mt-4 space-y-2.5 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-white/70 transition hover:text-white">
+            <Link href={link.href} className="text-zinc-300 transition hover:text-white">
               {link.label}
             </Link>
           </li>
@@ -113,7 +113,7 @@ export function Footer({ settings }: { settings: Partial<StoreSettings> | null }
         <div className="container-x flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-xl font-black uppercase tracking-tight sm:text-2xl">Join the ride</h2>
-            <p className="mt-1 text-sm text-white/60">
+            <p className="mt-1 text-sm text-zinc-300">
               New arrivals, restocks and ride stories from Pollachi — straight to your inbox.
             </p>
           </div>
@@ -129,14 +129,15 @@ export function Footer({ settings }: { settings: Partial<StoreSettings> | null }
               alt={STORE_CONFIG.storeName}
               width={210}
               height={33}
-              className="h-9 w-auto"
+              style={{ width: "auto" }}
+              className="h-9"
             />
           </Link>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-300">
             Serving riders in Pollachi and across India since {STORE_CONFIG.establishedYear}.
             Bicycles, spares, accessories, and expert workshop care.
           </p>
-          <div className="mt-4 space-y-2.5 text-sm text-white/75">
+          <div className="mt-4 space-y-2.5 text-sm text-zinc-200">
             <a
               href={STORE_CONFIG.mapsDirectionsUrl}
               target="_blank"
@@ -164,7 +165,7 @@ export function Footer({ settings }: { settings: Partial<StoreSettings> | null }
                 <span>{supportEmail}</span>
               </a>
             )}
-            <p className="flex items-start gap-2 text-xs text-white/60">
+            <p className="flex items-start gap-2 text-xs text-zinc-300">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-ruby" />
               <span>
                 Mon–Sat: {STORE_CONFIG.openingHours.monSat} · Sun: {STORE_CONFIG.openingHours.sun}
@@ -180,15 +181,15 @@ export function Footer({ settings }: { settings: Partial<StoreSettings> | null }
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-4 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-4 py-6 text-xs text-zinc-400 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1">
             <p>
               © {year} {STORE_CONFIG.storeName}. All rights reserved.
             </p>
-            {gstin && <p className="text-[11px] text-white/40">GSTIN: {gstin}</p>}
+            {gstin && <p className="text-[11px] text-zinc-400">GSTIN: {gstin}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 uppercase tracking-wider text-white/40">Secure payments</span>
+            <span className="mr-1 uppercase tracking-wider text-zinc-400">Secure payments</span>
             {["UPI", "Visa", "Mastercard", "RuPay", "Amex", "Net Banking", "EMI", "COD"].map(
               (method) => (
                 <span

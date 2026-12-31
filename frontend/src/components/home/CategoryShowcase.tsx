@@ -56,7 +56,7 @@ export function CategoryShowcase({
             <Link
               key={card.label}
               href={card.href}
-              className="group relative block aspect-[4/3] overflow-hidden rounded-md bg-gray-100"
+              className="group relative block aspect-[4/3] overflow-hidden rounded-md bg-zinc-900"
             >
               <Image
                 src={card.image}
@@ -72,7 +72,7 @@ export function CategoryShowcase({
                 </span>
               ) : null}
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3 md:p-4">
-                <span className="text-sm font-bold uppercase leading-tight tracking-wide text-white md:text-base">
+                <span className="truncate text-sm font-bold uppercase leading-tight tracking-wide text-white md:text-base">
                   {card.label}
                 </span>
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-black transition group-hover:bg-ruby group-hover:text-white">

@@ -61,7 +61,7 @@ export function ProudlyIndian() {
             <Link
               key={brand}
               href={`/products?brand=${encodeURIComponent(brand)}`}
-              className="flex h-20 items-center justify-center rounded-md border border-black/10 bg-white px-3 text-center text-sm font-black uppercase tracking-tight transition hover:border-black hover:shadow-card"
+              className="flex h-20 items-center justify-center rounded-md border border-black/15 bg-white px-3 text-center text-[15px] font-black uppercase tracking-wide text-ink transition hover:border-black hover:shadow-card"
             >
               {brand}
             </Link>
@@ -100,7 +100,7 @@ export function TopBrands() {
             <Link
               key={brand}
               href={`/products?brand=${encodeURIComponent(brand)}`}
-              className="flex h-20 items-center justify-center rounded-md border border-black/10 bg-white px-2 text-center text-sm font-black uppercase tracking-tight text-ink-700 transition hover:border-black hover:text-black hover:shadow-card"
+              className="flex h-20 items-center justify-center rounded-md border border-black/15 bg-white px-2 text-center text-[15px] font-black uppercase tracking-wide text-ink transition hover:border-black hover:text-ruby hover:shadow-card"
             >
               {brand}
             </Link>

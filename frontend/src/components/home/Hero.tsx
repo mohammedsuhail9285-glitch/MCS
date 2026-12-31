@@ -134,7 +134,7 @@ export function Hero() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition hover:bg-emerald-500"
+            className="absolute bottom-16 right-4 z-20 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition hover:bg-emerald-500 sm:bottom-20 sm:right-5"
           >
             <MessageCircle className="h-4 w-4" />
             <span className="hidden sm:inline">WhatsApp Us</span>
@@ -142,7 +142,7 @@ export function Hero() {
         ) : (
           <Link
             href="/contact"
-            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/75 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white backdrop-blur transition hover:bg-ruby"
+            className="absolute bottom-16 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/75 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white backdrop-blur transition hover:bg-ruby sm:bottom-20 sm:right-5"
           >
             <MessageCircle className="h-4 w-4" />
             <span className="hidden sm:inline">Contact Pollachi Store</span>

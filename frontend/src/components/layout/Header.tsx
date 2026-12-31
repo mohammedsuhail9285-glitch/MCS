@@ -190,7 +190,6 @@ const navItems: NavItem[] = [
       image: "/images/banners/hero.jpg",
     },
   },
-  { label: "Training", href: "/products?q=trainer" },
   {
     label: "Brands",
     href: "/products",
@@ -295,26 +294,24 @@ export function Header({ announcement }: { announcement: string }) {
     <>
       <div className="bg-black text-white">
         <div className="container-x flex h-8 items-center text-[11px] font-medium tracking-wide sm:text-xs">
-          <div className="hidden w-full items-center justify-center divide-x divide-white/20 md:flex">
+          <div className="hidden w-full items-center justify-center divide-x divide-white/20 lg:flex">
             {usps.map(({ icon: Icon, label, href }) => (
               <Link
                 key={label}
                 href={href}
-                className="flex items-center gap-1.5 px-4 transition hover:text-white/70"
+                className="flex items-center gap-1.5 px-3 transition hover:text-white/70 xl:px-4"
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="whitespace-nowrap">{label}</span>
               </Link>
             ))}
           </div>
-          <div className="flex w-full items-center justify-center gap-2 md:hidden">
+          <div className="flex w-full items-center justify-center gap-2 lg:hidden">
             {(() => {
               const ActiveIcon = usps[uspIndex % usps.length].icon;
               return <ActiveIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
             })()}
-            <span className="truncate">
-              {uspIndex === 0 ? announcement || usps[0].label : usps[uspIndex].label}
-            </span>
+            <span className="truncate">{usps[uspIndex % usps.length].label}</span>
           </div>
         </div>
       </div>
@@ -343,20 +340,21 @@ export function Header({ announcement }: { announcement: string }) {
             <Image
               src="/logo/logo.svg"
               alt={STORE_CONFIG.storeName}
-              width={200}
-              height={32}
+              width={210}
+              height={33}
               priority
-              className="h-8 w-auto sm:h-9"
+              style={{ width: "auto" }}
+              className="h-8 sm:h-9"
             />
           </Link>
 
-          <nav className="ml-2 hidden min-w-0 items-center gap-0.5 lg:flex xl:ml-4" aria-label="Main navigation">
+          <nav className="ml-1 hidden min-w-0 items-center gap-0.5 lg:flex xl:ml-2" aria-label="Main navigation">
             {navItems.map((item, index) => (
               <Link
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-2 text-[12px] font-bold uppercase tracking-wide transition hover:text-ruby xl:px-3 xl:text-[13px]",
+                  "flex shrink-0 items-center gap-0.5 whitespace-nowrap px-1.5 py-2 text-[11px] font-bold uppercase tracking-wide transition hover:text-ruby xl:px-1.5 xl:text-[11.5px] 2xl:px-2.5 2xl:text-[12px]",
                   item.accent ? "text-ruby" : "text-ink",
                   item.columns && openIndex === index && "text-ruby",
                 )}
@@ -381,7 +379,7 @@ export function Header({ announcement }: { announcement: string }) {
           <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
             <form
               onSubmit={submitSearch}
-              className="hidden h-9 w-36 items-center gap-2 rounded-md border border-black/15 bg-gray-50 px-3 transition focus-within:border-black md:flex lg:w-40 xl:w-52"
+              className="hidden h-9 w-36 items-center gap-1.5 rounded-md border border-black/15 bg-gray-50 px-2.5 transition focus-within:border-black md:flex lg:w-28 xl:w-36 2xl:w-44"
               role="search"
             >
               <Search className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
