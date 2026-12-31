@@ -21,10 +21,12 @@ import {
   shippingRouter,
   newsletterRouter,
   contactRouter,
+  serviceBookingRouter,
   settingsRouter,
 } from "../modules/shipping/shipping.routes";
 import adminRoutes from "../modules/admin/admin.routes";
 import inventoryRoutes from "../modules/inventory/inventory.routes";
+import aiRoutes from "../modules/ai/ai.routes";
 
 export const apiRouter = Router();
 
@@ -44,7 +46,9 @@ apiRouter.use("/payments", userPaymentRoutes);
 apiRouter.use("/shipping", shippingRouter);
 apiRouter.use("/newsletter", newsletterRouter);
 apiRouter.use("/contact", contactRouter);
+apiRouter.use("/services", serviceBookingRouter);
 apiRouter.use("/store", settingsRouter);
+apiRouter.use("/ai", aiRoutes);
 
 // Admin surface
 apiRouter.use("/admin/products", adminProductRoutes);

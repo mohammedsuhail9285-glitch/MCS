@@ -1,9 +1,8 @@
 /**
- * Cadence Cycles — development seed.
+ * Maharaja Cycle Stores — idempotent development seed.
  *
- * All products, customers, orders and reviews are clearly sample data for
- * development. No real shop inventory, prices, delivery promises or customer
- * opinions are represented.
+ * Safe to run repeatedly without wiping existing data (uses upsert / findUnique).
+ * Set FORCE_RESET_SEED=1 only if you intentionally want a clean reset in dev.
  *
  * Run: npm --prefix backend run db:seed
  */
@@ -41,6 +40,8 @@ interface ProductSeed {
   brakeType: string;
   suspensionType: string;
   weight: number;
+  hsnCode?: string;
+  gstRate?: number;
   flags?: { featured?: boolean; newArrival?: boolean; bestseller?: boolean };
   tags: string[];
   sizes: string[];
@@ -50,13 +51,15 @@ interface ProductSeed {
 
 const products: ProductSeed[] = [
   {
-    name: "Ridgefire 29 Trail",
+    name: "Hero Cycles Sprint Next 29T",
     slug: "ridgefire-29-trail",
     category: "mountain-bikes",
-    brand: "Cadence",
-    price: 42999,
-    compareAtPrice: 49999,
-    shortDescription: "A confident 29er trail bike tuned for flow, roots and long weekends outdoors.",
+    brand: "Hero Cycles",
+    price: 16499,
+    compareAtPrice: 18999,
+    hsnCode: "87120010",
+    gstRate: 5,
+    shortDescription: "Rugged 29er trail and highway MTB tuned for Pollachi roads and weekend hill climbs.",
     description:
       "The Ridgefire 29 Trail is our do-everything trail platform. A hydroformed aluminium frame keeps the ride light and lively while 130 mm of front travel and a balanced geometry give you composure when the trail turns technical.\n\nA 1x12 drivetrain keeps shifting simple and reliable, and wide 29-inch tyres roll fast on climbs before biting hard into loose corners. Whether you are linking singletrack after work or planning a full day in the hills, the Ridgefire is ready.\n\nEvery bicycle is assembled and safety-checked by our workshop before dispatch. Sample specification shown for development — confirm final specification with the shop.",
     material: "Aluminium",
@@ -75,13 +78,15 @@ const products: ProductSeed[] = [
     stockPattern: [8, 5, 3, 0],
   },
   {
-    name: "Granite FS 27.5",
+    name: "Hercules Roadeo A250 27.5",
     slug: "granite-fs-27-5",
     category: "mountain-bikes",
-    brand: "Cadence",
-    price: 58499,
-    compareAtPrice: 64999,
-    shortDescription: "Full-suspension control for technical descents and big mountain days.",
+    brand: "Hercules",
+    price: 19499,
+    compareAtPrice: 22999,
+    hsnCode: "87120010",
+    gstRate: 5,
+    shortDescription: "Aggressive 27.5-inch MTB with dual disc brakes and front suspension for rough terrain.",
     description:
       "Granite FS pairs a four-bar suspension platform with a stiff alloy frame for a ride that stays calm when the terrain does not. The 27.5-inch wheels keep the bike playful and quick to change direction.\n\nA trunnion-mounted rear shock and 140 mm fork soak up repeated hits, while the slack front end and short stem put you in control on steep, rocky sections. This is a bike built for riders who want to explore beyond the trail centre.",
     material: "Aluminium",
@@ -97,13 +102,15 @@ const products: ProductSeed[] = [
     stockPattern: [4, 6, 2],
   },
   {
-    name: "Summit Hardtail",
+    name: "Montra Madrock 29",
     slug: "summit-hardtail",
     category: "mountain-bikes",
-    brand: "Northline",
-    price: 28999,
-    compareAtPrice: 33999,
-    shortDescription: "An honest, durable hardtail for first trails and everyday adventure.",
+    brand: "Montra",
+    price: 22999,
+    compareAtPrice: 25999,
+    hsnCode: "87120010",
+    gstRate: 5,
+    shortDescription: "Lightweight 6061 alloy hardtail with Shimano gearing for trails and fitness rides.",
     description:
       "The Summit Hardtail strips trail riding back to its essentials: a strong frame, reliable components and a position that feels natural from the first pedal stroke. The 100 mm air fork takes the edge off roots and rocky fire roads.\n\nWith a wide-range 1x11 drivetrain and confidence-inspiring disc brakes, the Summit is an easy recommendation for newer riders or anyone who wants a low-maintenance second bike for gravel and green trails.",
     material: "Aluminium",
@@ -124,7 +131,7 @@ const products: ProductSeed[] = [
     name: "AeroVolt R7",
     slug: "aerovolt-r7",
     category: "road-bikes",
-    brand: "Cadence Pro",
+    brand: "Firefox",
     price: 84999,
     compareAtPrice: 94999,
     shortDescription: "A fast, aero-tuned road machine for group rides and personal bests.",
@@ -169,7 +176,7 @@ const products: ProductSeed[] = [
     name: "Coastline Endurance",
     slug: "coastline-endurance",
     category: "road-bikes",
-    brand: "Cadence Pro",
+    brand: "Firefox",
     price: 112000,
     compareAtPrice: 125000,
     shortDescription: "A premium carbon endurance bike for all-day distance and comfort.",
@@ -191,7 +198,7 @@ const products: ProductSeed[] = [
     name: "MetroCross 5",
     slug: "metrocross-5",
     category: "hybrid-bikes",
-    brand: "Cadence",
+    brand: "Phoenix",
     price: 31999,
     compareAtPrice: 35999,
     shortDescription: "The weekday commuter that is happy on weekend gravel paths.",
@@ -257,7 +264,7 @@ const products: ProductSeed[] = [
     name: "Willow Step-Through",
     slug: "willow-step-through",
     category: "city-bikes",
-    brand: "Cadence",
+    brand: "Phoenix",
     price: 22999,
     compareAtPrice: 26999,
     shortDescription: "An elegant step-through city bike with a relaxed, upright ride.",
@@ -323,7 +330,7 @@ const products: ProductSeed[] = [
     name: "Sprout 16",
     slug: "sprout-16",
     category: "kids-bikes",
-    brand: "Cadence",
+    brand: "Phoenix",
     price: 8499,
     compareAtPrice: 9999,
     shortDescription: "A light, safe first bicycle for riders aged 4–6.",
@@ -347,7 +354,7 @@ const products: ProductSeed[] = [
     name: "Junior Trail 20",
     slug: "junior-trail-20",
     category: "kids-bikes",
-    brand: "Cadence",
+    brand: "Phoenix",
     price: 12999,
     shortDescription: "A proper trail-ready kids bike with gears and suspension.",
     description:
@@ -388,7 +395,7 @@ const products: ProductSeed[] = [
     name: "Volt City E1",
     slug: "volt-city-e1",
     category: "electric-bikes",
-    brand: "Cadence",
+    brand: "Phoenix",
     price: 79999,
     compareAtPrice: 89999,
     shortDescription: "A smooth city e-bike with a quiet mid-drive motor and long range.",
@@ -410,7 +417,7 @@ const products: ProductSeed[] = [
     name: "Ridge E-MTB",
     slug: "ridge-e-mtb",
     category: "electric-bikes",
-    brand: "Cadence Pro",
+    brand: "Firefox",
     price: 129000,
     shortDescription: "A full-power electric mountain bike for big climbs and bigger descents.",
     description:
@@ -580,7 +587,7 @@ const products: ProductSeed[] = [
     name: "Hunt 34 Aero Wide Wheelset",
     slug: "hunt-34-aero-wide-wheelset",
     category: "components",
-    brand: "Cadence Pro",
+    brand: "Firefox",
     price: 42999,
     compareAtPrice: 46999,
     shortDescription: "Tubeless-ready 34 mm deep alloy disc wheelset built for speed and durability.",
@@ -909,57 +916,54 @@ async function main() {
     throw new Error("Refusing to seed a production database. Set FORCE_SEED=1 to override.");
   }
 
-  console.log("Clearing existing development data…");
-  await reset();
+  if (process.env.FORCE_RESET_SEED === "1") {
+    console.log("FORCE_RESET_SEED=1 set — clearing existing development data…");
+    await reset();
+  }
 
   const password = await bcrypt.hash("Customer@12345", 12);
   const adminPassword = await bcrypt.hash(process.env.SEED_ADMIN_PASSWORD || "Admin@12345", 12);
 
-  console.log("Creating users…");
-  const admin = await prisma.user.create({
-    data: {
-      name: "Sample Store Admin",
-      email: process.env.SEED_ADMIN_EMAIL || "admin@cadencecycles.dev",
+  console.log("Upserting users…");
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@maharajacycles.local";
+  const admin = await prisma.user.upsert({
+    where: { email: adminEmail },
+    update: {},
+    create: {
+      name: "Maharaja Store Admin",
+      email: adminEmail,
       passwordHash: adminPassword,
       role: "ADMIN",
       emailVerified: true,
-      phone: "+91 00000 00001",
+      phone: "+91 99423 44299",
     },
   });
 
-  const demo = await prisma.user.create({
-    data: {
-      name: "Sample Customer",
-      email: "demo@cadencecycles.dev",
+  const demo = await prisma.user.upsert({
+    where: { email: "demo@maharajacycles.local" },
+    update: {},
+    create: {
+      name: "Sample Rider",
+      email: "demo@maharajacycles.local",
       passwordHash: password,
       role: "CUSTOMER",
       emailVerified: true,
-      phone: "+91 00000 00002",
+      phone: "+91 99423 00002",
       cart: { create: {} },
       wishlist: { create: {} },
       addresses: {
         create: [
           {
             label: "Home",
-            fullName: "Sample Customer",
-            phone: "+91 00000 00002",
-            addressLine1: "12 Sample Residency, Lane 4",
-            addressLine2: "Near Demo Park",
-            city: "Pune",
-            state: "Maharashtra",
-            postalCode: "411001",
+            fullName: "Sample Rider",
+            phone: "+91 99423 00002",
+            addressLine1: "24 New Scheme Road",
+            addressLine2: "Near Bus Stand",
+            city: "Pollachi",
+            state: "Tamil Nadu",
+            postalCode: "642001",
             country: "India",
             isDefault: true,
-          },
-          {
-            label: "Work",
-            fullName: "Sample Customer",
-            phone: "+91 00000 00002",
-            addressLine1: "88 Placeholder Business Park",
-            city: "Pune",
-            state: "Maharashtra",
-            postalCode: "411014",
-            country: "India",
           },
         ],
       },
@@ -968,13 +972,15 @@ async function main() {
 
   const reviewers = await Promise.all(
     [
-      "Aarav Sample",
-      "Meera Placeholder",
-      "Rohan Demo",
-      "Ishita Example",
+      "Karthik Raja",
+      "Priya Sundar",
+      "Arjun Kumar",
+      "Divya Krishnan",
     ].map((name, index) =>
-      prisma.user.create({
-        data: {
+      prisma.user.upsert({
+        where: { email: `reviewer${index + 1}@example.dev` },
+        update: {},
+        create: {
           name,
           email: `reviewer${index + 1}@example.dev`,
           passwordHash: password,
@@ -987,14 +993,18 @@ async function main() {
     ),
   );
 
-  console.log("Creating categories…");
+  console.log("Upserting categories…");
   const categoryMap = new Map<string, string>();
   for (const category of categories) {
-    const created = await prisma.category.create({ data: category });
-    categoryMap.set(category.slug, created.id);
+    const upserted = await prisma.category.upsert({
+      where: { slug: category.slug },
+      update: { name: category.name, description: category.description, image: category.image, sortOrder: category.sortOrder },
+      create: category,
+    });
+    categoryMap.set(category.slug, upserted.id);
   }
 
-  console.log("Creating products…");
+  console.log("Upserting products…");
   const productRecords: { id: string; slug: string; variants: { id: string; stock: number }[] }[] = [];
 
   for (let index = 0; index < products.length; index += 1) {
@@ -1011,6 +1021,30 @@ async function main() {
       }
     });
 
+    const hsnCode = seed.hsnCode || (seed.category === "electric-bikes" ? "871160" : "87120010");
+    const gstRate = seed.gstRate ?? 5;
+
+    const existingProduct = await prisma.product.findUnique({
+      where: { slug: seed.slug },
+      include: { variants: { include: { inventory: true } } },
+    });
+
+    if (existingProduct) {
+      await prisma.product.update({
+        where: { id: existingProduct.id },
+        data: { brand: seed.brand, hsnCode, gstRate: new Prisma.Decimal(gstRate) },
+      });
+      productRecords.push({
+        id: existingProduct.id,
+        slug: existingProduct.slug,
+        variants: existingProduct.variants.map((v) => ({
+          id: v.id,
+          stock: v.inventory?.quantity ?? 0,
+        })),
+      });
+      continue;
+    }
+
     const product = await prisma.product.create({
       data: {
         name: seed.name,
@@ -1021,13 +1055,15 @@ async function main() {
         categoryId,
         price: new Prisma.Decimal(seed.price),
         compareAtPrice: seed.compareAtPrice ? new Prisma.Decimal(seed.compareAtPrice) : null,
-        sku: `CAD-${String(index + 1).padStart(3, "0")}`,
+        sku: `MCS-${String(index + 1).padStart(3, "0")}`,
         material: seed.material,
         wheelSize: seed.wheelSize,
         gearCount: seed.gearCount,
         brakeType: seed.brakeType,
         suspensionType: seed.suspensionType,
         weight: new Prisma.Decimal(seed.weight),
+        hsnCode,
+        gstRate: new Prisma.Decimal(gstRate),
         isActive: true,
         isFeatured: Boolean(seed.flags?.featured),
         isNewArrival: Boolean(seed.flags?.newArrival),
@@ -1040,7 +1076,7 @@ async function main() {
     const variants: { id: string; stock: number }[] = [];
     for (let vIndex = 0; vIndex < variantSeeds.length; vIndex += 1) {
       const variantSeed = variantSeeds[vIndex];
-      const sku = `CAD-${String(index + 1).padStart(3, "0")}-${variantSeed.size.replace(/[^A-Za-z0-9]/g, "")}-${variantSeed.color.name.slice(0, 3).toUpperCase()}`;
+      const sku = `MCS-${String(index + 1).padStart(3, "0")}-${variantSeed.size.replace(/[^A-Za-z0-9]/g, "")}-${variantSeed.color.name.slice(0, 3).toUpperCase()}`;
       const variant = await prisma.productVariant.create({
         data: {
           productId: product.id,
@@ -1071,6 +1107,7 @@ async function main() {
 
   console.log("Creating coupons…");
   await prisma.coupon.createMany({
+    skipDuplicates: true,
     data: [
       {
         code: "WELCOME10",
@@ -1106,16 +1143,17 @@ async function main() {
     ],
   });
 
-  console.log("Creating sample orders…");
-  const orderPlans = [
-    { daysAgo: 2, status: "PROCESSING" as const, paid: true, method: "RAZORPAY" as const, picks: [0, 10] },
-    { daysAgo: 7, status: "SHIPPED" as const, paid: true, method: "RAZORPAY" as const, picks: [3] },
-    { daysAgo: 14, status: "DELIVERED" as const, paid: true, method: "RAZORPAY" as const, picks: [6, 12] },
-    { daysAgo: 24, status: "DELIVERED" as const, paid: true, method: "COD" as const, picks: [15] },
-    { daysAgo: 40, status: "CANCELLED" as const, paid: false, method: "COD" as const, picks: [1] },
-  ];
-
+  const existingOrdersCount = await prisma.order.count();
   const createdOrders: { id: string; productIds: string[]; daysAgo: number }[] = [];
+  if (existingOrdersCount === 0) {
+    console.log("Creating sample orders…");
+    const orderPlans = [
+      { daysAgo: 2, status: "PROCESSING" as const, paid: true, method: "RAZORPAY" as const, picks: [0, 10] },
+      { daysAgo: 7, status: "SHIPPED" as const, paid: true, method: "RAZORPAY" as const, picks: [3] },
+      { daysAgo: 14, status: "DELIVERED" as const, paid: true, method: "RAZORPAY" as const, picks: [6, 12] },
+      { daysAgo: 24, status: "DELIVERED" as const, paid: true, method: "COD" as const, picks: [15] },
+      { daysAgo: 40, status: "CANCELLED" as const, paid: false, method: "COD" as const, picks: [1] },
+    ];
   let orderCounter = 1;
 
   for (const plan of orderPlans) {
@@ -1258,52 +1296,70 @@ async function main() {
     { userId: reviewers[3].id, productId: productRecords[15].id, rating: 4, title: "Hills feel flat now", comment: "Sample review — the motor assistance is smooth and the battery easily covers my week of commuting." },
   ];
 
-  for (const review of reviewSamples) {
-    const deliveredOrder = createdOrders.find(
-      (order) =>
-        order.daysAgo >= 14 &&
-        order.productIds.includes(review.productId),
-    );
-    await prisma.review.create({
-      data: {
-        userId: review.userId,
-        productId: review.productId,
-        rating: review.rating,
-        title: review.title,
-        comment: review.comment,
-        isVerifiedPurchase: Boolean(deliveredOrder),
-        orderId: deliveredOrder?.id ?? null,
-        isApproved: true,
-      },
-    });
+    for (const review of reviewSamples) {
+      const deliveredOrder = createdOrders.find(
+        (order) =>
+          order.daysAgo >= 14 &&
+          order.productIds.includes(review.productId),
+      );
+      await prisma.review.upsert({
+        where: { userId_productId: { userId: review.userId, productId: review.productId } },
+        update: {},
+        create: {
+          userId: review.userId,
+          productId: review.productId,
+          rating: review.rating,
+          title: review.title,
+          comment: review.comment,
+          isVerifiedPurchase: Boolean(deliveredOrder),
+          orderId: deliveredOrder?.id ?? null,
+          isApproved: true,
+        },
+      });
+    }
   }
 
-  console.log("Creating wishlist, newsletter and settings…");
+  console.log("Upserting wishlist, newsletter and settings…");
   await prisma.wishlistItem.createMany({
+    skipDuplicates: true,
     data: [
       { wishlistId: (await prisma.wishlist.findUnique({ where: { userId: demo.id } }))!.id, productId: productRecords[3].id },
       { wishlistId: (await prisma.wishlist.findUnique({ where: { userId: demo.id } }))!.id, productId: productRecords[15].id },
     ],
   });
 
-  await prisma.newsletterSubscription.create({
-    data: { email: "newsletter@example.dev" },
+  await prisma.newsletterSubscription.upsert({
+    where: { email: "newsletter@example.dev" },
+    update: {},
+    create: { email: "newsletter@example.dev" },
   });
 
-  await prisma.storeSetting.createMany({
-    data: [
-      { key: "storeName", value: "BUMSONTHESADDLE" },
-      { key: "supportEmail", value: "support@bumsonthesaddle.com" },
-      { key: "supportPhone", value: "+91 80 4123 4567" },
-      { key: "address", value: "12th Main, HAL 2nd Stage, Indiranagar, Bengaluru 560008" },
-      { key: "city", value: "Bengaluru" },
-      { key: "state", value: "Karnataka" },
-      { key: "postalCode", value: "560008" },
-      { key: "country", value: "India" },
-      { key: "currency", value: "INR" },
-      { key: "announcement", value: "Riding With India Since 2006 · Free shipping over ₹1,499 · 30-day easy returns" },
-    ],
-  });
+  console.log("Upserting store settings…");
+  const settingsEntries = [
+    { key: "storeName", value: "Maharaja Cycle Stores" },
+    { key: "tagline", value: "Ride Further. Ride Better." },
+    { key: "supportEmail", value: "" },
+    { key: "supportPhone", value: "+91 99423 44299" },
+    { key: "address", value: "No. 94/3, Maharaja Complex, Bioscope Road (RR Theatre Road / Udumalai Road), Near City Bakery" },
+    { key: "city", value: "Pollachi" },
+    { key: "state", value: "Tamil Nadu" },
+    { key: "stateCode", value: "33" },
+    { key: "postalCode", value: "642001" },
+    { key: "country", value: "India" },
+    { key: "gstin", value: "33AADPH1991A1ZA" },
+    { key: "currency", value: "INR" },
+    { key: "codMaxOrderValue", value: "10000" },
+    { key: "freeShippingThreshold", value: "1499" },
+    { key: "bookingAdvancePercent", value: "20" },
+    { key: "announcement", value: "Free Ready-to-Ride Pickup in Pollachi · Free Accessory Shipping Above ₹1,499 · UPI, Cards & No-Cost EMI" },
+  ];
+  for (const entry of settingsEntries) {
+    await prisma.storeSetting.upsert({
+      where: { key: entry.key },
+      update: { value: entry.value },
+      create: entry,
+    });
+  }
 
   console.log("\nSeed complete.");
   console.log(`Admin:    ${admin.email} / ${process.env.SEED_ADMIN_PASSWORD || "Admin@12345"}`);

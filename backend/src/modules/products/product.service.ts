@@ -212,6 +212,8 @@ export async function createProduct(input: CreateInput) {
         brakeType: input.brakeType,
         suspensionType: input.suspensionType,
         weight: input.weight ? new Prisma.Decimal(input.weight) : null,
+        hsnCode: input.hsnCode || "87120010",
+        gstRate: new Prisma.Decimal(input.gstRate ?? 5),
         isActive: input.isActive,
         isFeatured: input.isFeatured,
         isNewArrival: input.isNewArrival,
@@ -311,6 +313,8 @@ export async function updateProduct(id: string, input: UpdateInput) {
         ...(input.weight !== undefined
           ? { weight: input.weight ? new Prisma.Decimal(input.weight) : null }
           : {}),
+        ...(input.hsnCode !== undefined ? { hsnCode: input.hsnCode } : {}),
+        ...(input.gstRate !== undefined ? { gstRate: new Prisma.Decimal(input.gstRate) } : {}),
         ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
         ...(input.isFeatured !== undefined ? { isFeatured: input.isFeatured } : {}),
         ...(input.isNewArrival !== undefined ? { isNewArrival: input.isNewArrival } : {}),

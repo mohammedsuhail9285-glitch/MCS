@@ -1,3 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 56" width="340" height="56" role="img" aria-label="BUMSONTHESADDLE">
-  <text x="0" y="42" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" letter-spacing="-1" fill="#0B0F0E">BUMSONTHESADDLE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 44" fill="none" role="img" aria-label="Maharaja Cycle Stores">
+  <g>
+    <circle cx="22" cy="22" r="18" stroke="#0B0F0E" stroke-width="2.5"/>
+    <circle cx="22" cy="22" r="4" fill="#D61F33"/>
+    <path d="M22 4V14M22 30V40M4 22H14M30 22H40M9.3 9.3L16.4 16.4M27.6 27.6L34.7 34.7M34.7 9.3L27.6 16.4M16.4 27.6L9.3 34.7" stroke="#0B0F0E" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M15 9.5L18.5 5.5L22 8.5L25.5 5.5L29 9.5" stroke="#D61F33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="50" y="21" fill="#0B0F0E" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="900" letter-spacing="0.06em">MAHARAJA</text>
+  <text x="50" y="35" fill="#52525B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.22em">CYCLE STORES · EST. 1995</text>
 </svg>

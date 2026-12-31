@@ -62,6 +62,8 @@ export const productCreateSchema = z.object({
   brakeType: z.string().trim().max(60).optional(),
   suspensionType: z.string().trim().max(60).optional(),
   weight: z.coerce.number().positive().max(1000).optional().nullable(),
+  hsnCode: z.string().trim().min(4).max(12).optional().default("87120010"),
+  gstRate: z.coerce.number().min(0).max(28).optional().default(5),
   isActive: z.boolean().optional().default(true),
   isFeatured: z.boolean().optional().default(false),
   isNewArrival: z.boolean().optional().default(false),

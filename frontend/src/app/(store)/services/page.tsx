@@ -8,6 +8,7 @@ import { api, apiMessage } from "@/lib/api";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { formatINR } from "@/lib/utils";
+import { STORE_CONFIG } from "@/config/store";
 
 const packages = [
   {
@@ -72,40 +73,33 @@ export default function ServicesPage() {
   const [phone, setPhone] = useState("");
   const [bikeModel, setBikeModel] = useState("");
   const [date, setDate] = useState("");
-  const [mode, setMode] = useState("Workshop Drop-off (Indiranagar, Bengaluru)");
+  const [mode, setMode] = useState(`Workshop Drop-off (${STORE_CONFIG.city})`);
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [bookedRef, setBookedRef] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !bikeModel.trim()) {
-      toast.error("Please fill in your name, email, and bicycle model.");
+    if (!name.trim() || !phone.trim() || !bikeModel.trim()) {
+      toast.error("Please fill in your name, phone number, and bicycle model.");
       return;
     }
     setSubmitting(true);
     try {
-      await api("/contact", {
+      const booking = await api<{ id: string }>("/services", {
         method: "POST",
         body: JSON.stringify({
           name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim() || undefined,
-          subject: `[Bike Service] ${selectedPkg}`,
-          message: [
-            `Package: ${selectedPkg}`,
-            `Bicycle: ${bikeModel}`,
-            `Preferred Date: ${date || "Flexible"}`,
-            `Mode: ${mode}`,
-            notes ? `Notes: ${notes}` : "",
-          ]
-            .filter(Boolean)
-            .join("\n"),
+          phone: phone.trim(),
+          email: email.trim() || undefined,
+          bikeModel: bikeModel.trim(),
+          serviceType: selectedPkg,
+          preferredDate: date || new Date().toISOString().slice(0, 10),
+          notes: [mode, notes.trim()].filter(Boolean).join(" · "),
         }),
       });
-      const ref = `SRV-${Date.now().toString().slice(-6)}`;
-      setBookedRef(ref);
-      toast.success("Service booking request received");
+      setBookedRef(booking.id.slice(-6).toUpperCase());
+      toast.success("Workshop service booking confirmed");
       setNotes("");
     } catch (error) {
       toast.error(apiMessage(error));
@@ -117,7 +111,7 @@ export default function ServicesPage() {
   return (
     <div className="container-x py-10 lg:py-16">
       <div className="max-w-3xl">
-        <p className="eyebrow">Bumsonthesaddle Workshop</p>
+        <p className="eyebrow">{STORE_CONFIG.storeName} Workshop · {STORE_CONFIG.city}</p>
         <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           Expert bike service for every brand.
         </h1>
@@ -303,7 +297,7 @@ export default function ServicesPage() {
               Open Monday – Saturday, 10:00 AM – 7:00 PM IST
             </p>
             <p className="mt-3 text-xs font-medium text-ink">
-              Call +91 80 4123 4567 · support@bumsonthesaddle.com
+              Call {STORE_CONFIG.phone} · {STORE_CONFIG.city} Workshop
             </p>
           </div>
         </div>

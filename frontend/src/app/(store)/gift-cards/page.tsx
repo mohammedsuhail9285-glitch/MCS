@@ -7,6 +7,7 @@ import { api, apiMessage } from "@/lib/api";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { formatINR } from "@/lib/utils";
+import { STORE_CONFIG } from "@/config/store";
 
 const amounts = [1000, 2500, 5000, 10000];
 
@@ -60,8 +61,9 @@ export default function GiftCardsPage() {
           Give the gift of the ride.
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-500">
-          Valid across all bicycles, apparel, components, and workshop services — delivered
-          digitally with zero processing fees.
+          Valid across all bicycles, apparel, components, and workshop services at{" "}
+          {STORE_CONFIG.storeName}, {STORE_CONFIG.city} — issued on request with zero processing
+          fees.
         </p>
       </div>
 
@@ -69,7 +71,9 @@ export default function GiftCardsPage() {
         <div className="relative overflow-hidden rounded-3xl bg-ink p-8 text-paper shadow-card">
           <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-lime/20 blur-2xl" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-black uppercase tracking-[0.2em]">Bumsonthesaddle</span>
+            <span className="text-xs font-black uppercase tracking-[0.2em]">
+              {STORE_CONFIG.storeName}
+            </span>
             <Gift className="h-5 w-5 text-lime" />
           </div>
           <p className="mt-10 text-[10px] font-bold uppercase tracking-[0.2em] text-paper/60">

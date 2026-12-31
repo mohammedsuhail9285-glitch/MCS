@@ -28,7 +28,7 @@ export const register = asyncHandler(async (req: Request, res: Response) => {
   return created(
     res,
     { user: result.user },
-    "Account created. Welcome to Cadence Cycles!",
+    "Account created. Welcome to Maharaja Cycle Stores!",
   );
 });
 

@@ -14,6 +14,9 @@ const settingsSchema = z
   .partial();
 
 const statusSchema = z.object({ status: z.enum(["NEW", "READ", "RESOLVED"]) });
+const serviceStatusSchema = z.object({
+  status: z.enum(["NEW", "CONFIRMED", "IN_PROGRESS", "COMPLETED", "CANCELLED"]),
+});
 const customerActiveSchema = z.object({ isActive: z.boolean() });
 
 const router = Router();
@@ -27,6 +30,8 @@ router.get("/settings", controller.getSettings);
 router.patch("/settings", validate({ body: settingsSchema }), controller.updateSettings);
 router.get("/contact-messages", controller.contactMessages);
 router.patch("/contact-messages/:id", validate({ body: statusSchema }), controller.updateContactMessage);
+router.get("/service-bookings", controller.serviceBookings);
+router.patch("/service-bookings/:id", validate({ body: serviceStatusSchema }), controller.updateServiceBooking);
 router.get("/newsletter", controller.newsletter);
 router.get("/audit-logs", controller.auditLogs);
 

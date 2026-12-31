@@ -77,7 +77,11 @@ export default function BikeFitPage() {
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-500">
           The right fit means more power, zero knee or back strain, and hours more comfort in the
-          saddle. Calculate your starting size below or book a 1-on-1 studio bike fit.
+          saddle. Calculate your starting size below, try our{" "}
+          <Link href="/ride-dna" className="font-semibold text-ink underline">
+            AI Ride DNA Matcher
+          </Link>
+          , or book a fit check at our Pollachi showroom.
         </p>
       </div>
 

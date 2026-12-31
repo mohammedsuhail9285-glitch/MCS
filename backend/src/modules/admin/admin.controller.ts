@@ -58,6 +58,23 @@ export const updateContactMessage = asyncHandler(async (req: Request, res: Respo
   );
 });
 
+export const serviceBookings = asyncHandler(async (req: Request, res: Response) => {
+  const { items, meta } = await service.listServiceBookings({
+    page: Number(req.query.page) || 1,
+    limit: Number(req.query.limit) || 20,
+    status: req.query.status as string | undefined,
+  });
+  return success(res, items, "Service bookings fetched", 200, meta);
+});
+
+export const updateServiceBooking = asyncHandler(async (req: Request, res: Response) => {
+  return success(
+    res,
+    await service.updateServiceBooking(req.params.id, req.body.status),
+    "Service booking updated",
+  );
+});
+
 export const newsletter = asyncHandler(async (req: Request, res: Response) => {
   const { items, meta } = await service.listNewsletter({
     page: Number(req.query.page) || 1,

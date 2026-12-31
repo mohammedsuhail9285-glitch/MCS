@@ -1,6 +1,8 @@
+import crypto from "crypto";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/prisma";
-import { env, razorpayEnabled } from "../../config/env";
+import { env, isProd, razorpayEnabled } from "../../config/env";
+import { STORE_CONFIG } from "../../config/store";
 import { ApiError } from "../../middleware/errorHandler";
 import { toNumber } from "../../utils/money";
 import {
@@ -11,10 +13,20 @@ import {
 import { getOrderForUser } from "../orders/order.service";
 import { logger } from "../../logger";
 
+function createDemoSignature(orderId: string, paymentId: string): string {
+  return crypto
+    .createHmac("sha256", env.JWT_ACCESS_SECRET)
+    .update(`${orderId}|${paymentId}`)
+    .digest("hex");
+}
+
 export function paymentConfig() {
   return {
     onlineEnabled: razorpayEnabled,
+    demoMode: !razorpayEnabled && !isProd,
     codEnabled: true,
+    codMaxOrderValue: STORE_CONFIG.commerce.codMaxOrderValue,
+    bookingAdvancePercent: STORE_CONFIG.commerce.bookingAdvancePercent,
     keyId: razorpayEnabled ? env.RAZORPAY_KEY_ID : null,
     currency: env.RAZORPAY_CURRENCY,
     provider: "razorpay" as const,
@@ -22,7 +34,7 @@ export function paymentConfig() {
 }
 
 export async function createOnlinePaymentOrder(userId: string, orderId: string) {
-  if (!razorpayEnabled) {
+  if (!razorpayEnabled && isProd) {
     throw new ApiError(503, "Online payments are not configured for this store yet.");
   }
   const order = await prisma.order.findUnique({
@@ -37,26 +49,41 @@ export async function createOnlinePaymentOrder(userId: string, orderId: string) 
   }
 
   let payment = order.payments.find((p) => p.provider === "RAZORPAY");
+  const expectedAmount = order.isBookingAdvance && toNumber(order.advancePaid) > 0
+    ? order.advancePaid
+    : order.total;
+
   if (!payment) {
     payment = await prisma.payment.create({
       data: {
         orderId: order.id,
         provider: "RAZORPAY",
-        amount: order.total,
+        amount: expectedAmount,
         currency: order.currency,
         status: "PENDING",
       },
     });
   }
 
-  if (payment.providerOrderId) {
+  if (!razorpayEnabled && !isProd) {
+    const demoOrderId = payment.providerOrderId || `demo_order_${order.id}`;
+    const demoPaymentId = `demo_pay_${order.orderNumber}`;
+    if (!payment.providerOrderId) {
+      await prisma.payment.update({
+        where: { id: payment.id },
+        data: { providerOrderId: demoOrderId, status: "PENDING" },
+      });
+    }
     return {
-      keyId: env.RAZORPAY_KEY_ID,
-      razorpayOrderId: payment.providerOrderId,
+      demoMode: true,
+      keyId: "rzp_test_demo",
+      razorpayOrderId: demoOrderId,
+      demoPaymentId,
+      demoSignature: createDemoSignature(demoOrderId, demoPaymentId),
       amount: Math.round(toNumber(payment.amount) * 100),
       currency: payment.currency,
       orderNumber: order.orderNumber,
-      name: "Cadence Cycles",
+      name: STORE_CONFIG.storeName,
       description: `Order ${order.orderNumber}`,
       prefill: {
         name: order.user.name,
@@ -66,7 +93,25 @@ export async function createOnlinePaymentOrder(userId: string, orderId: string) 
     };
   }
 
-  const amountPaise = Math.round(toNumber(order.total) * 100);
+  if (payment.providerOrderId) {
+    return {
+      demoMode: false,
+      keyId: env.RAZORPAY_KEY_ID,
+      razorpayOrderId: payment.providerOrderId,
+      amount: Math.round(toNumber(payment.amount) * 100),
+      currency: payment.currency,
+      orderNumber: order.orderNumber,
+      name: STORE_CONFIG.storeName,
+      description: `Order ${order.orderNumber}`,
+      prefill: {
+        name: order.user.name,
+        email: order.user.email,
+        contact: order.user.phone ?? "",
+      },
+    };
+  }
+
+  const amountPaise = Math.round(toNumber(payment.amount) * 100);
   const razorpayOrder = await createRazorpayOrder({
     amountPaise,
     receipt: order.orderNumber,
@@ -83,12 +128,13 @@ export async function createOnlinePaymentOrder(userId: string, orderId: string) 
   });
 
   return {
+    demoMode: false,
     keyId: env.RAZORPAY_KEY_ID,
     razorpayOrderId: razorpayOrder.id,
     amount: amountPaise,
     currency: razorpayOrder.currency,
     orderNumber: order.orderNumber,
-    name: "Cadence Cycles",
+    name: STORE_CONFIG.storeName,
     description: `Order ${order.orderNumber}`,
     prefill: {
       name: order.user.name,
@@ -120,11 +166,15 @@ export async function verifyPayment(
     return getOrderForUser(userId, order.id);
   }
 
-  const valid = verifyPaymentSignature({
-    razorpayOrderId: input.razorpayOrderId,
-    razorpayPaymentId: input.razorpayPaymentId,
-    signature: input.signature,
-  });
+  const valid = razorpayEnabled
+    ? verifyPaymentSignature({
+        razorpayOrderId: input.razorpayOrderId,
+        razorpayPaymentId: input.razorpayPaymentId,
+        signature: input.signature,
+      })
+    : !isProd &&
+      input.razorpayOrderId.startsWith("demo_order_") &&
+      createDemoSignature(input.razorpayOrderId, input.razorpayPaymentId) === input.signature;
   if (!valid) {
     await prisma.$transaction([
       prisma.payment.update({

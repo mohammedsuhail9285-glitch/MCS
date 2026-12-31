@@ -24,10 +24,12 @@ import { Skeleton } from "@/components/ui/States";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
+import { GstTaxInvoiceButton } from "@/components/orders/GstTaxInvoice";
 
 const progressSteps: { status: OrderStatus; label: string }[] = [
   { status: "CONFIRMED", label: "Confirmed" },
   { status: "PROCESSING", label: "Processing" },
+  { status: "READY_FOR_PICKUP", label: "Ready for Pickup" },
   { status: "SHIPPED", label: "Shipped" },
   { status: "DELIVERED", label: "Delivered" },
 ];
@@ -156,11 +158,12 @@ function OrderDetail() {
             <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{order.orderNumber}</h1>
             <p className="mt-1 text-xs text-ink-400">Placed {formatDate(order.createdAt, true)}</p>
           </div>
-          <div className="text-right">
+          <div className="flex flex-col items-end gap-2 text-right">
             <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${orderStatusTone(order.status)}`}>
               {order.status}
             </span>
-            <p className="mt-2 font-display text-xl font-semibold">{formatINR(order.total)}</p>
+            <p className="font-display text-xl font-semibold">{formatINR(order.total)}</p>
+            <GstTaxInvoiceButton order={order} />
           </div>
         </div>
 

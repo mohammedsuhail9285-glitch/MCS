@@ -74,6 +74,6 @@ export const useCompareStore = create<CompareState>()(
       clear: () => set({ items: [] }),
       has: (id) => get().items.some((item) => item.id === id),
     }),
-    { name: "cadence-compare", version: 1 },
+    { name: "maharaja-compare", version: 1 },
   ),
 );

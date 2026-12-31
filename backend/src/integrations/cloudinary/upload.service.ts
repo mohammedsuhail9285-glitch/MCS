@@ -17,7 +17,7 @@ if (cloudinaryEnabled) {
 
 const UPLOAD_DIR = path.resolve(__dirname, "../../../uploads");
 
-function uploadToCloudinary(buffer: Buffer, folder = "cadence/products"): Promise<UploadApiResponse> {
+function uploadToCloudinary(buffer: Buffer, folder = "maharaja/products"): Promise<UploadApiResponse> {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {

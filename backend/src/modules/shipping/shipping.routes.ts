@@ -5,6 +5,7 @@ import { validate } from "../../middleware/validate";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { success } from "../../utils/apiResponse";
 import { prisma } from "../../config/prisma";
+import { formLimiter } from "../../middleware/rateLimit";
 import * as controller from "./shipping.controller";
 
 const newsletterSchema = z.object({
@@ -19,18 +20,38 @@ const contactSchema = z.object({
   message: z.string().trim().min(10).max(2000),
 });
 
+const serviceBookingSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+  phone: z.string().trim().regex(/^[+]?[0-9\s-]{7,15}$/, "Enter a valid phone number"),
+  email: z.string().trim().toLowerCase().email("Enter a valid email").optional().or(z.literal("")),
+  bikeBrand: z.string().trim().max(60).optional().or(z.literal("")),
+  bikeModel: z.string().trim().max(80).optional().or(z.literal("")),
+  serviceType: z.string().trim().min(2).max(80),
+  preferredDate: z.string().min(4),
+  notes: z.string().trim().max(1000).optional().or(z.literal("")),
+});
+
 export const shippingRouter = Router();
 shippingRouter.get("/quote", optionalAuth, controller.quote);
 
 export const newsletterRouter = Router();
 newsletterRouter.post(
   "/",
+  formLimiter,
   validate({ body: newsletterSchema }),
   controller.subscribeNewsletter,
 );
 
 export const contactRouter = Router();
-contactRouter.post("/", validate({ body: contactSchema }), controller.contact);
+contactRouter.post("/", formLimiter, validate({ body: contactSchema }), controller.contact);
+
+export const serviceBookingRouter = Router();
+serviceBookingRouter.post(
+  "/",
+  formLimiter,
+  validate({ body: serviceBookingSchema }),
+  controller.bookService,
+);
 
 // Public shop settings used by the storefront footer / contact page.
 export const settingsRouter = Router();

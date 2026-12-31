@@ -7,6 +7,7 @@ import { apiWithMeta } from "@/lib/api";
 import { useMe } from "@/hooks/useAuth";
 import type { Order } from "@/types";
 import { formatINR } from "@/lib/utils";
+import { STORE_CONFIG } from "@/config/store";
 
 const tiers = [
   {
@@ -46,7 +47,7 @@ export default function RewardsPage() {
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-lime">
-              Bumsonthesaddle Insider Rewards
+              {STORE_CONFIG.storeName} Insider Rewards
             </p>
             <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
               Earn points on every kilometre &amp; upgrade.

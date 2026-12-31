@@ -18,10 +18,11 @@ const shopLinks = [
   { name: "City Bikes", href: "/products?category=city-bikes" },
   { name: "Kids' Bikes", href: "/products?category=kids-bikes" },
   { name: "Electric Bikes", href: "/products?category=electric-bikes" },
-  { name: "Components", href: "/products?category=components" },
-  { name: "Accessories", href: "/products?category=accessories" },
-  { name: "Apparel", href: "/products?category=apparel" },
-  { name: "Nutrition", href: "/products?category=nutrition" },
+  { name: "Components", href: "/products?q=components" },
+  { name: "Accessories", href: "/products?q=accessories" },
+  { name: "Apparel", href: "/products?q=apparel" },
+  { name: "Training", href: "/products?q=trainer" },
+  { name: "Ride DNA", href: "/ride-dna" },
   { name: "Sale", href: "/products?onSale=true" },
 ];
 
@@ -49,6 +50,15 @@ export function MobileNav({
   const logout = useLogout();
 
   useEffect(() => setMobileNav(false), [pathname, setMobileNav]);
+
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileNav(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileNavOpen, setMobileNav]);
 
   return (
     <div className={cn("fixed inset-0 z-[70] lg:hidden", !mobileNavOpen && "pointer-events-none")}>

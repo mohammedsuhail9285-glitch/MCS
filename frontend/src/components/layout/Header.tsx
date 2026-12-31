@@ -9,21 +9,21 @@ import {
   Bike,
   ChevronDown,
   CreditCard,
-  Gift,
+  FileText,
   Heart,
   Menu,
-  RotateCcw,
   Search,
   ShoppingBag,
-  Star,
   Truck,
   User,
+  Wrench,
 } from "lucide-react";
 import { useUIStore } from "@/store/ui";
 import { useMe } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { useMounted } from "@/hooks/useMounted";
+import { STORE_CONFIG } from "@/config/store";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "./MobileNav";
 import { SearchOverlay } from "./SearchOverlay";
@@ -49,7 +49,7 @@ const categories = [
 
 const navItems: NavItem[] = [
   {
-    label: "Bikes",
+    label: "Bicycles",
     href: "/products",
     columns: [
       {
@@ -190,18 +190,53 @@ const navItems: NavItem[] = [
       image: "/images/banners/hero.jpg",
     },
   },
-  { label: "Nutrition", href: "/products?q=nutrition" },
+  {
+    label: "Brands",
+    href: "/products",
+    columns: [
+      {
+        title: "Proudly Indian",
+        links: [
+          { label: "Hero Cycles", href: "/products?brand=Hero+Cycles" },
+          { label: "Hercules", href: "/products?brand=Hercules" },
+          { label: "Montra", href: "/products?brand=Montra" },
+          { label: "Firefox", href: "/products?brand=Firefox" },
+        ],
+      },
+      {
+        title: "Stocked Global & Value",
+        links: [
+          { label: "Phoenix", href: "/products?brand=Phoenix" },
+          { label: "Giant", href: "/products?brand=Giant" },
+          { label: "Trek", href: "/products?brand=Trek" },
+        ],
+      },
+      {
+        title: "Components & Gear",
+        links: [
+          { label: "Shimano", href: "/products?brand=Shimano" },
+          { label: "Giro", href: "/products?brand=Giro" },
+          { label: "Kryptonite", href: "/products?brand=Kryptonite" },
+        ],
+      },
+    ],
+    promo: {
+      eyebrow: "Since 1995",
+      title: "Authorized Pollachi Dealer",
+      href: "/products",
+      image: "/images/banners/hero.jpg",
+    },
+  },
+  { label: "Ride DNA", href: "/ride-dna" },
   { label: "Services", href: "/services" },
-  { label: "Sale", href: "/products?onSale=true", accent: true },
 ];
 
-const usps: { icon: typeof Star; label: string; href: string }[] = [
-  { icon: Bike, label: "Riding With India Since 2006", href: "/about" },
-  { icon: Star, label: "4.7 · 13K+ Reviews", href: "/products?bestseller=true" },
-  { icon: Gift, label: "Insider Rewards", href: "/rewards" },
-  { icon: RotateCcw, label: "30-Day Easy Returns", href: "/policies/returns" },
-  { icon: Truck, label: "Free Shipping Over ₹1,499", href: "/policies/shipping" },
-  { icon: CreditCard, label: "No-Cost EMI", href: "/products?minPrice=3000" },
+const usps: { icon: typeof Bike; label: string; href: string }[] = [
+  { icon: Bike, label: STORE_CONFIG.topBarPromises[0], href: "/policies/shipping" },
+  { icon: Truck, label: STORE_CONFIG.topBarPromises[1], href: "/policies/shipping" },
+  { icon: CreditCard, label: STORE_CONFIG.topBarPromises[2], href: "/faq" },
+  { icon: FileText, label: STORE_CONFIG.topBarPromises[3], href: "/faq" },
+  { icon: Wrench, label: STORE_CONFIG.topBarPromises[4], href: "/services" },
 ];
 
 export function Header({ announcement }: { announcement: string }) {
@@ -259,26 +294,24 @@ export function Header({ announcement }: { announcement: string }) {
     <>
       <div className="bg-black text-white">
         <div className="container-x flex h-8 items-center text-[11px] font-medium tracking-wide sm:text-xs">
-          <div className="hidden w-full items-center justify-center divide-x divide-white/20 md:flex">
+          <div className="hidden w-full items-center justify-center divide-x divide-white/20 lg:flex">
             {usps.map(({ icon: Icon, label, href }) => (
               <Link
                 key={label}
                 href={href}
-                className="flex items-center gap-1.5 px-4 transition hover:text-white/70"
+                className="flex items-center gap-1.5 px-3 transition hover:text-white/70 xl:px-4"
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="whitespace-nowrap">{label}</span>
               </Link>
             ))}
           </div>
-          <div className="flex w-full items-center justify-center gap-2 md:hidden">
+          <div className="flex w-full items-center justify-center gap-2 lg:hidden">
             {(() => {
               const ActiveIcon = usps[uspIndex % usps.length].icon;
               return <ActiveIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
             })()}
-            <span className="truncate">
-              {uspIndex === 0 ? announcement || usps[0].label : usps[uspIndex].label}
-            </span>
+            <span className="truncate">{usps[uspIndex % usps.length].label}</span>
           </div>
         </div>
       </div>
@@ -302,20 +335,26 @@ export function Header({ announcement }: { announcement: string }) {
           <Link
             href="/"
             className="shrink-0 leading-none"
-            aria-label="BUMSONTHESADDLE home"
+            aria-label={`${STORE_CONFIG.storeName} home`}
           >
-            <span className="block font-sans text-[17px] font-black uppercase tracking-[-0.03em] sm:text-xl lg:text-[22px]">
-              Bumsonthesaddle
-            </span>
+            <Image
+              src="/logo/logo.svg"
+              alt={STORE_CONFIG.storeName}
+              width={210}
+              height={33}
+              priority
+              style={{ width: "auto" }}
+              className="h-8 sm:h-9"
+            />
           </Link>
 
-          <nav className="ml-2 hidden min-w-0 items-center gap-0.5 lg:flex xl:ml-4" aria-label="Main navigation">
+          <nav className="ml-1 hidden min-w-0 items-center gap-0.5 lg:flex xl:ml-2" aria-label="Main navigation">
             {navItems.map((item, index) => (
               <Link
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-2 text-[12px] font-bold uppercase tracking-wide transition hover:text-ruby xl:px-3 xl:text-[13px]",
+                  "flex shrink-0 items-center gap-0.5 whitespace-nowrap px-1.5 py-2 text-[11px] font-bold uppercase tracking-wide transition hover:text-ruby xl:px-1.5 xl:text-[11.5px] 2xl:px-2.5 2xl:text-[12px]",
                   item.accent ? "text-ruby" : "text-ink",
                   item.columns && openIndex === index && "text-ruby",
                 )}
@@ -340,7 +379,7 @@ export function Header({ announcement }: { announcement: string }) {
           <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
             <form
               onSubmit={submitSearch}
-              className="hidden h-9 w-36 items-center gap-2 rounded-md border border-black/15 bg-gray-50 px-3 transition focus-within:border-black md:flex lg:w-40 xl:w-52"
+              className="hidden h-9 w-36 items-center gap-1.5 rounded-md border border-black/15 bg-gray-50 px-2.5 transition focus-within:border-black md:flex lg:w-28 xl:w-36 2xl:w-44"
               role="search"
             >
               <Search className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />

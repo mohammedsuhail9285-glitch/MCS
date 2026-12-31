@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cadence Cycles mark">
-  <rect width="64" height="64" rx="16" fill="#0B0F0E"/>
-  <circle cx="32" cy="32" r="18.5" fill="none" stroke="#D8FF3E" stroke-width="2.5"/>
-  <path d="M15 33h7.5l4-11 6.5 20 4.5-11H49" fill="none" stroke="#D8FF3E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="32" r="2.2" fill="#D8FF3E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" role="img" aria-label="Maharaja Cycle Stores">
+  <rect width="44" height="44" rx="10" fill="#0B0F0E"/>
+  <circle cx="22" cy="23" r="14" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="22" cy="23" r="3.5" fill="#D61F33"/>
+  <path d="M22 9V17M22 29V37M8 23H16M28 23H36M12.1 13.1L17.8 18.8M26.2 27.2L31.9 32.9M31.9 13.1L26.2 18.8M17.8 27.2L12.1 32.9" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M16 11L19 7.5L22 10L25 7.5L28 11" stroke="#D61F33" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

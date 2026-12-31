@@ -10,6 +10,8 @@ import { PurchasePanel } from "@/components/products/PurchasePanel";
 import { ProductTabs } from "@/components/products/ProductTabs";
 import { ProductRail } from "@/components/home/ProductRail";
 import { MobileBuyBar } from "@/components/products/MobileBuyBar";
+import { AIProductInsights } from "@/components/ai/AIProductInsights";
+import { STORE_CONFIG } from "@/config/store";
 
 interface DetailResponse {
   product: Product;
@@ -32,7 +34,7 @@ export async function generateMetadata({
     title: `${product.name} — ${product.brand}`,
     description:
       product.shortDescription ||
-      `Buy the ${product.name} at BUMSONTHESADDLE. ${product.category?.name ?? ""} bicycle, workshop assembled with free shipping over ₹1,499.`,
+      `Buy the ${product.name} at ${STORE_CONFIG.storeName}, ${STORE_CONFIG.city}. ${product.category?.name ?? ""} bicycle, workshop assembled with free pickup in Pollachi and pan-India shipping.`,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       title: product.name,
@@ -133,6 +135,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
           </div>
           <PurchasePanel product={product} />
         </div>
+
+        <AIProductInsights slug={product.slug} productName={product.name} />
 
         <ProductTabs
           product={product}

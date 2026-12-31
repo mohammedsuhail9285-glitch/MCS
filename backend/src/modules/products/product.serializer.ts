@@ -64,6 +64,8 @@ export function serializeProduct(
     brakeType: product.brakeType,
     suspensionType: product.suspensionType,
     weight: product.weight ? toNumber(product.weight) : null,
+    hsnCode: product.hsnCode,
+    gstRate: toNumber(product.gstRate),
     isActive: product.isActive,
     isFeatured: product.isFeatured,
     isNewArrival: product.isNewArrival,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { serverFetch } from "@/lib/server";
+import { STORE_CONFIG } from "@/config/store";
 import type { Product } from "@/types";
 import { Hero } from "@/components/home/Hero";
 import { ProductRail } from "@/components/home/ProductRail";
@@ -9,10 +10,9 @@ import { ProudlyIndian, TopBrands } from "@/components/home/BrandSections";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Bicycles, Spares and Accessories for Indian Cyclists | BUMSONTHESADDLE",
+    absolute: `${STORE_CONFIG.storeName} — Bicycles, Spares & Workshop in ${STORE_CONFIG.city}`,
   },
-  description:
-    "Shop bicycles, spares, apparel and accessories for Indian cyclists — road, mountain, hybrid, city, kids and electric bikes. Free shipping over ₹1,499 and 30-day easy returns.",
+  description: `Shop bicycles, spares, apparel and accessories at ${STORE_CONFIG.storeName}, ${STORE_CONFIG.city} (since ${STORE_CONFIG.establishedYear}). Free ready-to-ride pickup in Pollachi and pan-India shipping.`,
   alternates: { canonical: "/" },
 };
 
@@ -64,15 +64,19 @@ export default async function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Store",
-    name: "BUMSONTHESADDLE",
-    description:
-      "Bicycles, spares and accessories for Indian cyclists — serving the community since 2006.",
+    name: STORE_CONFIG.storeName,
+    description: `${STORE_CONFIG.tagline} Serving riders in ${STORE_CONFIG.city} and across India since ${STORE_CONFIG.establishedYear}.`,
     url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
     logo: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/logo/logo.svg`,
     image: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/images/banners/og-cover.jpg`,
+    telephone: STORE_CONFIG.phone,
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
+      streetAddress: STORE_CONFIG.addressLine,
+      addressLocality: STORE_CONFIG.city,
+      addressRegion: STORE_CONFIG.state,
+      postalCode: STORE_CONFIG.pincode,
       addressCountry: "IN",
     },
   };
