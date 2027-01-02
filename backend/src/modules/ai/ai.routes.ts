@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { validate } from "../../middleware/validate";
+import { formLimiter } from "../../middleware/rateLimit";
 import * as controller from "./ai.controller";
 
 const router = Router();
@@ -24,9 +25,9 @@ const cartAdvisorSchema = z.object({
   productIds: z.array(z.string().min(1)).max(30),
 });
 
-router.post("/ride-dna", validate({ body: rideDnaSchema }), controller.rideDna);
-router.post("/concierge", validate({ body: conciergeSchema }), controller.concierge);
+router.post("/ride-dna", formLimiter, validate({ body: rideDnaSchema }), controller.rideDna);
+router.post("/concierge", formLimiter, validate({ body: conciergeSchema }), controller.concierge);
 router.get("/product-insights/:slug", controller.productInsights);
-router.post("/cart-advisor", validate({ body: cartAdvisorSchema }), controller.cartAdvisor);
+router.post("/cart-advisor", formLimiter, validate({ body: cartAdvisorSchema }), controller.cartAdvisor);
 
 export default router;

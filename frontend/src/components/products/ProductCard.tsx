@@ -67,16 +67,24 @@ export function ProductCard({
     }
   };
 
+  const activeInStockVariants = product.variants.filter((item) => item.isActive && item.inStock);
+  const hasMultipleVariants = activeInStockVariants.length > 1;
+
   const handleAddToCart = (event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
+    if (hasMultipleVariants) {
+      toast.message("Select your preferred frame size & color");
+      router.push(`/products/${product.slug}#buy`);
+      return;
+    }
     if (!user) {
       toast.error("Sign in to add items to your cart");
       router.push("/account/login?next=/cart");
       return;
     }
     const variant =
-      product.variants.find((item) => item.isActive && item.inStock) ??
+      activeInStockVariants[0] ??
       product.variants.find((item) => item.isActive);
     if (!variant) {
       toast.error("This product is out of stock");
@@ -194,7 +202,13 @@ export function ProductCard({
         disabled={adding || !product.inStock}
         className="mt-2.5 h-10 w-full shrink-0 bg-black text-xs font-bold uppercase tracking-wider text-white transition hover:bg-ruby disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
       >
-        {adding ? "Adding…" : product.inStock ? "Add To Cart" : "Out Of Stock"}
+        {adding
+          ? "Adding…"
+          : !product.inStock
+            ? "Out Of Stock"
+            : hasMultipleVariants
+              ? "Select Options"
+              : "Add To Cart"}
       </button>
     </article>
   );

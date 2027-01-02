@@ -320,8 +320,8 @@ export async function createOrder(userId: string, input: CreateOrderInput) {
       const balanceDue = isBookingAdvance ? roundMoney(total - payableNow) : isCod ? total : 0;
 
       const orderNumber = await generateUniqueOrderNumber();
-      const orderCount = await tx.order.count();
-      const invoiceNumber = `MCS-INV-${new Date().getFullYear()}-${String(orderCount + 1).padStart(4, "0")}`;
+      const invoiceSuffix = orderNumber.split("-").pop() ?? orderNumber;
+      const invoiceNumber = `MCS-INV-${new Date().getFullYear()}-${invoiceSuffix}`;
       const estimated = deliveryDate(shipping.estimatedDays);
 
       const created = await tx.order.create({

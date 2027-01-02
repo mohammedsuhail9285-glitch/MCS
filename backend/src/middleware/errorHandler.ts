@@ -75,6 +75,12 @@ export function errorHandler(
       statusCode = 400;
       message = "Database request failed";
     }
+  } else if (err instanceof Prisma.PrismaClientInitializationError) {
+    statusCode = 503;
+    message = "Database service unavailable";
+  } else if (err instanceof Prisma.PrismaClientValidationError) {
+    statusCode = 400;
+    message = "Invalid database query";
   } else if (err instanceof SyntaxError && "body" in err) {
     statusCode = 400;
     message = "Malformed JSON body";

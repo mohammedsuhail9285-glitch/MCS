@@ -59,6 +59,8 @@ export function AdminProductForm({ initial }: { initial?: Product }) {
     brakeType: initial?.brakeType ?? "Hydraulic disc",
     suspensionType: initial?.suspensionType ?? "Rigid",
     weight: initial?.weight ? String(initial.weight) : "",
+    hsnCode: initial?.hsnCode ?? "87120010",
+    gstRate: initial?.gstRate !== undefined ? String(initial.gstRate) : "5",
     isActive: initial?.isActive ?? true,
     isFeatured: initial?.isFeatured ?? false,
     isNewArrival: initial?.isNewArrival ?? false,
@@ -122,6 +124,8 @@ export function AdminProductForm({ initial }: { initial?: Product }) {
         brakeType: form.brakeType.trim() || undefined,
         suspensionType: form.suspensionType.trim() || undefined,
         weight: form.weight ? Number(form.weight) : null,
+        hsnCode: form.hsnCode.trim() || "87120010",
+        gstRate: form.gstRate === "" ? 5 : Number(form.gstRate),
         isActive: form.isActive,
         isFeatured: form.isFeatured,
         isNewArrival: form.isNewArrival,
@@ -258,6 +262,21 @@ export function AdminProductForm({ initial }: { initial?: Product }) {
                 min={0}
                 value={form.gearCount}
                 onChange={(event) => set("gearCount", event.target.value)}
+              />
+              <Input
+                label="HSN Code"
+                value={form.hsnCode}
+                onChange={(event) => set("hsnCode", event.target.value)}
+                placeholder="87120010"
+              />
+              <Input
+                label="GST Rate (%)"
+                type="number"
+                min={0}
+                max={28}
+                step="0.5"
+                value={form.gstRate}
+                onChange={(event) => set("gstRate", event.target.value)}
               />
               <Input label="Brake type" value={form.brakeType} onChange={(event) => set("brakeType", event.target.value)} />
               <Input

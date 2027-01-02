@@ -12,7 +12,7 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
  */
 export function originGuard(req: Request, _res: Response, next: NextFunction) {
   if (SAFE_METHODS.has(req.method)) return next();
-  if (req.path.startsWith("/payments/webhook")) return next();
+  if (req.originalUrl.startsWith("/api/payments/webhook")) return next();
 
   const origin = req.headers.origin;
   if (!origin) return next();

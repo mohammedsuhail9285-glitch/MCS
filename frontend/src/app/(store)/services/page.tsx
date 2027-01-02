@@ -7,8 +7,9 @@ import { Check, Clock, ShieldCheck, Wrench, ArrowRight, Calendar } from "lucide-
 import { api, apiMessage } from "@/lib/api";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { formatINR } from "@/lib/utils";
+import { formatDate, formatINR } from "@/lib/utils";
 import { STORE_CONFIG } from "@/config/store";
+import type { ServiceBooking } from "@/types";
 
 const packages = [
   {
@@ -77,6 +78,10 @@ export default function ServicesPage() {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [bookedRef, setBookedRef] = useState<string | null>(null);
+  const [lookupId, setLookupId] = useState("");
+  const [lookupContact, setLookupContact] = useState("");
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupResult, setLookupResult] = useState<ServiceBooking | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,13 +103,33 @@ export default function ServicesPage() {
           notes: [mode, notes.trim()].filter(Boolean).join(" · "),
         }),
       });
-      setBookedRef(booking.id.slice(-6).toUpperCase());
+      setBookedRef(booking.id);
       toast.success("Workshop service booking confirmed");
       setNotes("");
     } catch (error) {
       toast.error(apiMessage(error));
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleLookup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!lookupId.trim() || !lookupContact.trim()) {
+      toast.error("Enter both Booking ID and your phone or email.");
+      return;
+    }
+    setLookupLoading(true);
+    setLookupResult(null);
+    try {
+      const data = await api<ServiceBooking>(
+        `/services/status?id=${encodeURIComponent(lookupId.trim())}&contact=${encodeURIComponent(lookupContact.trim())}`,
+      );
+      setLookupResult(data);
+    } catch (error) {
+      toast.error(apiMessage(error));
+    } finally {
+      setLookupLoading(false);
     }
   };
 
@@ -253,11 +278,11 @@ export default function ServicesPage() {
                 onChange={(e) => setDate(e.target.value)}
               />
               <Select label="Service mode" value={mode} onChange={(e) => setMode(e.target.value)}>
-                <option value="Workshop Drop-off (Indiranagar, Bengaluru)">
-                  Workshop Drop-off (Indiranagar, Bengaluru)
+                <option value={`Workshop Drop-off (${STORE_CONFIG.city})`}>
+                  Workshop Drop-off ({STORE_CONFIG.city})
                 </option>
-                <option value="Doorstep Pickup & Drop (Bengaluru)">
-                  Doorstep Pickup & Drop (Bengaluru)
+                <option value={`Local Pickup & Drop (${STORE_CONFIG.city})`}>
+                  Local Pickup &amp; Drop ({STORE_CONFIG.city})
                 </option>
               </Select>
               <div className="sm:col-span-2">
@@ -290,11 +315,53 @@ export default function ServicesPage() {
             </Link>
           </div>
           <div className="rounded-3xl border border-ink/10 bg-white p-6">
+            <h3 className="font-display text-lg font-semibold">Track your service booking</h3>
+            <p className="mt-1 text-xs text-ink-500">
+              Enter your Booking ID and phone number or email to check live workshop status.
+            </p>
+            <form onSubmit={handleLookup} className="mt-4 space-y-2.5">
+              <Input
+                label="Booking ID"
+                placeholder="Paste booking ID"
+                value={lookupId}
+                onChange={(e) => setLookupId(e.target.value)}
+                required
+              />
+              <Input
+                label="Phone or Email"
+                placeholder="Registered phone or email"
+                value={lookupContact}
+                onChange={(e) => setLookupContact(e.target.value)}
+                required
+              />
+              <Button type="submit" variant="outline" size="sm" loading={lookupLoading}>
+                Check status
+              </Button>
+            </form>
+            {lookupResult ? (
+              <div className="mt-4 rounded-2xl border border-ink/10 bg-paper p-3.5 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold">{lookupResult.serviceType}</span>
+                  <span className="rounded-full bg-ink px-2.5 py-0.5 text-[10px] font-bold uppercase text-lime">
+                    {lookupResult.status}
+                  </span>
+                </div>
+                <p className="mt-1 text-ink-500">
+                  {[lookupResult.bikeBrand, lookupResult.bikeModel].filter(Boolean).join(" ") ||
+                    "Bicycle"}{" "}
+                  · Preferred: {formatDate(lookupResult.preferredDate)}
+                </p>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="rounded-3xl border border-ink/10 bg-white p-6">
             <h3 className="font-display text-lg font-semibold">Workshop address</h3>
             <p className="mt-2 text-xs leading-relaxed text-ink-500">
-              12th Main, HAL 2nd Stage, Indiranagar, Bengaluru 560008
+              {STORE_CONFIG.addressLine}, {STORE_CONFIG.city}, {STORE_CONFIG.state}{" "}
+              {STORE_CONFIG.pincode}
               <br />
-              Open Monday – Saturday, 10:00 AM – 7:00 PM IST
+              Mon–Sat: {STORE_CONFIG.openingHours.monSat} · Sun: {STORE_CONFIG.openingHours.sun}
             </p>
             <p className="mt-3 text-xs font-medium text-ink">
               Call {STORE_CONFIG.phone} · {STORE_CONFIG.city} Workshop

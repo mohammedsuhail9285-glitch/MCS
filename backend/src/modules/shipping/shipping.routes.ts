@@ -45,12 +45,23 @@ newsletterRouter.post(
 export const contactRouter = Router();
 contactRouter.post("/", formLimiter, validate({ body: contactSchema }), controller.contact);
 
+const serviceStatusQuerySchema = z.object({
+  id: z.string().trim().min(4).max(60),
+  contact: z.string().trim().min(5).max(120),
+});
+
 export const serviceBookingRouter = Router();
 serviceBookingRouter.post(
   "/",
   formLimiter,
   validate({ body: serviceBookingSchema }),
   controller.bookService,
+);
+serviceBookingRouter.get(
+  "/status",
+  formLimiter,
+  validate({ query: serviceStatusQuerySchema }),
+  controller.serviceStatus,
 );
 
 // Public shop settings used by the storefront footer / contact page.

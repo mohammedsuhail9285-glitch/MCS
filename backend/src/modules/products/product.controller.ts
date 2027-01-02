@@ -3,6 +3,7 @@ import { asyncHandler } from "../../utils/asyncHandler";
 import { created, success } from "../../utils/apiResponse";
 import { ApiError } from "../../middleware/errorHandler";
 import * as service from "./product.service";
+import { prisma } from "../../config/prisma";
 import { assertImage, uploadImage } from "../../integrations/cloudinary/upload.service";
 
 export const list = asyncHandler(async (req: Request, res: Response) => {
@@ -28,6 +29,21 @@ export const suggestions = asyncHandler(async (req: Request, res: Response) => {
 export const detail = asyncHandler(async (req: Request, res: Response) => {
   const data = await service.getProductBySlug(req.params.slug);
   return success(res, data, "Bicycle fetched successfully");
+});
+
+export const stockAlert = asyncHandler(async (req: Request, res: Response) => {
+  const contact = String(req.body.contact).trim();
+  const isEmail = contact.includes("@");
+  await prisma.contactMessage.create({
+    data: {
+      name: "Back-in-Stock Subscriber",
+      email: isEmail ? contact.toLowerCase() : "stock-alert@maharajacycles.local",
+      phone: isEmail ? null : contact,
+      subject: `[Back-in-Stock Alert] ${req.body.productName} (${req.body.variantLabel})`,
+      message: `Notify ${contact} when ${req.body.productName} (${req.body.variantLabel}, slug: ${req.body.productSlug}) is back in stock.`,
+    },
+  });
+  return created(res, { subscribed: true }, "We'll notify you as soon as this variant is back in stock.");
 });
 
 export const adminList = asyncHandler(async (req: Request, res: Response) => {
