@@ -27,6 +27,7 @@ import {
 import adminRoutes from "../modules/admin/admin.routes";
 import inventoryRoutes from "../modules/inventory/inventory.routes";
 import aiRoutes from "../modules/ai/ai.routes";
+import giftCardRoutes from "../modules/giftcards/giftcard.routes";
 
 export const apiRouter = Router();
 
@@ -49,6 +50,7 @@ apiRouter.use("/contact", contactRouter);
 apiRouter.use("/services", serviceBookingRouter);
 apiRouter.use("/store", settingsRouter);
 apiRouter.use("/ai", aiRoutes);
+apiRouter.use("/gift-cards", giftCardRoutes);
 
 // Admin surface
 apiRouter.use("/admin/products", adminProductRoutes);

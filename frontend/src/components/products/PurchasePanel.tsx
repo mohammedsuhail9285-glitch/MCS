@@ -17,7 +17,7 @@ import {
   Truck,
 } from "lucide-react";
 import type { Product } from "@/types";
-import { apiMessage } from "@/lib/api";
+import { api, apiMessage } from "@/lib/api";
 import { cn, formatINR } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -38,7 +38,11 @@ export function PurchasePanel({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [postcode, setPostcode] = useState("");
   const [delivery, setDelivery] = useState<string | null>(null);
-  const [showEmi, setShowEmi] = useState(false);
+  const [showEmi, setShowEmi] = useState(true);
+  const [emiTenure, setEmiTenure] = useState<3 | 6 | 9 | 12>(6);
+  const [notifyContact, setNotifyContact] = useState("");
+  const [notifying, setNotifying] = useState(false);
+  const [notified, setNotified] = useState(false);
 
   const { data: user } = useMe();
   const { data: wishlist } = useWishlist();
@@ -111,6 +115,32 @@ export function PurchasePanel({ product }: { product: Product }) {
     }
   };
 
+  const handleStockAlert = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!notifyContact.trim()) {
+      toast.error("Enter your email or phone number");
+      return;
+    }
+    setNotifying(true);
+    try {
+      await api("/products/stock-alert", {
+        method: "POST",
+        body: JSON.stringify({
+          productName: product.name,
+          productSlug: product.slug,
+          variantLabel: variant ? `${variant.size} · ${variant.color}` : "Standard",
+          contact: notifyContact.trim(),
+        }),
+      });
+      setNotified(true);
+      toast.success("We'll notify you when this variant is back in stock");
+    } catch (error) {
+      toast.error(apiMessage(error));
+    } finally {
+      setNotifying(false);
+    }
+  };
+
   const checkDelivery = (event: React.FormEvent) => {
     event.preventDefault();
     const pin = postcode.trim();
@@ -173,8 +203,8 @@ export function PurchasePanel({ product }: { product: Product }) {
         ready-to-ride pickup in Pollachi.
       </p>
 
-      {price >= 3000 ? (
-        <div className="mt-3 rounded-2xl border border-ink/10 bg-paper p-3">
+      {price >= 5000 ? (
+        <div className="mt-3 rounded-2xl border border-ink/10 bg-paper p-3.5">
           <button
             type="button"
             onClick={() => setShowEmi((prev) => !prev)}
@@ -182,18 +212,39 @@ export function PurchasePanel({ product }: { product: Product }) {
           >
             <span className="flex items-center gap-2">
               <CreditCard className="h-4 w-4 text-ruby" />
-              No-Cost EMI from {formatINR(Math.round(price / 12))}/mo
+              EMI from {formatINR(Math.round(price / 12))}/mo ·{" "}
+              <span className="text-ruby">{formatINR(Math.round(price / emiTenure))}/mo ({emiTenure}m)</span>
             </span>
             <ChevronDown className={cn("h-4 w-4 transition-transform", showEmi && "rotate-180")} />
           </button>
           {showEmi ? (
-            <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-ink/10 pt-2.5 text-[11px] text-ink-600 sm:grid-cols-4">
-              {[3, 6, 9, 12].map((months) => (
-                <div key={months} className="rounded-xl bg-white p-2 text-center">
-                  <p className="font-bold text-ink">{months} mo</p>
-                  <p>{formatINR(Math.round(price / months))}/mo</p>
-                </div>
-              ))}
+            <div className="mt-2.5 border-t border-ink/10 pt-2.5">
+              <div className="grid grid-cols-2 gap-2 text-[11px] text-ink-600 sm:grid-cols-4">
+                {([3, 6, 9, 12] as const).map((months) => {
+                  const selected = emiTenure === months;
+                  return (
+                    <button
+                      key={months}
+                      type="button"
+                      onClick={() => setEmiTenure(months)}
+                      className={cn(
+                        "rounded-xl border p-2 text-center transition",
+                        selected
+                          ? "border-ink bg-ink text-paper"
+                          : "border-ink/10 bg-white hover:border-ink/40",
+                      )}
+                    >
+                      <p className="font-bold">{months} mo</p>
+                      <p>{formatINR(Math.round(price / months))}/mo</p>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-[11px] text-ink-400">
+                Estimated {emiTenure} monthly installments of {formatINR(Math.round(price / emiTenure))}{" "}
+                (total {formatINR(price)}). Figures are estimates; final EMI terms depend on your
+                bank at checkout.
+              </p>
             </div>
           ) : null}
         </div>
@@ -281,6 +332,32 @@ export function PurchasePanel({ product }: { product: Product }) {
                 ? `Only ${variant.stock} left in this variant`
                 : "In stock"}
           </p>
+        ) : null}
+        {variant && variant.stock <= 0 ? (
+          <div className="mt-3 rounded-2xl border border-rose-200 bg-rose-50/70 p-3.5">
+            <p className="text-xs font-semibold text-rose-800">
+              Notify Me When Available ({variant.size} · {variant.color})
+            </p>
+            {notified ? (
+              <p className="mt-1.5 text-xs text-emerald-700">
+                Alert saved for <strong>{notifyContact}</strong>. We will message you once this
+                variant is restocked.
+              </p>
+            ) : (
+              <form onSubmit={handleStockAlert} className="mt-2 flex gap-2">
+                <input
+                  value={notifyContact}
+                  onChange={(e) => setNotifyContact(e.target.value)}
+                  placeholder="Email or 10-digit phone"
+                  className="h-9 w-full rounded-lg border border-rose-200 bg-white px-3 text-xs outline-none focus:border-ink"
+                  aria-label="Email or phone for back-in-stock alert"
+                />
+                <Button type="submit" size="sm" loading={notifying} className="shrink-0">
+                  Notify me
+                </Button>
+              </form>
+            )}
+          </div>
         ) : null}
       </div>
 

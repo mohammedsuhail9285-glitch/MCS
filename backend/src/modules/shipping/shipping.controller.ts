@@ -73,3 +73,44 @@ export const bookService = asyncHandler(async (req: Request, res: Response) => {
     `Workshop appointment booked at ${STORE_CONFIG.storeName}, ${STORE_CONFIG.city}.`,
   );
 });
+
+export const serviceStatus = asyncHandler(async (req: Request, res: Response) => {
+  const rawId = String(req.query.id).trim();
+  const contact = String(req.query.contact).trim();
+  const normalizedPhone = contact.replace(/\D/g, "");
+
+  const candidates = await prisma.serviceBooking.findMany({
+    where: {
+      OR: [{ id: rawId }, { id: { endsWith: rawId.toLowerCase() } }],
+    },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
+
+  const match = candidates.find((b) => {
+    const emailMatch = b.email && b.email.toLowerCase() === contact.toLowerCase();
+    const phoneDigits = b.phone.replace(/\D/g, "");
+    const phoneMatch =
+      normalizedPhone.length >= 6 &&
+      (phoneDigits === normalizedPhone || phoneDigits.endsWith(normalizedPhone.slice(-10)));
+    return Boolean(emailMatch || phoneMatch);
+  });
+
+  if (!match) {
+    throw ApiError.notFound("No workshop booking matched that Booking ID and phone/email.");
+  }
+
+  return success(
+    res,
+    {
+      id: match.id,
+      status: match.status,
+      serviceType: match.serviceType,
+      bikeBrand: match.bikeBrand,
+      bikeModel: match.bikeModel,
+      preferredDate: match.preferredDate,
+      createdAt: match.createdAt,
+    },
+    "Service booking status fetched",
+  );
+});

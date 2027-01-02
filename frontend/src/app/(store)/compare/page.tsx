@@ -38,6 +38,8 @@ export default function ComparePage() {
     },
     { label: "Brand", render: (item) => item.brand },
     { label: "Category", render: (item) => item.category ?? "—" },
+    { label: "Frame sizes / variants", render: (item) => item.variantsSummary || "Standard" },
+    { label: "GST rate", render: (item) => `${item.gstRate ?? 5}% (MRP incl.)` },
     { label: "Frame material", render: (item) => item.material ?? "—" },
     { label: "Wheel size", render: (item) => item.wheelSize ?? "—" },
     { label: "Gears", render: (item) => (item.gearCount ? `${item.gearCount}-speed` : "Single speed") },
@@ -67,7 +69,7 @@ export default function ComparePage() {
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             Compare bicycles
           </h1>
-          <p className="mt-1 text-sm text-ink-400">Up to 4 bicycles. Specs update as you add more.</p>
+          <p className="mt-1 text-sm text-ink-400">Up to 3 bicycles. Specs update as you add more.</p>
         </div>
         {items.length > 0 ? (
           <button onClick={clear} className="text-sm font-medium text-ink-400 underline-offset-2 hover:text-ink hover:underline">
@@ -81,7 +83,7 @@ export default function ComparePage() {
           <EmptyState
             icon={<GitCompareArrows className="h-10 w-10" />}
             title="No bicycles to compare yet"
-            description="Add up to four bicycles using the compare icon on any product card or product page."
+            description="Add up to three bicycles using the compare icon on any product card or product page."
             action={
               <Link href="/products" className="btn-primary">
                 Browse bicycles
@@ -110,7 +112,7 @@ export default function ComparePage() {
                       <Link href={`/products/${item.slug}`} className="block">
                         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-paper">
                           {item.image ? (
-                            <Image src={item.image} alt={item.name} fill sizes="180px" className="object-cover" />
+                            <Image src={item.image} alt={item.name} fill sizes="180px" className="object-contain p-2" />
                           ) : null}
                         </div>
                         <p className="mt-2 pr-6 font-display text-sm font-semibold leading-snug">{item.name}</p>

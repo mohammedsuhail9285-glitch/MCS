@@ -18,7 +18,7 @@ interface RazorpayOrderInfo {
   prefill: { name: string; email: string; contact: string };
 }
 
-function loadScript(): Promise<void> {
+export function loadRazorpayScript(): Promise<void> {
   return new Promise((resolve, reject) => {
     if (window.Razorpay) return resolve();
     const script = document.createElement("script");
@@ -29,6 +29,8 @@ function loadScript(): Promise<void> {
     document.body.appendChild(script);
   });
 }
+
+const loadScript = loadRazorpayScript;
 
 /**
  * Opens Razorpay Checkout for an existing pending order and verifies the

@@ -13,6 +13,8 @@ export interface CompareItem {
   price: number;
   compareAtPrice: number | null;
   discountPercent: number;
+  gstRate: number;
+  variantsSummary: string;
   material: string | null;
   wheelSize: string | null;
   gearCount: number | null;
@@ -24,7 +26,7 @@ export interface CompareItem {
   image: string | null;
 }
 
-export const MAX_COMPARE = 4;
+export const MAX_COMPARE = 3;
 
 interface CompareState {
   items: CompareItem[];
@@ -56,6 +58,11 @@ export const useCompareStore = create<CompareState>()(
               price: product.priceFrom,
               compareAtPrice: product.compareAtPrice,
               discountPercent: product.discountPercent,
+              gstRate: product.gstRate ?? 5,
+              variantsSummary:
+                product.variants.length > 0
+                  ? `${Array.from(new Set(product.variants.map((v) => v.size))).join(", ")} (${product.variants.length} option${product.variants.length === 1 ? "" : "s"})`
+                  : "Standard",
               material: product.material,
               wheelSize: product.wheelSize,
               gearCount: product.gearCount,
